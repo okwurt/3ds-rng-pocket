@@ -92,31 +92,36 @@ export function Id5Page({ profile, session, updateSession, onOpenProfiles }: {
   ) : result.rows.length === 0 ? (
     <p className="px-1 py-3 text-sm text-zinc-400">{t('app.noResults')}</p>
   ) : (
-    <div className="space-y-2 py-2">
-      <p className="px-1 text-xs text-zinc-400">
-        {result.rows.length} {t('app.results')} · {t('gen5.seedsSearched', { count: result.seedsSearched.toLocaleString() })}
+    <div className="py-2">
+      <p className="id5-summary">
+        <b>{result.rows.length}</b> {t('app.results')} · {t('gen5.seedsSearched', { count: result.seedsSearched.toLocaleString() })}
         {result.truncated && <> · {t('gen5.truncated')}</>}
       </p>
-      <ul className="space-y-2">
+      <div className="id5-table">
+        <div className="id5-head" aria-hidden="true">
+          <span>{t('gen5.date')}</span>
+          <span>{t('gen5.time')}</span>
+          <span>{t('gen5.seed')}</span>
+          <span>{t('gen5.timer0')}</span>
+          <span>{t('gen5.keypresses')}</span>
+          <span>{t('gen5.advances')}</span>
+          <span>TID / SID</span>
+          <span>{t('gen5.tsvModern')}</span>
+        </div>
         {result.rows.map((row, index) => (
-          <li key={`${row.seedHex}-${row.advances}-${index}`}>
-            <button type="button" className="w-full rounded-xl px-2 py-1.5 text-left hover:bg-zinc-800"
-              onClick={() => setSelected(row)}>
-              <span className="flex items-baseline justify-between gap-2 font-mono text-sm">
-                <span>{row.date} {row.time}</span>
-                <span className="text-[var(--accent)]">
-                  {String(row.tid).padStart(5, '0')} / {String(row.sid).padStart(5, '0')}
-                </span>
-              </span>
-              <span className="mt-0.5 block truncate font-mono text-xs text-zinc-400">
-                {row.seedHex} · Timer0 {row.timer0} ({row.timer0.toString(16).toUpperCase()}) ·{' '}
-                {row.keypresses.length > 0 ? row.keypresses.join(' + ') : t('gen5.none')} ·{' '}
-                {t('gen5.advances')} {row.advances} · {t('gen5.tsvModern')} {row.tsvModern}
-              </span>
-            </button>
-          </li>
+          <button key={`${row.seedHex}-${row.advances}-${index}`} type="button" className="id5-row"
+            onClick={() => setSelected(row)}>
+            <span className="c-date">{row.date}</span>
+            <span className="c-time">{row.time}</span>
+            <span className="c-seed">{row.seedHex}</span>
+            <span className="c-timer0">{row.timer0} ({row.timer0.toString(16).toUpperCase()})</span>
+            <span className="c-keys">{row.keypresses.length > 0 ? row.keypresses.join(' + ') : t('gen5.none')}</span>
+            <span className="c-adv">{row.advances}</span>
+            <span className="c-ids">{String(row.tid).padStart(5, '0')} / {String(row.sid).padStart(5, '0')}</span>
+            <span className="c-tsv">{row.tsvModern}</span>
+          </button>
         ))}
-      </ul>
+      </div>
     </div>
   );
 
@@ -129,8 +134,8 @@ export function Id5Page({ profile, session, updateSession, onOpenProfiles }: {
         <h1 className="text-base font-bold">{t('gen5.idTitle')}</h1>
         <p className="text-xs text-zinc-400">{t('gen5.idHelp')}</p>
         {!calibrated && (
-          <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2">
-            <p className="text-xs text-amber-200">
+          <div className="bench-warn">
+            <p className="text-xs">
               {t('gen5.needCalibration')}{' '}
               {t('gen5.missing', { fields: missing.map(f => FIELD_LABELS[f] ?? f).join(', ') })}
             </p>

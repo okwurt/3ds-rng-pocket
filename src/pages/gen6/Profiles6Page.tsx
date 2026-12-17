@@ -88,7 +88,7 @@ export function Profiles6Page({ store, updateStore }: {
       {store.profiles.map(profile => <li key={profile.id} className="profile-row">
         <button type="button" aria-pressed={profile.id === store.activeProfileId}
           onClick={() => updateStore({ ...store, activeProfileId: profile.id })}
-          className="min-w-0 flex-1 rounded-xl px-2 py-1 text-left hover:bg-zinc-800">
+          className="min-w-0 flex-1 rounded px-2 py-1 text-left hover:bg-[var(--bg-elevated)]">
           <span className="flex items-center gap-1.5 text-sm font-semibold">
             <span className={`shrink-0 rounded px-1 py-0.5 text-[10px] ${getVersionBadgeClass(profile.gameVersion)}`}>{profile.gameVersion}</span>
             <span className="truncate">{profile.name}</span>
@@ -118,12 +118,9 @@ export function Profiles6Page({ store, updateStore }: {
       <h2 className="text-sm font-bold text-zinc-100">{t('profiles.settings')}</h2>
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-medium text-zinc-300">{t('profiles.language')}</span>
-        <div className="flex gap-1 rounded-xl border border-zinc-800 bg-zinc-950 p-1">
+        <div className="seg-strip">
           {(['it', 'en'] as const).map(code => (
-            <button key={code} type="button" aria-pressed={lang === code} onClick={() => setLang(code)}
-              className={`rounded-lg px-3 py-1.5 text-xs font-bold uppercase transition ${lang === code
-                ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'text-zinc-400 hover:text-zinc-200'}`}>
+            <button key={code} type="button" aria-pressed={lang === code} onClick={() => setLang(code)}>
               {code}
             </button>
           ))}

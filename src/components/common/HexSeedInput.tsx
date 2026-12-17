@@ -112,9 +112,9 @@ export function HexSeedInput({
             }
           }}
           placeholder="00000000"
-          className={`flex-1 min-w-0 min-h-11 rounded-xl bg-zinc-900 border px-3.5 font-mono text-base tracking-widest tabular-nums focus:outline-none focus:ring-2 ${
+          className={`flex-1 min-w-0 min-h-11 rounded bg-[var(--bg-deep)] border px-3.5 font-mono text-base tracking-widest tabular-nums focus:outline-none focus:ring-2 ${
             valid
-              ? 'border-zinc-700 text-[var(--accent-text)] focus:ring-[var(--accent-soft)] focus:border-[var(--accent)]'
+              ? 'border-[var(--border-control)] text-[var(--readout)] focus:ring-[var(--accent-soft)] focus:border-[var(--accent)]'
               : 'border-rose-500/70 text-rose-300 focus:ring-rose-500/40'
           }`}
         />
@@ -123,7 +123,7 @@ export function HexSeedInput({
           onClick={handlePaste}
           title={i18n.t('gen6.paste')}
           aria-label={i18n.t('gen6.paste')}
-          className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-zinc-800/90 border border-zinc-700 text-zinc-200 active:scale-95 transition"
+          className="h-11 w-11 shrink-0 flex items-center justify-center rounded bg-[var(--bg-elevated)] border border-[var(--border-control)] text-zinc-200 active:scale-95 transition"
         >
           <Clipboard className="w-4 h-4" />
         </button>
@@ -132,7 +132,7 @@ export function HexSeedInput({
           onClick={handleCopy}
           title={i18n.t('app.copy')}
           aria-label={i18n.t('app.copy')}
-          className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-zinc-800/90 border border-zinc-700 text-zinc-200 active:scale-95 transition"
+          className="h-11 w-11 shrink-0 flex items-center justify-center rounded bg-[var(--bg-elevated)] border border-[var(--border-control)] text-zinc-200 active:scale-95 transition"
         >
           {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
         </button></>}

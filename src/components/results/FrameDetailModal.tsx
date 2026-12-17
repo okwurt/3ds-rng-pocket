@@ -104,7 +104,7 @@ export function FrameDetailModal({
       aria-label={`Frame #${row.frame}`}
     >
       <div
-        className="w-full max-w-xl bg-[var(--bg-base)] border-t border-[var(--border-subtle)] rounded-t-lg p-4 space-y-3 safe-pb max-h-[85dvh] overflow-y-auto overscroll-contain lg:max-h-full lg:max-w-2xl lg:rounded-lg lg:border lg:p-5 lg:shadow-lg"
+        className="w-full max-w-xl bg-[var(--bg-surface)] border-t-2 border-[var(--border-control)] rounded-t p-4 space-y-3 safe-pb max-h-[85dvh] overflow-y-auto overscroll-contain lg:max-h-full lg:max-w-2xl lg:rounded lg:border-2 lg:p-5 lg:shadow-[0_18px_40px_rgba(5,10,16,0.45)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2">
@@ -139,7 +139,7 @@ export function FrameDetailModal({
           </button>
         </div>
 
-        <div className="ui-surface rounded-xl px-3 py-2.5 grid grid-cols-4 gap-2 text-center text-xs">
+        <div className="ui-surface rounded px-3 py-2.5 grid grid-cols-4 gap-2 text-center text-xs">
           <div>
             <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('search.nature')}</span>
             <span className="font-semibold text-[var(--text-primary)] inline-flex items-center justify-center gap-1 flex-wrap">
@@ -169,7 +169,7 @@ export function FrameDetailModal({
           </div>
         </div>
 
-        <div className="ui-surface rounded-xl p-3 space-y-2">
+        <div className="ui-surface rounded p-3 space-y-2">
           <div className="grid grid-cols-6 gap-1 text-center font-mono text-xs tabular-nums">
             {statLabels.map((s, idx) => (
               <div key={s} className="space-y-0.5">
@@ -193,7 +193,7 @@ export function FrameDetailModal({
           </div>
         </div>
 
-        <div className="ui-surface rounded-xl p-3 grid grid-cols-2 lg:grid-cols-4 gap-y-2 gap-x-3 font-mono text-xs tabular-nums">
+        <div className="ui-surface rounded p-3 grid grid-cols-2 lg:grid-cols-4 gap-y-2 gap-x-3 font-mono text-xs tabular-nums">
           <div>
             <span className="text-[var(--text-secondary)] block text-[11px]">PID</span>
             <span className="text-[var(--text-primary)]">{hideEggPid ? '—' : pidHex}</span>

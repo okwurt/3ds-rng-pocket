@@ -74,7 +74,7 @@ export function VirtualFrameList({
   if (rows.length === 0) {
     return (
       <div ref={containerRef} className="scroll-mt-16">
-        <div className="ui-surface rounded-xl p-4 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+        <div className="ui-surface rounded p-4 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
           <span className="lg:hidden">{i18n.t('app.noResults')}</span>
           <span className="hidden lg:block">
             {scrollNonce ? `${contextSummary} · 0 ${i18n.t('app.results')}` : i18n.t('app.startSearch')}
@@ -95,7 +95,7 @@ export function VirtualFrameList({
 
   return (
     <div ref={containerRef} className="space-y-2 scroll-mt-16">
-      <div className="result-toolbar ui-surface rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="result-toolbar ui-surface rounded px-3 py-2 flex flex-wrap items-center justify-between gap-2">
         <div className="min-w-0 space-y-0.5">
           <div className="flex items-center gap-1.5 flex-wrap text-xs text-[var(--text-primary)] font-mono font-semibold tabular-nums whitespace-nowrap">
             <span>

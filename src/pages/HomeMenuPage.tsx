@@ -1,14 +1,24 @@
+import type { ReactNode } from 'react';
 import { ChevronRight, Globe, WifiOff } from 'lucide-react';
+import {
+  gameBadgeClass3, gameBadgeClass4, gameBadgeClass5, gameShort3, gameShort4,
+} from '../components/layout/gameBadges';
 import { getVersionBadgeClass, type HeaderVersion } from '../components/layout/TopHeader';
 import { useApp } from '../store/AppContext';
+import type { Gen3Game } from '../engine/gen3/profile3';
+import type { Gen4Game } from '../engine/gen4/profile4';
+
+const GEN3_GAMES: Gen3Game[] = ['ruby', 'sapphire', 'emerald', 'firered', 'leafgreen'];
+const GEN4_GAMES: Gen4Game[] = ['diamond', 'pearl', 'platinum', 'heartgold', 'soulsilver'];
+const GEN5_GAMES: ('black' | 'white')[] = ['black', 'white'];
 
 export function HomeMenuPage() {
   const { i18n, lang, setLang, isOnline } = useApp();
   return (
-    <div className="safe-pt safe-pb mx-auto flex min-h-dvh max-w-md flex-col px-6 lg:max-w-4xl lg:px-12">
+    <div className="safe-pt safe-pb mx-auto flex min-h-dvh max-w-md flex-col px-5 lg:max-w-5xl lg:px-10">
       <div className="flex h-14 items-center">
         {!isOnline && (
-          <span role="status" className="flex items-center gap-2 text-sm text-amber-300">
+          <span role="status" className="flex items-center gap-2 text-sm text-[var(--warn)]">
             <WifiOff size={16} aria-hidden="true" />
             {i18n.t('app.offline')}
           </span>
@@ -23,19 +33,21 @@ export function HomeMenuPage() {
           {lang}
         </button>
       </div>
-      <main className="my-auto py-8 lg:grid lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className="mb-10 lg:mb-0">
-          <img src="./icons/icon-192.png" alt="" className="-ml-2 mb-3 rounded-2xl size-[74px] lg:size-24" />
-          <h1 className="text-[2.125rem] leading-tight font-bold tracking-[-0.06em] lg:text-4xl">
-            {i18n.t('app.title')}
-          </h1>
-          <p className="mt-2 text-[var(--text-secondary)]">{i18n.t('home.chooseGen')}</p>
+      <main className="my-auto py-8">
+        <div className="mb-8 flex items-center gap-4">
+          <img src="./icons/icon-192.png" alt="" className="rounded-md size-[64px] ring-1 ring-[var(--border-control)] lg:size-20" />
+          <div>
+            <h1 className="font-mono text-[1.75rem] leading-tight font-semibold tracking-[0.04em] uppercase lg:text-4xl">
+              {i18n.t('app.title')}
+            </h1>
+            <p className="mt-1 text-sm text-[var(--text-secondary)]">{i18n.t('home.chooseGen')}</p>
+          </div>
         </div>
-        <div className="lg:border-b lg:border-[var(--border-subtle)]">
-          <GenerationLink generation="gen7" versions={['US', 'UM', 'S', 'M']} />
-          <GenerationLink generation="gen6" versions={['X', 'Y', 'OR', 'AS']} />
-          <Gen3Link />
-          <DsLink />
+        <div className="door-grid">
+          <GenerationDoor generation="gen7" doorClass="door-gen7" versions={['US', 'UM', 'S', 'M']} descKey="home.gen7Desc" />
+          <GenerationDoor generation="gen6" doorClass="door-gen6" versions={['X', 'Y', 'OR', 'AS']} descKey="home.gen6Desc" />
+          <Gen3Door />
+          <DsDoor />
         </div>
       </main>
       <footer className="pb-6 text-xs text-[var(--text-secondary)]">{i18n.t('home.credits')}</footer>
@@ -43,86 +55,100 @@ export function HomeMenuPage() {
   );
 }
 
-function Gen3Link() {
-  const { i18n, setActiveGen } = useApp();
+function DoorShell({ doorClass, title, games, desc, pills, onOpen, label }: {
+  doorClass: string;
+  title: string;
+  games: string;
+  desc?: string;
+  pills: ReactNode;
+  onOpen: () => void;
+  label: string;
+}) {
   return (
     <button
       type="button"
-      data-gen="gen3"
-      className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-subtle)] py-6 text-left hover:bg-white/5 focus-visible:outline-[var(--accent)]"
-      onClick={() => setActiveGen('gen3')}
+      aria-label={label}
+      className={`gen-door ${doorClass}`}
+      onClick={onOpen}
     >
-      <span>
-        <span className="block text-[22px] font-semibold tracking-tight text-[var(--accent)]">
-          {i18n.t('home.gen3Title')}
-        </span>
-        <span className="mt-1 block text-sm">{i18n.t('home.gen3Games')}</span>
-        <span aria-hidden="true" className="mt-3.5 flex gap-2">
-          <span className="min-w-6 rounded bg-red-950 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-red-200 ring-1 ring-red-800">R</span>
-          <span className="min-w-6 rounded bg-blue-950 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-blue-200 ring-1 ring-blue-800">S</span>
-          <span className="min-w-6 rounded bg-emerald-950 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-emerald-200 ring-1 ring-emerald-800">E</span>
-          <span className="min-w-6 rounded bg-orange-950 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-orange-200 ring-1 ring-orange-800">FR</span>
-          <span className="min-w-6 rounded bg-green-950 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-green-200 ring-1 ring-green-800">LG</span>
-        </span>
+      <span className="min-w-0">
+        <span className="door-title">{title}</span>
+        <span className="door-games">{games}</span>
+        {desc && <span className="door-desc">{desc}</span>}
+        <span aria-hidden="true" className="door-pills">{pills}</span>
       </span>
-      <ChevronRight className="shrink-0" size={21} aria-hidden="true" />
+      <ChevronRight className="door-chevron" size={24} aria-hidden="true" />
     </button>
   );
 }
 
-function DsLink() {
-  const { i18n, setActiveGen } = useApp();
-  return (
-    <button
-      type="button"
-      data-gen="ds"
-      className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-subtle)] py-6 text-left hover:bg-white/5 focus-visible:outline-[var(--accent)]"
-      onClick={() => setActiveGen('ds')}
-    >
-      <span>
-        <span className="block text-[22px] font-semibold tracking-tight text-[var(--accent)]">
-          {i18n.t('home.dsTitle')}
-        </span>
-        <span className="mt-1 block text-sm">{i18n.t('home.dsGames')}</span>
-        <span aria-hidden="true" className="mt-3.5 flex gap-2">
-          <span className="min-w-6 rounded bg-zinc-800 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-zinc-100 ring-1 ring-zinc-600">B</span>
-          <span className="min-w-6 rounded bg-zinc-100 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-zinc-900">W</span>
-          <span className="rounded px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
-            {i18n.t('home.dsGen4Note')}
-          </span>
-        </span>
-      </span>
-      <ChevronRight className="shrink-0" size={21} aria-hidden="true" />
-    </button>
-  );
-}
-
-function GenerationLink({ generation, versions }: {
+function GenerationDoor({ generation, doorClass, versions, descKey }: {
   generation: 'gen6' | 'gen7';
+  doorClass: string;
   versions: HeaderVersion[];
+  descKey: string;
 }) {
   const { i18n, setActiveGen } = useApp();
+  const title = i18n.t(`home.${generation}Title`);
   return (
-    <button
-      type="button"
-      data-gen={generation}
-      className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-subtle)] py-6 text-left hover:bg-white/5 focus-visible:outline-[var(--accent)]"
-      onClick={() => setActiveGen(generation)}
-    >
-      <span>
-        <span className="block text-[22px] font-semibold tracking-tight text-[var(--accent)]">
-          {i18n.t(`home.${generation}Title`)}
+    <DoorShell
+      doorClass={doorClass}
+      title={title}
+      games={i18n.t(`home.${generation}Games`)}
+      desc={i18n.t(descKey)}
+      label={`${title} — ${i18n.t('home.openGen')}`}
+      onOpen={() => setActiveGen(generation)}
+      pills={versions.map(version => (
+        <span key={version} className={`game-pill ${getVersionBadgeClass(version)}`}>
+          {version}
         </span>
-        <span className="mt-1 block text-sm">{i18n.t(`home.${generation}Games`)}</span>
-        <span aria-hidden="true" className="mt-3.5 flex gap-2">
-          {versions.map(version => (
-            <span key={version} className={`min-w-6 rounded px-1.5 py-0.5 text-center font-mono text-xs font-semibold ${getVersionBadgeClass(version)}`}>
-              {version}
-            </span>
-          ))}
+      ))}
+    />
+  );
+}
+
+function Gen3Door() {
+  const { i18n, setActiveGen } = useApp();
+  const title = i18n.t('home.gen3Title');
+  return (
+    <DoorShell
+      doorClass="door-gen3"
+      title={title}
+      games={i18n.t('home.gen3Games')}
+      label={`${title} — ${i18n.t('home.openGen')}`}
+      onOpen={() => setActiveGen('gen3')}
+      pills={GEN3_GAMES.map(game => (
+        <span key={game} className={`game-pill ${gameBadgeClass3(game)}`}>
+          {gameShort3(game)}
         </span>
-      </span>
-      <ChevronRight className="shrink-0" size={21} aria-hidden="true" />
-    </button>
+      ))}
+    />
+  );
+}
+
+function DsDoor() {
+  const { i18n, setActiveGen } = useApp();
+  const title = i18n.t('home.dsTitle');
+  return (
+    <DoorShell
+      doorClass="door-ds"
+      title={title}
+      games={i18n.t('home.dsGames')}
+      label={`${title} — ${i18n.t('home.openGen')}`}
+      onOpen={() => setActiveGen('ds')}
+      pills={<>
+        {GEN4_GAMES.map(game => (
+          <span key={game} className={`game-pill ${gameBadgeClass4(game)}`}>
+            {gameShort4(game)}
+          </span>
+        ))}
+        {GEN5_GAMES.map(game => (
+          <span key={game} className={`game-pill ${gameBadgeClass5(game)}`}>
+            {game === 'black' ? 'B' : 'W'}
+          </span>
+        ))}
+        <span className="game-pill game-pill-note">{i18n.t('home.dsGen4Note')}</span>
+      </>}
+    />
   );
 }

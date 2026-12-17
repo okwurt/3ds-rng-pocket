@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, History, Search, Sparkles, Users } from 'lucide-react';
-import type { Gen3Game } from '../../engine/gen3/profile3';
+import { gameBadgeClass3, gameShort3 } from '../../components/layout/gameBadges';
+import { isCalibrated3 } from '../../engine/gen3/profile3';
+
+export { gameBadgeClass3, gameShort3 } from '../../components/layout/gameBadges';
 import {
   loadProfileStore3, loadSession3, saveProfileStore3, saveSession3,
   type ProfileStore3, type Session3,
@@ -8,23 +11,6 @@ import {
 import { useApp, type Gen3Section } from '../../store/AppContext';
 import { cardClass } from '../gen6/fields';
 import { Profiles3Page } from './Profiles3Page';
-
-const GAME_BADGES: Record<Gen3Game, string> = {
-  ruby: 'bg-red-950 text-red-200 ring-1 ring-red-800',
-  sapphire: 'bg-blue-950 text-blue-200 ring-1 ring-blue-800',
-  emerald: 'bg-emerald-950 text-emerald-200 ring-1 ring-emerald-800',
-  firered: 'bg-orange-950 text-orange-200 ring-1 ring-orange-800',
-  leafgreen: 'bg-green-950 text-green-200 ring-1 ring-green-800',
-};
-
-export function gameBadgeClass3(game: Gen3Game): string {
-  return GAME_BADGES[game];
-}
-
-export function gameShort3(game: Gen3Game): string {
-  return game === 'ruby' ? 'R' : game === 'sapphire' ? 'S' : game === 'emerald' ? 'E'
-    : game === 'firered' ? 'FR' : 'LG';
-}
 
 /** Honest placeholder for a Gen 3 phase that has not been built yet. */
 function ComingSoon3({ titleKey, phaseKey, bodyKey }: {
@@ -35,7 +21,7 @@ function ComingSoon3({ titleKey, phaseKey, bodyKey }: {
   return <div className={cardClass}>
     <div className="flex flex-wrap items-center gap-2">
       <h1 className="text-base font-bold">{t(titleKey)}</h1>
-      <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+      <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--accent)] uppercase">
         {t(phaseKey)}
       </span>
     </div>
@@ -123,6 +109,16 @@ export default function Gen3Shell() {
         </label>
       </div>
     </header>
+    <div className="status-strip" role="status">
+      <span>
+        <span className={`lamp ${isCalibrated3(profile) ? 'lamp-on' : 'lamp-warn'}`} aria-hidden="true" />
+        {isCalibrated3(profile) ? <span className="ok">Cal OK</span> : <span className="warn">Cal —</span>}
+      </span>
+      <span>Profile <b>{profile.name}</b></span>
+      <span>Game <b>{gameShort3(profile.game)}</b></span>
+      {profile.tid !== null && <span>TID <b>{String(profile.tid).padStart(5, '0')}</b></span>}
+      {profile.sid !== null && <span>SID <b>{String(profile.sid).padStart(5, '0')}</b></span>}
+    </div>
     {(profileSaveFailed || sessionSaveFailed) &&
       <p role="alert" className="px-3 py-1 text-xs text-rose-300">{t('gen6.storageError')}</p>}
     <main ref={mainRef} className="flex-1 w-full max-w-xl mx-auto px-3 pt-3 pb-20 lg:pb-6">

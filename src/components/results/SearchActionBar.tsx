@@ -29,7 +29,7 @@ export function SearchActionBar({
           <button
             type="button"
             onClick={onOpenFilters}
-            className="ui-btn-secondary h-12 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 active:scale-95 transition shrink-0"
+            className="ui-btn-secondary h-12 px-3.5 rounded text-xs font-semibold flex items-center gap-2 active:scale-95 transition shrink-0"
           >
             <SlidersHorizontal className="size-4" aria-hidden="true" />
             <span>{i18n.t('search.filters')}</span>
@@ -45,7 +45,7 @@ export function SearchActionBar({
           <button
             type="button"
             onClick={onAbort}
-            className="flex-1 h-12 rounded-xl bg-rose-500 text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400"
+            className="flex-1 h-12 rounded bg-rose-600 text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400"
           >
             <Square className="w-4 h-4 fill-current" aria-hidden="true" />
             <span>
@@ -56,7 +56,7 @@ export function SearchActionBar({
           <button
             type="button"
             onClick={onSearch}
-            className="ui-btn-primary flex-1 h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.99] transition"
+            className="ui-btn-primary flex-1 h-12 rounded text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.99] transition"
           >
             <Search className="size-4" aria-hidden="true" />
             <span>{searchLabel ?? i18n.t('app.search')}</span>

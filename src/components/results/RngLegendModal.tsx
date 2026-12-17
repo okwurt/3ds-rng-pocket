@@ -35,7 +35,7 @@ export function RngLegendModal({ open, onClose, gen6 }: RngLegendModalProps) {
       aria-label={i18n.t('search.legendTitle')}
     >
       <div
-        className="w-full max-w-xl bg-[var(--bg-base)] border-t border-[var(--border-subtle)] rounded-t-lg lg:rounded-lg lg:border lg:max-h-full p-4 space-y-3 safe-pb max-h-[82dvh] overflow-y-auto"
+        className="w-full max-w-xl bg-[var(--bg-surface)] border-t-2 border-[var(--border-control)] rounded-t lg:rounded lg:border-2 lg:max-h-full p-4 space-y-3 safe-pb max-h-[82dvh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2">
@@ -53,12 +53,12 @@ export function RngLegendModal({ open, onClose, gen6 }: RngLegendModalProps) {
           </button>
         </div>
 
-        {gen6 ? <div className="ui-surface space-y-2 rounded-xl p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
+        {gen6 ? <div className="ui-surface space-y-2 rounded p-3 text-xs leading-relaxed text-[var(--text-secondary)]">
           <p>{i18n.t('gen6.legendBadges')}</p>
           <p>{i18n.t('gen6.legendIv')}</p>
           <p>{i18n.t('gen6.legendState')}</p>
         </div> : <>
-        <div className="ui-surface rounded-xl p-3 space-y-2.5 text-xs">
+        <div className="ui-surface rounded p-3 space-y-2.5 text-xs">
           <div className="flex items-start gap-2.5">
             <span className="shrink-0 px-2 py-0.5 rounded-md border bg-emerald-500/15 text-emerald-300 border-emerald-500/30 text-[11px] font-semibold">
               Safe
@@ -97,7 +97,7 @@ export function RngLegendModal({ open, onClose, gen6 }: RngLegendModalProps) {
           </div>
         </div>
 
-        <div className="ui-surface rounded-xl p-3 space-y-1.5">
+        <div className="ui-surface rounded p-3 space-y-1.5">
           <div className="text-xs font-bold text-[var(--accent-text)]">{i18n.t('search.legendFlowTitle')}</div>
           <p className="text-xs text-[var(--text-secondary)] leading-relaxed">{i18n.t('search.legendFlow')}</p>
         </div>

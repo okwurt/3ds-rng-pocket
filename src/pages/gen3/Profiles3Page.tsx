@@ -245,7 +245,7 @@ export function Profiles3Page({ store, updateStore }: {
         return <li key={profile.id} className="profile-row">
           <button type="button" aria-pressed={profile.id === store.activeProfileId}
             onClick={() => updateStore({ ...store, activeProfileId: profile.id })}
-            className="min-w-0 flex-1 rounded-xl px-2 py-1 text-left hover:bg-zinc-800">
+            className="min-w-0 flex-1 rounded px-2 py-1 text-left hover:bg-[var(--bg-elevated)]">
             <span className="flex items-center gap-1.5 text-sm font-semibold">
               <span className={`shrink-0 rounded px-1 py-0.5 text-[10px] ${gameBadgeClass3(profile.game)}`}>
                 {profile.game === 'ruby' ? 'R' : profile.game === 'sapphire' ? 'S' : profile.game === 'emerald' ? 'E' : profile.game === 'firered' ? 'FR' : 'LG'}

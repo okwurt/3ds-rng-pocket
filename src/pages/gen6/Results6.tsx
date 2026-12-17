@@ -88,8 +88,8 @@ export function Results6<Row extends { frame: number }>({ result, error, renderR
   }, [result]);
 
   return <div ref={root} className="scroll-mt-16 space-y-2">
-    {error && <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/15 p-3 text-sm text-rose-200">{error}</p>}
-    {result && <div className="result-toolbar ui-surface flex items-center justify-between gap-2 rounded-xl px-3 py-2">
+    {error && <p role="alert" className="rounded border border-rose-500/50 bg-rose-500/10 p-3 text-sm text-rose-200">{error}</p>}
+    {result && <div className="result-toolbar ui-surface flex items-center justify-between gap-2 rounded px-3 py-2">
       <div className="min-w-0 space-y-0.5">
         <p role="status" className="font-mono text-xs font-semibold tabular-nums text-[var(--text-primary)]">{result.rows.length} {i18n.t('app.results')}</p>
         <p className="result-summary truncate text-xs text-[var(--text-secondary)]">{result.summary}</p>
@@ -126,7 +126,7 @@ export function Results6<Row extends { frame: number }>({ result, error, renderR
       </ul> : <ul className="space-y-2">
         {rows.map((row, index) => <li key={index}>{renderRow(row)}</li>)}
       </ul>}
-    </div> : <p className="ui-surface rounded-xl p-4 text-xs text-[var(--text-secondary)]">
+    </div> : <p className="ui-surface rounded p-4 text-xs text-[var(--text-secondary)]">
       {i18n.t(result ? 'app.noResults' : 'app.startSearch')}
     </p>}
     <RngLegendModal open={legendOpen} onClose={() => setLegendOpen(false)} gen6 />
@@ -146,7 +146,7 @@ export function Details6({ title, open, onClose, children }: {
   return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 lg:items-center lg:p-6" onClick={onClose}>
     <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}
       onClick={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape') onClose(); }}
-      className="w-full max-w-xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t-lg border-t border-[var(--border-subtle)] bg-[var(--bg-base)] p-4 space-y-3 safe-pb shadow-lg lg:max-h-[88dvh] lg:max-w-2xl lg:rounded-lg lg:border lg:p-5">
+      className="w-full max-w-xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t border-t-2 border-[var(--border-control)] bg-[var(--bg-surface)] p-4 space-y-3 safe-pb shadow-[0_18px_40px_rgba(5,10,16,0.45)] lg:max-h-[88dvh] lg:max-w-2xl lg:rounded lg:border-2 lg:p-5">
       <div className="flex items-center justify-between gap-2">
         <h2 id={id} className="flex flex-wrap items-center gap-2 text-base font-bold text-[var(--text-primary)]">{title}</h2>
         <button type="button" className="ui-btn-secondary flex size-10 shrink-0 items-center justify-center rounded-lg" aria-label={i18n.t('app.close')} onClick={onClose}><X size={16} /></button>
@@ -195,7 +195,7 @@ export function PokemonDetailCard6({
   const genderTone = gender === 1 ? 'text-sky-400' : gender === 2 ? 'text-pink-400' : 'text-zinc-300';
 
   return <div className="space-y-3">
-    <div className={`ui-surface grid grid-cols-2 ${compact ? '' : 'sm:grid-cols-4 '}gap-2 rounded-xl px-3 py-2.5 text-center text-xs`}>
+    <div className={`ui-surface grid grid-cols-2 ${compact ? '' : 'sm:grid-cols-4 '}gap-2 rounded px-3 py-2.5 text-center text-xs`}>
       <div>
         <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('search.nature')}</span>
         <span className="inline-flex flex-wrap items-center justify-center gap-1 font-semibold text-[var(--text-primary)]">
@@ -217,7 +217,7 @@ export function PokemonDetailCard6({
       </div>
     </div>
 
-    <div className="ui-surface rounded-xl p-3">
+    <div className="ui-surface rounded p-3">
       <div className="grid grid-cols-6 gap-1 text-center font-mono text-xs tabular-nums">
         {statLabels.map((label, idx) => {
           const iv = ivs[idx]!;
@@ -234,7 +234,7 @@ export function PokemonDetailCard6({
       </div>
     </div>
 
-    <div className={`ui-surface grid grid-cols-2 ${compact ? '' : 'lg:grid-cols-4 '}gap-x-3 gap-y-2 rounded-xl p-3 font-mono text-xs tabular-nums`}>
+    <div className={`ui-surface grid grid-cols-2 ${compact ? '' : 'lg:grid-cols-4 '}gap-x-3 gap-y-2 rounded p-3 font-mono text-xs tabular-nums`}>
       <div>
         <span className="block text-[11px] text-[var(--text-secondary)]">PID</span>
         <span className="text-[var(--text-primary)]">{pid === null ? '—' : toHex32(pid)}</span>

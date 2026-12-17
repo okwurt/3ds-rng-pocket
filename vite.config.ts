@@ -36,8 +36,8 @@ export default defineConfig({
         short_name: 'PocketFinder',
         description:
           'RNG tools for Pokémon Black/White, X/Y, OR/AS, S/M and US/UM. Find frames offline or use the online Gen 7 clock seed lookup.',
-        theme_color: '#0b0b0d',
-        background_color: '#0b0b0d',
+        theme_color: '#0b0f14',
+        background_color: '#0b0f14',
         display: 'standalone',
         orientation: 'any',
         scope: './',

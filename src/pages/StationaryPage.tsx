@@ -269,7 +269,7 @@ export function StationaryPage() {
         results={
           <>
             {leapInfo && (
-              <div className="rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-3 text-xs text-emerald-200 font-medium">
+              <div className="rounded bg-emerald-500/10 border border-emerald-600/60 p-3 text-xs text-emerald-200 font-medium">
                 {i18n
                   .t('search.leapHitSummary')
                   .replace('{f0}', leapInfo.frame0.toLocaleString())
@@ -279,7 +279,7 @@ export function StationaryPage() {
             )}
 
             {error && (
-              <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
+              <div className="rounded bg-rose-500/10 border border-rose-600/60 p-3 text-xs text-rose-200">
                 {error}
               </div>
             )}
@@ -616,7 +616,7 @@ export function StationaryPage() {
                 onChange={setLeapDelayMax}
               />
             </div>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div className="seg-strip">
               {(
                 [
                   { id: 'timeline', label: i18n.t('search.leapTimeline') },
@@ -630,9 +630,7 @@ export function StationaryPage() {
                     setLeapView(v.id);
                     if (leapInfo) void executeSearch('timelineLeap', targetFrame, v.id);
                   }}
-                  className={`h-8 rounded-lg text-[11px] font-semibold transition ${
-                    leapView === v.id ? 'bg-zinc-800 text-amber-300' : 'text-zinc-400'
-                  }`}
+                  aria-pressed={leapView === v.id}
                 >
                   {v.label}
                 </button>

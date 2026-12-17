@@ -323,7 +323,7 @@ export function EggPage() {
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-zinc-100">{i18n.t('egg.magikarpTitle')}</h2>
                 <span
-                  className={`px-2.5 py-0.5 rounded-full font-mono text-xs font-bold tabular-nums ${
+                  className={`px-2.5 py-0.5 rounded-sm font-mono text-xs font-bold tabular-nums ${
                     karpBits.length === 127
                       ? 'bg-emerald-500/20 text-emerald-300'
                       : 'bg-zinc-800 text-amber-300'

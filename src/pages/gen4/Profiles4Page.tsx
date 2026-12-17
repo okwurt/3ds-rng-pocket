@@ -20,22 +20,8 @@ import { buttonClass, cardClass, fieldClass, labelClass, primaryClass } from '..
 const GAMES: Gen4Game[] = ['diamond', 'pearl', 'platinum', 'heartgold', 'soulsilver'];
 const CONSOLES: Gen4Console[] = ['dslite', 'dsi', '3ds'];
 
-const GAME_BADGES: Record<Gen4Game, string> = {
-  diamond: 'bg-cyan-950 text-cyan-200 ring-1 ring-cyan-800',
-  pearl: 'bg-rose-950 text-rose-200 ring-1 ring-rose-800',
-  platinum: 'bg-zinc-700 text-zinc-100 ring-1 ring-zinc-500',
-  heartgold: 'bg-amber-950 text-amber-200 ring-1 ring-amber-800',
-  soulsilver: 'bg-slate-600 text-slate-100 ring-1 ring-slate-400',
-};
-
-export function gameBadgeClass4(game: Gen4Game): string {
-  return GAME_BADGES[game];
-}
-
-export function gameShort4(game: Gen4Game): string {
-  return game === 'diamond' ? 'D' : game === 'pearl' ? 'P' : game === 'platinum' ? 'Pt'
-    : game === 'heartgold' ? 'HG' : 'SS';
-}
+export { gameBadgeClass4, gameShort4 } from '../../components/layout/gameBadges';
+import { gameBadgeClass4, gameShort4 } from '../../components/layout/gameBadges';
 
 const FIELD_LABELS: Record<string, string> = {
   delayMin: 'Delay min',
@@ -223,13 +209,10 @@ export function Profiles4Page({ store, updateStore }: {
       </label>
       <fieldset className="space-y-1">
         <legend className="text-xs font-medium text-[var(--text-secondary)]">{t('gen4.console')}</legend>
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-800 bg-zinc-950 p-1" role="group" aria-label={t('gen4.console')}>
+        <div className="seg-strip" role="group" aria-label={t('gen4.console')}>
           {CONSOLES.map(console => (
             <button key={console} type="button" aria-pressed={editing.console === console}
-              onClick={() => changeConsole(console)}
-              className={`min-h-10 rounded-lg px-2 py-1.5 text-xs font-bold transition ${editing.console === console
-                ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'text-zinc-400 hover:text-zinc-200'}`}>
+              onClick={() => changeConsole(console)}>
               {t(`gen4.console${console === 'dslite' ? 'Dslite' : console === 'dsi' ? 'Dsi' : '3ds'}`)}
             </button>
           ))}
@@ -276,7 +259,7 @@ export function Profiles4Page({ store, updateStore }: {
         return <li key={profile.id} className="profile-row">
           <button type="button" aria-pressed={profile.id === store.activeProfileId}
             onClick={() => updateStore({ ...store, activeProfileId: profile.id })}
-            className="min-w-0 flex-1 rounded-xl px-2 py-1 text-left hover:bg-zinc-800">
+            className="min-w-0 flex-1 rounded px-2 py-1 text-left hover:bg-[var(--bg-elevated)]">
             <span className="flex items-center gap-1.5 text-sm font-semibold">
               <span className={`shrink-0 rounded px-1 py-0.5 text-[10px] ${gameBadgeClass4(profile.game)}`}>
                 {gameShort4(profile.game)}

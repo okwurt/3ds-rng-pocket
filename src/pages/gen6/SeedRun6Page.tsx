@@ -375,10 +375,10 @@ export function SeedRun6Page({ session, updateSession }: {
             <NumberField label={t('gen6.seedRun.syncFrame')} value={syncFrame} onChange={setSyncFrame} />
             <div>
               <span className="block text-xs font-medium text-zinc-300 mb-1">{t('gen6.seedRun.rate')}</span>
-              <div className="grid grid-cols-2 gap-1 rounded-2xl border border-zinc-800 bg-zinc-900 p-1">
+              <div className="seg-strip">
                 {([SEED_RUN_RATE_INDOORS, SEED_RUN_RATE_OUTDOORS] as const).map(value =>
                   <button key={value} type="button" aria-pressed={rate === value}
-                    className="choice-button min-h-10 rounded-xl px-1 text-xs font-semibold"
+                    className=""
                     onClick={() => setRate(value)}>
                     {value === SEED_RUN_RATE_INDOORS ? t('gen6.seedRun.rateIndoors') : t('gen6.seedRun.rateOutdoors')}
                   </button>)}
@@ -430,10 +430,10 @@ export function SeedRun6Page({ session, updateSession }: {
         </label>
         <div>
           <span className="block text-xs font-medium text-zinc-300 mb-1">PID / EC</span>
-          <div className="grid grid-cols-2 gap-1 rounded-2xl border border-zinc-800 bg-zinc-900 p-1">
+          <div className="seg-strip">
             {(['pid', 'ec'] as const).map(field =>
               <button key={field} type="button" aria-pressed={run.receiptField === field}
-                className="choice-button min-h-10 rounded-xl px-1 text-xs font-semibold uppercase"
+                className=""
                 onClick={() => updateRun({ receiptField: field })}>
                 {field}
               </button>)}

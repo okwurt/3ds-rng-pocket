@@ -1242,7 +1242,7 @@ export default function ClockCameraHelper({
                 {it ? 'Bozza camera' : 'Camera draft'}
               </span>
               <span
-                className={`px-2 py-0.5 rounded-full font-mono text-xs font-bold tabular-nums ${
+                className={`px-2 py-0.5 rounded-sm font-mono text-xs font-bold tabular-nums ${
                   totalCount >= requiredCount
                     ? 'bg-emerald-500/20 text-emerald-300'
                     : 'bg-zinc-800 text-zinc-400'

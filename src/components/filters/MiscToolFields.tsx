@@ -12,7 +12,7 @@ import type { MiscSettings } from '../../engine/gen7/misc7';
 import { useApp } from '../../store/AppContext';
 import { NumberStepper } from '../common/NumberStepper';
 
-export const miscSelectClass = 'mt-1 w-full h-11 min-w-0 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100';
+export const miscSelectClass = 'mt-1 w-full h-11 min-w-0 rounded bg-[var(--bg-deep)] border border-[var(--border-control)] px-2.5 text-xs font-medium text-zinc-100';
 
 const VERSIONS = { S: 'Sun', M: 'Moon', US: 'Ultra Sun', UM: 'Ultra Moon' };
 
@@ -64,7 +64,7 @@ export function MiscToolFields({ settings, onChange }: {
                 onChange={streak => onChange({ ...settings, streak })} />
             )}
           </div>
-          <details className="rounded-xl border border-zinc-800 px-3">
+          <details className="rounded border border-[var(--border-control)] bg-[var(--bg-surface)] px-3">
             <summary className="cursor-pointer py-2.5 text-xs font-semibold text-zinc-300">{i18n.t('search.filters')}</summary>
             {settings.kind === 'festival' ? (
               <div className="space-y-2 pb-3">

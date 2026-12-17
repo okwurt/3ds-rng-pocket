@@ -29,7 +29,7 @@ export function IvCalculator(props: Props) {
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   return (
-    <section className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
+    <section className="rounded border border-[var(--border-control)] bg-[var(--bg-surface)]">
       <button type="button" ref={trigger} aria-expanded={open} onClick={() => setOpen(!open)}
         className="w-full px-3 py-2.5 text-left text-sm font-semibold text-[var(--accent-text)]">
         {i18n.t('filters.calcIvs')} <span aria-hidden="true">{open ? '▴' : '▾'}</span>

@@ -8,7 +8,7 @@ export function Stationary4Page() {
   return <div className={cardClass}>
     <div className="flex flex-wrap items-center gap-2">
       <h1 className="text-base font-bold">{t('gen4.stationaryTitle')}</h1>
-      <span className="rounded-full border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
+      <span className="rounded border border-[var(--accent-border)] bg-[var(--accent-soft)] px-2 py-0.5 font-mono text-[11px] font-semibold tracking-wide text-[var(--accent)] uppercase">
         {t('gen4.stationaryPhase')}
       </span>
     </div>

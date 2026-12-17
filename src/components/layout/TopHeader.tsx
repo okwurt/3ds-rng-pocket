@@ -13,21 +13,21 @@ export type HeaderVersion = GameVersionId | GameVersion6;
 export function getVersionBadgeClass(ver: HeaderVersion): string {
   switch (ver) {
     case 'X':
-      return 'bg-sky-500/20 text-sky-300';
+      return 'vb-x';
     case 'Y':
-      return 'bg-rose-500/20 text-rose-300';
+      return 'vb-y';
     case 'OR':
-      return 'bg-orange-500/20 text-orange-300';
+      return 'vb-or';
     case 'AS':
-      return 'bg-blue-500/20 text-blue-300';
+      return 'vb-as';
     case 'US':
-      return 'bg-orange-500/20 text-orange-300';
+      return 'vb-us';
     case 'UM':
-      return 'bg-indigo-500/20 text-indigo-300';
+      return 'vb-um';
     case 'S':
-      return 'bg-amber-500/20 text-amber-300';
+      return 'vb-s';
     case 'M':
-      return 'bg-sky-500/20 text-sky-300';
+      return 'vb-m';
   }
 }
 
@@ -180,7 +180,7 @@ export function GenerationHeader({
             className="header-popover max-w-xl mx-auto px-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-2 shadow-2xl space-y-1">
+            <div className="rounded bg-[var(--bg-surface)] border border-[var(--border-control)] p-2 shadow-[0_18px_40px_rgba(5,10,16,0.45)] space-y-1">
               {profiles.map((p) => {
                 const active = p.id === activeProfile.id;
                 return (
@@ -259,7 +259,7 @@ export function GenerationHeader({
             className="header-popover max-w-xl mx-auto px-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 shadow-2xl space-y-3">
+            <div className="rounded bg-[var(--bg-surface)] border border-[var(--border-control)] p-3.5 shadow-[0_18px_40px_rgba(5,10,16,0.45)] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[var(--text-primary)]">
                   {seedLabel}
@@ -320,7 +320,7 @@ export function GenerationHeader({
             className="header-popover max-w-xl mx-auto px-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 shadow-2xl space-y-3">
+            <div className="rounded bg-[var(--bg-surface)] border border-[var(--border-control)] p-3.5 shadow-[0_18px_40px_rgba(5,10,16,0.45)] space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[var(--accent-text)] flex items-center gap-1.5">
                   <Target className="w-3.5 h-3.5" />

@@ -4,6 +4,8 @@ import {
   loadProfileStore4, loadSession4, saveProfileStore4, saveSession4,
   type ProfileStore4,
 } from '../../services/gen4Storage';
+import { isCalibrated4 } from '../../engine/gen4/profile4';
+import { isCalibrated5 } from '../../engine/gen5/profile5';
 import {
   loadProfileStore5, loadSession5, saveProfileStore5, saveSession5,
   type ProfileStore5, type Session5,
@@ -14,11 +16,8 @@ import { Stationary4Page } from '../gen4/Stationary4Page';
 import { Id5Page } from './Id5Page';
 import { Profiles5Page } from './Profiles5Page';
 
-export function gameBadgeClass5(game: 'black' | 'white'): string {
-  return game === 'black'
-    ? 'bg-zinc-800 text-zinc-100 ring-1 ring-zinc-600'
-    : 'bg-zinc-100 text-zinc-900';
-}
+export { gameBadgeClass5 } from '../../components/layout/gameBadges';
+import { gameBadgeClass5 } from '../../components/layout/gameBadges';
 
 export default function Gen5Shell() {
   const {
@@ -157,16 +156,44 @@ export default function Gen5Shell() {
         </label>
       </div>
     </header>
+    {dsGen === 'gen5' ? (
+      <div className="status-strip" role="status">
+        <span>
+          <span className={`lamp ${isCalibrated5(profile) ? 'lamp-on' : 'lamp-warn'}`} aria-hidden="true" />
+          {isCalibrated5(profile) ? <span className="ok">Cal OK</span> : <span className="warn">Cal —</span>}
+        </span>
+        <span>Profile <b>{profile.name}</b></span>
+        <span>Game <b>{profile.game === 'black' ? 'Black' : 'White'}</b></span>
+        <span>Console <b>{profile.console.toUpperCase()}</b></span>
+        {profile.timer0Min !== null && profile.timer0Max !== null && (
+          <span>Timer0 <b>{profile.timer0Min.toString(16).toUpperCase()}–{profile.timer0Max.toString(16).toUpperCase()}</b></span>
+        )}
+        {profile.vcount !== null && <span>VC <b>{profile.vcount}</b></span>}
+        {profile.vframe !== null && <span>VF <b>{profile.vframe}</b></span>}
+        {profile.gxstat !== null && <span>GX <b>{profile.gxstat}</b></span>}
+      </div>
+    ) : (
+      <div className="status-strip" role="status">
+        <span>
+          <span className={`lamp ${isCalibrated4(profile4) ? 'lamp-on' : 'lamp-warn'}`} aria-hidden="true" />
+          {isCalibrated4(profile4) ? <span className="ok">Cal OK</span> : <span className="warn">Cal —</span>}
+        </span>
+        <span>Profile <b>{profile4.name}</b></span>
+        <span>Game <b>{gameShort4(profile4.game)}</b></span>
+        <span>Console <b>{profile4.console.toUpperCase()}</b></span>
+        {profile4.delayMin !== null && profile4.delayMax !== null && (
+          <span>Delay <b>{profile4.delayMin}–{profile4.delayMax}</b></span>
+        )}
+        {profile4.targetSecond !== null && <span>Sec <b>{profile4.targetSecond}</b></span>}
+      </div>
+    )}
     {(profileSaveFailed || sessionSaveFailed) &&
       <p role="alert" className="px-3 py-1 text-xs text-rose-300">{t('gen6.storageError')}</p>}
     <main ref={mainRef} className="flex-1 w-full max-w-xl mx-auto px-3 pt-3 pb-20 lg:pb-6">
-      <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl border border-zinc-800 bg-zinc-950 p-1" role="group" aria-label={t('ds.title')}>
+      <div className="seg-strip mb-3" role="group" aria-label={t('ds.title')}>
         {(['gen4', 'gen5'] as const).map(gen => (
           <button key={gen} type="button" aria-pressed={dsGen === gen}
-            onClick={() => setDsGen(gen)}
-            className={`min-h-10 rounded-lg px-2 py-1.5 text-xs font-bold transition ${dsGen === gen
-              ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-              : 'text-zinc-400 hover:text-zinc-200'}`}>
+            onClick={() => setDsGen(gen)}>
             {t(`ds.${gen}`)}
           </button>
         ))}

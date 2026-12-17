@@ -245,13 +245,10 @@ export function Profiles5Page({ store, updateStore }: {
       </div>
       <fieldset className="space-y-1">
         <legend className="text-xs font-medium text-[var(--text-secondary)]">{t('gen5.console')}</legend>
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-800 bg-zinc-950 p-1" role="group" aria-label={t('gen5.console')}>
+        <div className="seg-strip" role="group" aria-label={t('gen5.console')}>
           {CONSOLES.map(console => (
             <button key={console} type="button" aria-pressed={editing.console === console}
-              onClick={() => changeConsole(console)}
-              className={`min-h-10 rounded-lg px-2 py-1.5 text-xs font-bold transition ${editing.console === console
-                ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
-                : 'text-zinc-400 hover:text-zinc-200'}`}>
+              onClick={() => changeConsole(console)}>
               {t(`gen5.console${console === 'ds' ? 'Ds' : console === 'dsi' ? 'Dsi' : '3ds'}`)}
             </button>
           ))}
@@ -305,7 +302,7 @@ export function Profiles5Page({ store, updateStore }: {
         return <li key={profile.id} className="profile-row">
           <button type="button" aria-pressed={profile.id === store.activeProfileId}
             onClick={() => updateStore({ ...store, activeProfileId: profile.id })}
-            className="min-w-0 flex-1 rounded-xl px-2 py-1 text-left hover:bg-zinc-800">
+            className="min-w-0 flex-1 rounded px-2 py-1 text-left hover:bg-[var(--bg-elevated)]">
             <span className="flex items-center gap-1.5 text-sm font-semibold">
               <span className={`shrink-0 rounded px-1 py-0.5 text-[10px] ${gameBadgeClass5(profile.game)}`}>{profile.game === 'black' ? 'B' : 'W'}</span>
               <span className="truncate">{profile.name}</span>

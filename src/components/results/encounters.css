@@ -27,8 +27,8 @@
 }
 
 .encounter-workspace .workspace-params :is(select, .number-control) {
-  background: var(--bg-elevated);
-  border-color: transparent;
+  background: var(--bg-deep);
+  border-color: var(--border-control);
   font-size: 13px;
 }
 
@@ -157,6 +157,7 @@
   border-bottom: 1px solid var(--border-subtle);
   text-align: left;
   font-size: 12px;
+  font-family: var(--font-mono);
   color: var(--text-secondary);
 }
 
@@ -194,8 +195,8 @@
   }
 
   .encounter-workspace :is(.workspace-params, .workspace-actions) {
-    background: #111114;
-    border-right: 1px solid var(--border-subtle);
+    background: var(--bg-rail);
+    border-right: 1px solid var(--border-control);
     padding: 6px 12px;
   }
 
@@ -250,7 +251,11 @@
     top: 0;
     height: 34px;
     min-height: 34px;
-    background: #1a1a1e;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-control);
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .08em;
     z-index: 1;
     font-size: clamp(10px, 1.48cqw, 13px);
   }
@@ -263,7 +268,7 @@
   .encounter-identity strong, .encounter-status, .encounter-traits > :last-child, .encounter-timing > :last-child { margin: 0; }
   .encounter-identity strong, .encounter-timing span { font-variant-numeric: tabular-nums; }
 
-  .encounter-row { color: #d7d7de; }
+  .encounter-row { color: #b8c6d4; }
   .encounter-identity strong { white-space: nowrap; }
   .encounter-workspace .result-viewport.wide-frame > :is(ul, div) {
     min-width: 930px;

@@ -176,7 +176,7 @@ export function FilterBottomSheet({
 
           <div className="space-y-1.5">
             <span className="block text-xs font-medium text-[var(--text-secondary)]">Shiny</span>
-            <div className={`grid ${allowSquareShiny ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]`}>
+            <div className={`grid ${allowSquareShiny ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded bg-[var(--bg-deep)] border border-[var(--border-control)]`}>
               <button
                 type="button"
                 onClick={() => onChange({ ...filter, shinyOnly: false, squareShinyOnly: false })}
@@ -371,7 +371,7 @@ export function FilterBottomSheet({
               <span className="block text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.ability')}
               </span>
-              <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded bg-[var(--bg-deep)] border border-[var(--border-control)]">
                 {[
                   { v: 0, l: '-' },
                   { v: 1, l: '1' },
@@ -395,7 +395,7 @@ export function FilterBottomSheet({
               <span className="block text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.gender')}
               </span>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded bg-[var(--bg-deep)] border border-[var(--border-control)]">
                 {[
                   { v: 0, l: '-' },
                   { v: 1, l: '♂' },
@@ -466,7 +466,7 @@ export function FilterBottomSheet({
                 <span className="block text-xs font-medium text-[var(--text-secondary)]">
                   {i18n.t('filters.ball')}
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                <div className="grid grid-cols-3 gap-1 p-1 rounded bg-[var(--bg-deep)] border border-[var(--border-control)]">
                   {[
                     { v: 0, l: '-' },
                     { v: 1, l: '♂' },
@@ -489,7 +489,7 @@ export function FilterBottomSheet({
                 <span className="block text-xs font-medium text-[var(--text-secondary)]">
                   {i18n.t('filters.natureInherit')}
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
+                <div className="grid grid-cols-3 gap-1 p-1 rounded bg-[var(--bg-deep)] border border-[var(--border-control)]">
                   {[
                     { v: 0, l: '-' },
                     { v: 1, l: '♂' },
@@ -574,7 +574,7 @@ export function FilterBottomSheet({
           <button
             type="button"
             onClick={onClose}
-            className="ui-btn-primary w-full h-12 rounded-xl font-bold text-sm active:scale-[0.99] transition"
+            className="ui-btn-primary w-full h-12 rounded font-bold text-sm active:scale-[0.99] transition"
           >
             {i18n.t('filters.apply')}
           </button>
