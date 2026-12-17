@@ -74,9 +74,45 @@ export class MT19937 {
     return (word ^ (word >>> 18)) >>> 0;
   }
 
+  /**
+   * Regenerate one full 624-word block in place. Only valid when the
+   * current index is 0; produces exactly the state that 624 successive
+   * twistWord() calls would produce from that alignment (the canonical
+   * two-loop block generation is the same recurrence, unrolled).
+   */
+  private twistBlock(): void {
+    const s = this.state;
+    const N = STATE_SIZE;
+    const M = PERIOD_OFFSET;
+    for (let k = 0; k < N - M; k++) {
+      const y = (s[k]! & 0x80000000) | (s[k + 1]! & 0x7fffffff);
+      s[k] = (s[k + M]! ^ (y >>> 1) ^ ((y & 1) ? 0x9908b0df : 0)) >>> 0;
+    }
+    for (let k = N - M; k < N - 1; k++) {
+      const y = (s[k]! & 0x80000000) | (s[k + 1]! & 0x7fffffff);
+      s[k] = (s[k + M - N]! ^ (y >>> 1) ^ ((y & 1) ? 0x9908b0df : 0)) >>> 0;
+    }
+    const y = (s[N - 1]! & 0x80000000) | (s[0]! & 0x7fffffff);
+    s[N - 1] = (s[M - 1]! ^ (y >>> 1) ^ ((y & 1) ? 0x9908b0df : 0)) >>> 0;
+  }
+
   advance(count: number): void {
     if (!Number.isSafeInteger(count) || count < 0) throw new RangeError('Invalid MT19937 advance');
-    for (let i = 0; i < count; i++) this.twistWord();
+    let remaining = count;
+    // Align to a block boundary, then take whole blocks at block speed;
+    // the state and stream position are identical either way.
+    while (remaining > 0 && this.index !== 0) {
+      this.twistWord();
+      remaining--;
+    }
+    while (remaining >= STATE_SIZE) {
+      this.twistBlock();
+      remaining -= STATE_SIZE;
+    }
+    while (remaining > 0) {
+      this.twistWord();
+      remaining--;
+    }
   }
 
   /** Untwisted word shown as State in 3DSRNGTool. */

@@ -26,3 +26,6 @@ export * from './gen5/iv5';
 export * from './gen5/initialAdvances5';
 export * from './gen5/id5';
 export * from './gen5/searchId5';
+export * from './gen4/lcrng';
+export * from './gen4/seedTime4';
+export * from './gen4/profile4';
