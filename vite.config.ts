@@ -32,10 +32,10 @@ export default defineConfig({
       },
       manifest: {
         id: './',
-        name: '3DS RNG Pocket',
-        short_name: '3DS RNG',
+        name: 'PocketFinder',
+        short_name: 'PocketFinder',
         description:
-          'RNG tools for Pokémon X/Y, OR/AS, S/M and US/UM. Find frames offline or use the online Gen 7 clock seed lookup.',
+          'RNG tools for Pokémon Black/White, X/Y, OR/AS, S/M and US/UM. Find frames offline or use the online Gen 7 clock seed lookup.',
         theme_color: '#0b0b0d',
         background_color: '#0b0b0d',
         display: 'standalone',

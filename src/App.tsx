@@ -13,6 +13,7 @@ import { WildPage } from './pages/WildPage';
 import { AppProvider, useApp } from './store/AppContext';
 
 const Gen6Shell = lazy(() => import('./pages/gen6/Gen6Shell'));
+const Gen5Shell = lazy(() => import('./pages/gen5/Gen5Shell'));
 
 function AppShell() {
   const { activeGen, activeTab, moreSection, selectSection7, i18n } = useApp();
@@ -22,6 +23,9 @@ function AppShell() {
   }
   if (activeGen === 'gen6') {
     return <Suspense fallback={<p className="p-4 text-zinc-300">{i18n.t('gen6.loading')}</p>}><Gen6Shell /></Suspense>;
+  }
+  if (activeGen === 'ds') {
+    return <Suspense fallback={<p className="p-4 text-zinc-300">{i18n.t('gen6.loading')}</p>}><Gen5Shell /></Suspense>;
   }
 
   return (

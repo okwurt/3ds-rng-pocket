@@ -12,8 +12,8 @@ import {
 } from '../services/profileStorage';
 import { DEFAULT_SEED_API_BASE } from '../services/sfmtSeedApi';
 
-import { useNavigation, type ActiveGen, type AppTab, type MoreSection, type NavigationSection, type SeedMode6 } from './navigation';
-export type { ActiveGen, AppTab, MoreSection } from './navigation';
+import { useNavigation, type ActiveGen, type AppTab, type DsSection, type MoreSection, type NavigationSection, type SeedMode6 } from './navigation';
+export type { ActiveGen, AppTab, DsSection, MoreSection } from './navigation';
 
 export type ClockVisualStyle = 'svg' | 'sprite';
 
@@ -90,6 +90,8 @@ interface AppContextValue {
   more6: MoreSection;
   seedMode6: SeedMode6;
   selectSection6: (section: NavigationSection, mode?: SeedMode6) => void;
+  tabDs: DsSection;
+  selectSectionDs: (section: DsSection) => void;
 
   profileStore: ProfileStoreData;
   activeProfile: TrainerProfile;

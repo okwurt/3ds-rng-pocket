@@ -10,6 +10,7 @@ import type {
   MainGen7SearchRequest,
   MainSearchOutput,
 } from '../engine/gen7/searches';
+import type { Id5SearchOutput, Id5SearchRequest } from '../engine/gen5/searchId5';
 import type { WorkerCommand, WorkerRequest, WorkerResponse } from './protocol';
 
 type CompletedSearch = Extract<WorkerResponse, { payload: unknown }>;
@@ -193,6 +194,11 @@ export function useSearchWorker(scope?: string) {
     [dispatch],
   );
 
+  const runId5Search = useCallback(
+    (payload: Id5SearchRequest) => dispatch<Id5SearchOutput>({ type: 'ID5_SEARCH', payload }),
+    [dispatch],
+  );
+
   const searchTimeline6 = useCallback(
     (payload: Extract<WorkerCommand, { type: 'TIMELINE6_SEARCH' }>['payload']) =>
       dispatch<Extract<CompletedSearch, { type: 'TIMELINE6_DONE' }>['payload']>({ type: 'TIMELINE6_SEARCH', payload }),
@@ -200,6 +206,7 @@ export function useSearchWorker(scope?: string) {
   );
 
   return {
+    runId5Search,
     searchTimeline6,
     isRunning,
     progress,

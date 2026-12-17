@@ -34,10 +34,38 @@ export function HomeMenuPage() {
         <div className="lg:border-b lg:border-[var(--border-subtle)]">
           <GenerationLink generation="gen7" versions={['US', 'UM', 'S', 'M']} />
           <GenerationLink generation="gen6" versions={['X', 'Y', 'OR', 'AS']} />
+          <DsLink />
         </div>
       </main>
       <footer className="pb-6 text-xs text-[var(--text-secondary)]">{i18n.t('home.credits')}</footer>
     </div>
+  );
+}
+
+function DsLink() {
+  const { i18n, setActiveGen } = useApp();
+  return (
+    <button
+      type="button"
+      data-gen="ds"
+      className="flex w-full items-center justify-between gap-2 border-t border-[var(--border-subtle)] py-6 text-left hover:bg-white/5 focus-visible:outline-[var(--accent)]"
+      onClick={() => setActiveGen('ds')}
+    >
+      <span>
+        <span className="block text-[22px] font-semibold tracking-tight text-[var(--accent)]">
+          {i18n.t('home.dsTitle')}
+        </span>
+        <span className="mt-1 block text-sm">{i18n.t('home.dsGames')}</span>
+        <span aria-hidden="true" className="mt-3.5 flex gap-2">
+          <span className="min-w-6 rounded bg-zinc-800 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-zinc-100 ring-1 ring-zinc-600">B</span>
+          <span className="min-w-6 rounded bg-zinc-100 px-1.5 py-0.5 text-center font-mono text-xs font-semibold text-zinc-900">W</span>
+          <span className="rounded px-1.5 py-0.5 font-mono text-xs font-semibold text-[var(--text-secondary)]">
+            {i18n.t('home.dsGen4Note')}
+          </span>
+        </span>
+      </span>
+      <ChevronRight className="shrink-0" size={21} aria-hidden="true" />
+    </button>
   );
 }
 

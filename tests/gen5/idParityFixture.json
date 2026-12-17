@@ -1,0 +1,1700 @@
+[
+ {
+  "date": "2026-01-01",
+  "time": "03:47:26",
+  "timer0": 3195,
+  "keypressBits": 0,
+  "keypresses": [],
+  "advances": 31,
+  "seedHex": "406052D7240F5C87",
+  "tid": 0,
+  "sid": 29246,
+  "tsvGen5": 3655,
+  "tsvModern": 1827
+ },
+ {
+  "date": "2026-01-01",
+  "time": "07:33:56",
+  "timer0": 3195,
+  "keypressBits": 0,
+  "keypresses": [],
+  "advances": 35,
+  "seedHex": "53053FB54B2C7D25",
+  "tid": 0,
+  "sid": 56579,
+  "tsvGen5": 7072,
+  "tsvModern": 3536
+ },
+ {
+  "date": "2026-01-01",
+  "time": "04:49:41",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 28,
+  "seedHex": "78BAF9D74ABA178C",
+  "tid": 0,
+  "sid": 9658,
+  "tsvGen5": 1207,
+  "tsvModern": 603
+ },
+ {
+  "date": "2026-01-01",
+  "time": "19:06:03",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 25,
+  "seedHex": "E13BAD5B594CF16A",
+  "tid": 0,
+  "sid": 1457,
+  "tsvGen5": 182,
+  "tsvModern": 91
+ },
+ {
+  "date": "2026-01-01",
+  "time": "00:22:58",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 30,
+  "seedHex": "C9674D0A11E87531",
+  "tid": 0,
+  "sid": 10761,
+  "tsvGen5": 1345,
+  "tsvModern": 672
+ },
+ {
+  "date": "2026-01-01",
+  "time": "07:06:51",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 30,
+  "seedHex": "9A06F91A9E56C95C",
+  "tid": 0,
+  "sid": 5479,
+  "tsvGen5": 684,
+  "tsvModern": 342
+ },
+ {
+  "date": "2026-01-01",
+  "time": "12:47:38",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 29,
+  "seedHex": "C657A8D9A79FE78C",
+  "tid": 0,
+  "sid": 43602,
+  "tsvGen5": 5450,
+  "tsvModern": 2725
+ },
+ {
+  "date": "2026-01-01",
+  "time": "00:39:48",
+  "timer0": 3195,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 33,
+  "seedHex": "E384FA690DDD1812",
+  "tid": 0,
+  "sid": 30441,
+  "tsvGen5": 3805,
+  "tsvModern": 1902
+ },
+ {
+  "date": "2026-01-01",
+  "time": "05:37:17",
+  "timer0": 3195,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 28,
+  "seedHex": "45698FCAE034D3A7",
+  "tid": 0,
+  "sid": 41805,
+  "tsvGen5": 5225,
+  "tsvModern": 2612
+ },
+ {
+  "date": "2026-01-01",
+  "time": "18:57:00",
+  "timer0": 3195,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 31,
+  "seedHex": "376C594CB18DE472",
+  "tid": 0,
+  "sid": 60136,
+  "tsvGen5": 7517,
+  "tsvModern": 3758
+ },
+ {
+  "date": "2026-01-01",
+  "time": "19:31:33",
+  "timer0": 3195,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 30,
+  "seedHex": "E588B8AFD27C574F",
+  "tid": 0,
+  "sid": 5057,
+  "tsvGen5": 632,
+  "tsvModern": 316
+ },
+ {
+  "date": "2026-01-01",
+  "time": "11:48:34",
+  "timer0": 3195,
+  "keypressBits": 16,
+  "keypresses": [
+   "A"
+  ],
+  "advances": 29,
+  "seedHex": "A35A97913FA187CF",
+  "tid": 0,
+  "sid": 22020,
+  "tsvGen5": 2752,
+  "tsvModern": 1376
+ },
+ {
+  "date": "2026-01-01",
+  "time": "04:38:09",
+  "timer0": 3195,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 29,
+  "seedHex": "65F33A04D1EBBBF8",
+  "tid": 0,
+  "sid": 58625,
+  "tsvGen5": 7328,
+  "tsvModern": 3664
+ },
+ {
+  "date": "2026-01-01",
+  "time": "17:05:13",
+  "timer0": 3195,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 32,
+  "seedHex": "1354E06A3A626CFB",
+  "tid": 0,
+  "sid": 33871,
+  "tsvGen5": 4233,
+  "tsvModern": 2116
+ },
+ {
+  "date": "2026-01-01",
+  "time": "21:29:45",
+  "timer0": 3195,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 26,
+  "seedHex": "49E389A232C8D061",
+  "tid": 0,
+  "sid": 38057,
+  "tsvGen5": 4757,
+  "tsvModern": 2378
+ },
+ {
+  "date": "2026-01-01",
+  "time": "04:35:34",
+  "timer0": 3195,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 31,
+  "seedHex": "D7837888B909D280",
+  "tid": 0,
+  "sid": 57818,
+  "tsvGen5": 7227,
+  "tsvModern": 3613
+ },
+ {
+  "date": "2026-01-01",
+  "time": "14:32:40",
+  "timer0": 3195,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 31,
+  "seedHex": "4E147886E2F7A548",
+  "tid": 0,
+  "sid": 31410,
+  "tsvGen5": 3926,
+  "tsvModern": 1963
+ },
+ {
+  "date": "2026-01-01",
+  "time": "17:28:21",
+  "timer0": 3195,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 31,
+  "seedHex": "9D538EAC7EBD0918",
+  "tid": 0,
+  "sid": 17783,
+  "tsvGen5": 2222,
+  "tsvModern": 1111
+ },
+ {
+  "date": "2026-01-01",
+  "time": "17:19:30",
+  "timer0": 3196,
+  "keypressBits": 0,
+  "keypresses": [],
+  "advances": 34,
+  "seedHex": "F97D291FFC8A17BC",
+  "tid": 0,
+  "sid": 12335,
+  "tsvGen5": 1541,
+  "tsvModern": 770
+ },
+ {
+  "date": "2026-01-01",
+  "time": "06:42:03",
+  "timer0": 3196,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 21,
+  "seedHex": "7D25A77A47926CF0",
+  "tid": 0,
+  "sid": 24232,
+  "tsvGen5": 3029,
+  "tsvModern": 1514
+ },
+ {
+  "date": "2026-01-01",
+  "time": "07:29:02",
+  "timer0": 3196,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 30,
+  "seedHex": "78B70504E0B27547",
+  "tid": 0,
+  "sid": 56998,
+  "tsvGen5": 7124,
+  "tsvModern": 3562
+ },
+ {
+  "date": "2026-01-01",
+  "time": "13:05:33",
+  "timer0": 3196,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 31,
+  "seedHex": "C919AFC993E98EEE",
+  "tid": 0,
+  "sid": 26940,
+  "tsvGen5": 3367,
+  "tsvModern": 1683
+ },
+ {
+  "date": "2026-01-01",
+  "time": "16:31:28",
+  "timer0": 3196,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 32,
+  "seedHex": "E06940EB4327C671",
+  "tid": 0,
+  "sid": 49571,
+  "tsvGen5": 6196,
+  "tsvModern": 3098
+ },
+ {
+  "date": "2026-01-01",
+  "time": "16:47:52",
+  "timer0": 3196,
+  "keypressBits": 8,
+  "keypresses": [
+   "Y"
+  ],
+  "advances": 29,
+  "seedHex": "884C19C743C9A796",
+  "tid": 0,
+  "sid": 57211,
+  "tsvGen5": 7151,
+  "tsvModern": 3575
+ },
+ {
+  "date": "2026-01-01",
+  "time": "06:05:42",
+  "timer0": 3196,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 27,
+  "seedHex": "5E7CECF0DFEB32DF",
+  "tid": 0,
+  "sid": 14022,
+  "tsvGen5": 1752,
+  "tsvModern": 876
+ },
+ {
+  "date": "2026-01-01",
+  "time": "19:36:21",
+  "timer0": 3196,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 25,
+  "seedHex": "2ED9EA6ED982D5D1",
+  "tid": 0,
+  "sid": 2410,
+  "tsvGen5": 301,
+  "tsvModern": 150
+ },
+ {
+  "date": "2026-01-01",
+  "time": "05:48:45",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 31,
+  "seedHex": "39EC300701E5E6DF",
+  "tid": 0,
+  "sid": 11709,
+  "tsvGen5": 1463,
+  "tsvModern": 731
+ },
+ {
+  "date": "2026-01-01",
+  "time": "06:45:17",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 27,
+  "seedHex": "78BF11E92ACFE9C1",
+  "tid": 0,
+  "sid": 40908,
+  "tsvGen5": 5113,
+  "tsvModern": 2556
+ },
+ {
+  "date": "2026-01-01",
+  "time": "08:13:00",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 30,
+  "seedHex": "99CA9BEADE10EBA2",
+  "tid": 0,
+  "sid": 20538,
+  "tsvGen5": 2567,
+  "tsvModern": 1283
+ },
+ {
+  "date": "2026-01-01",
+  "time": "05:35:32",
+  "timer0": 3196,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 26,
+  "seedHex": "4AA5F3951B72CD38",
+  "tid": 0,
+  "sid": 16992,
+  "tsvGen5": 2124,
+  "tsvModern": 1062
+ },
+ {
+  "date": "2026-01-01",
+  "time": "14:09:51",
+  "timer0": 3196,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 33,
+  "seedHex": "BA8C9A2F540BFF8C",
+  "tid": 0,
+  "sid": 41253,
+  "tsvGen5": 5156,
+  "tsvModern": 2578
+ },
+ {
+  "date": "2026-01-01",
+  "time": "20:28:13",
+  "timer0": 3196,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 32,
+  "seedHex": "64D04BBF3D3EB89B",
+  "tid": 0,
+  "sid": 16301,
+  "tsvGen5": 2037,
+  "tsvModern": 1018
+ },
+ {
+  "date": "2026-01-01",
+  "time": "00:43:01",
+  "timer0": 3196,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 31,
+  "seedHex": "A165D91F1B890332",
+  "tid": 0,
+  "sid": 25087,
+  "tsvGen5": 3135,
+  "tsvModern": 1567
+ },
+ {
+  "date": "2026-01-01",
+  "time": "04:38:23",
+  "timer0": 3196,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 32,
+  "seedHex": "4B440DF9EC0C98BE",
+  "tid": 0,
+  "sid": 46648,
+  "tsvGen5": 5831,
+  "tsvModern": 2915
+ },
+ {
+  "date": "2026-01-01",
+  "time": "21:07:05",
+  "timer0": 3196,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 28,
+  "seedHex": "86A03001547D3609",
+  "tid": 0,
+  "sid": 4137,
+  "tsvGen5": 517,
+  "tsvModern": 258
+ },
+ {
+  "date": "2026-01-01",
+  "time": "23:00:16",
+  "timer0": 3196,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 35,
+  "seedHex": "C2B49EBC795917EE",
+  "tid": 0,
+  "sid": 60736,
+  "tsvGen5": 7592,
+  "tsvModern": 3796
+ },
+ {
+  "date": "2026-01-01",
+  "time": "08:33:59",
+  "timer0": 3196,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 30,
+  "seedHex": "0585211FD5F6D9DA",
+  "tid": 0,
+  "sid": 50113,
+  "tsvGen5": 6264,
+  "tsvModern": 3132
+ },
+ {
+  "date": "2026-01-01",
+  "time": "12:18:39",
+  "timer0": 3196,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 30,
+  "seedHex": "78FA86068019FDDB",
+  "tid": 0,
+  "sid": 30514,
+  "tsvGen5": 3814,
+  "tsvModern": 1907
+ },
+ {
+  "date": "2026-01-01",
+  "time": "18:18:49",
+  "timer0": 3196,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 29,
+  "seedHex": "83DA3D34370B68A0",
+  "tid": 0,
+  "sid": 37004,
+  "tsvGen5": 4625,
+  "tsvModern": 2312
+ },
+ {
+  "date": "2026-01-02",
+  "time": "07:58:28",
+  "timer0": 3195,
+  "keypressBits": 0,
+  "keypresses": [],
+  "advances": 28,
+  "seedHex": "137A4BABA8CECEDA",
+  "tid": 0,
+  "sid": 37305,
+  "tsvGen5": 4663,
+  "tsvModern": 2331
+ },
+ {
+  "date": "2026-01-02",
+  "time": "07:45:21",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 32,
+  "seedHex": "FE0373B739AAFE91",
+  "tid": 0,
+  "sid": 11290,
+  "tsvGen5": 1411,
+  "tsvModern": 705
+ },
+ {
+  "date": "2026-01-02",
+  "time": "08:56:30",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 32,
+  "seedHex": "519E38E67387E516",
+  "tid": 0,
+  "sid": 13116,
+  "tsvGen5": 1639,
+  "tsvModern": 819
+ },
+ {
+  "date": "2026-01-02",
+  "time": "03:00:29",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 33,
+  "seedHex": "6661D9522D0B989E",
+  "tid": 0,
+  "sid": 1832,
+  "tsvGen5": 229,
+  "tsvModern": 114
+ },
+ {
+  "date": "2026-01-02",
+  "time": "06:34:54",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 30,
+  "seedHex": "003876A24DC471CD",
+  "tid": 0,
+  "sid": 27447,
+  "tsvGen5": 3430,
+  "tsvModern": 1715
+ },
+ {
+  "date": "2026-01-02",
+  "time": "12:40:49",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 34,
+  "seedHex": "00D8D88E8520A02F",
+  "tid": 0,
+  "sid": 44519,
+  "tsvGen5": 5564,
+  "tsvModern": 2782
+ },
+ {
+  "date": "2026-01-02",
+  "time": "21:29:27",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 25,
+  "seedHex": "F2D8DDC8CAC56566",
+  "tid": 0,
+  "sid": 37114,
+  "tsvGen5": 4639,
+  "tsvModern": 2319
+ },
+ {
+  "date": "2026-01-02",
+  "time": "15:44:27",
+  "timer0": 3195,
+  "keypressBits": 16,
+  "keypresses": [
+   "A"
+  ],
+  "advances": 33,
+  "seedHex": "63268C71AB6DC50B",
+  "tid": 0,
+  "sid": 53087,
+  "tsvGen5": 6635,
+  "tsvModern": 3317
+ },
+ {
+  "date": "2026-01-02",
+  "time": "17:16:21",
+  "timer0": 3195,
+  "keypressBits": 16,
+  "keypresses": [
+   "A"
+  ],
+  "advances": 26,
+  "seedHex": "0273FD860A92FC12",
+  "tid": 0,
+  "sid": 52517,
+  "tsvGen5": 6564,
+  "tsvModern": 3282
+ },
+ {
+  "date": "2026-01-02",
+  "time": "11:12:37",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 28,
+  "seedHex": "297104250D7498E2",
+  "tid": 0,
+  "sid": 10105,
+  "tsvGen5": 1263,
+  "tsvModern": 631
+ },
+ {
+  "date": "2026-01-02",
+  "time": "13:31:57",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 22,
+  "seedHex": "BE66E629A1DDD6BF",
+  "tid": 0,
+  "sid": 36877,
+  "tsvGen5": 4609,
+  "tsvModern": 2304
+ },
+ {
+  "date": "2026-01-02",
+  "time": "18:47:42",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 32,
+  "seedHex": "397B85DC1952F63D",
+  "tid": 0,
+  "sid": 11472,
+  "tsvGen5": 1434,
+  "tsvModern": 717
+ },
+ {
+  "date": "2026-01-02",
+  "time": "22:09:06",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 34,
+  "seedHex": "B2A196250F9AE3FD",
+  "tid": 0,
+  "sid": 44818,
+  "tsvGen5": 5602,
+  "tsvModern": 2801
+ },
+ {
+  "date": "2026-01-02",
+  "time": "23:53:30",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 28,
+  "seedHex": "7685117D8DA9C14E",
+  "tid": 0,
+  "sid": 31183,
+  "tsvGen5": 3897,
+  "tsvModern": 1948
+ },
+ {
+  "date": "2026-01-02",
+  "time": "21:50:29",
+  "timer0": 3195,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 27,
+  "seedHex": "DFEC82D0301D75BA",
+  "tid": 0,
+  "sid": 26429,
+  "tsvGen5": 3303,
+  "tsvModern": 1651
+ },
+ {
+  "date": "2026-01-02",
+  "time": "02:55:49",
+  "timer0": 3195,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 33,
+  "seedHex": "11962C322BACF0C7",
+  "tid": 0,
+  "sid": 27988,
+  "tsvGen5": 3498,
+  "tsvModern": 1749
+ },
+ {
+  "date": "2026-01-02",
+  "time": "07:19:37",
+  "timer0": 3195,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 31,
+  "seedHex": "D03C7556A2B21A8A",
+  "tid": 0,
+  "sid": 52602,
+  "tsvGen5": 6575,
+  "tsvModern": 3287
+ },
+ {
+  "date": "2026-01-02",
+  "time": "12:11:39",
+  "timer0": 3195,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 33,
+  "seedHex": "203656ED20AC8F75",
+  "tid": 0,
+  "sid": 32878,
+  "tsvGen5": 4109,
+  "tsvModern": 2054
+ },
+ {
+  "date": "2026-01-02",
+  "time": "17:20:43",
+  "timer0": 3195,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 23,
+  "seedHex": "12F8B7A0CD3A84FB",
+  "tid": 0,
+  "sid": 36382,
+  "tsvGen5": 4547,
+  "tsvModern": 2273
+ },
+ {
+  "date": "2026-01-02",
+  "time": "18:14:07",
+  "timer0": 3195,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 32,
+  "seedHex": "024A36990389490C",
+  "tid": 0,
+  "sid": 17778,
+  "tsvGen5": 2222,
+  "tsvModern": 1111
+ },
+ {
+  "date": "2026-01-02",
+  "time": "05:54:33",
+  "timer0": 3195,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 29,
+  "seedHex": "D4C8EB92607B83B1",
+  "tid": 0,
+  "sid": 57844,
+  "tsvGen5": 7230,
+  "tsvModern": 3615
+ },
+ {
+  "date": "2026-01-02",
+  "time": "11:14:22",
+  "timer0": 3195,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 28,
+  "seedHex": "89281257D46E40BF",
+  "tid": 0,
+  "sid": 43537,
+  "tsvGen5": 5442,
+  "tsvModern": 2721
+ },
+ {
+  "date": "2026-01-02",
+  "time": "12:21:09",
+  "timer0": 3195,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 33,
+  "seedHex": "09FD70D19A4B5979",
+  "tid": 0,
+  "sid": 18445,
+  "tsvGen5": 2305,
+  "tsvModern": 1152
+ },
+ {
+  "date": "2026-01-02",
+  "time": "23:23:16",
+  "timer0": 3195,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 32,
+  "seedHex": "7E0BA87A1E446B69",
+  "tid": 0,
+  "sid": 4170,
+  "tsvGen5": 521,
+  "tsvModern": 260
+ },
+ {
+  "date": "2026-01-02",
+  "time": "01:30:11",
+  "timer0": 3195,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 35,
+  "seedHex": "FF696CBF2D1B04F4",
+  "tid": 0,
+  "sid": 36905,
+  "tsvGen5": 4613,
+  "tsvModern": 2306
+ },
+ {
+  "date": "2026-01-02",
+  "time": "21:09:44",
+  "timer0": 3195,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 26,
+  "seedHex": "DC59A67CF97AE872",
+  "tid": 0,
+  "sid": 41185,
+  "tsvGen5": 5148,
+  "tsvModern": 2574
+ },
+ {
+  "date": "2026-01-02",
+  "time": "12:04:38",
+  "timer0": 3196,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 34,
+  "seedHex": "57651F84A7054476",
+  "tid": 0,
+  "sid": 47945,
+  "tsvGen5": 5993,
+  "tsvModern": 2996
+ },
+ {
+  "date": "2026-01-02",
+  "time": "09:43:12",
+  "timer0": 3196,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 32,
+  "seedHex": "303069A7698125B4",
+  "tid": 0,
+  "sid": 45918,
+  "tsvGen5": 5739,
+  "tsvModern": 2869
+ },
+ {
+  "date": "2026-01-02",
+  "time": "07:34:20",
+  "timer0": 3196,
+  "keypressBits": 8,
+  "keypresses": [
+   "Y"
+  ],
+  "advances": 32,
+  "seedHex": "53AC63E8519FAC46",
+  "tid": 0,
+  "sid": 33004,
+  "tsvGen5": 4125,
+  "tsvModern": 2062
+ },
+ {
+  "date": "2026-01-02",
+  "time": "10:49:20",
+  "timer0": 3196,
+  "keypressBits": 8,
+  "keypresses": [
+   "Y"
+  ],
+  "advances": 25,
+  "seedHex": "E07FE748795D134D",
+  "tid": 0,
+  "sid": 43979,
+  "tsvGen5": 5497,
+  "tsvModern": 2748
+ },
+ {
+  "date": "2026-01-02",
+  "time": "15:29:22",
+  "timer0": 3196,
+  "keypressBits": 16,
+  "keypresses": [
+   "A"
+  ],
+  "advances": 32,
+  "seedHex": "DE4EE8219D2798EF",
+  "tid": 0,
+  "sid": 25756,
+  "tsvGen5": 3219,
+  "tsvModern": 1609
+ },
+ {
+  "date": "2026-01-02",
+  "time": "10:48:24",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 30,
+  "seedHex": "8D6D74E6746BB34D",
+  "tid": 0,
+  "sid": 12908,
+  "tsvGen5": 1613,
+  "tsvModern": 806
+ },
+ {
+  "date": "2026-01-02",
+  "time": "22:49:32",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 28,
+  "seedHex": "AFEB8D5B7A614032",
+  "tid": 0,
+  "sid": 34264,
+  "tsvGen5": 4283,
+  "tsvModern": 2141
+ },
+ {
+  "date": "2026-01-02",
+  "time": "11:15:59",
+  "timer0": 3196,
+  "keypressBits": 128,
+  "keypresses": [
+   "Start"
+  ],
+  "advances": 34,
+  "seedHex": "1CAA2CB8144538F8",
+  "tid": 0,
+  "sid": 26051,
+  "tsvGen5": 3256,
+  "tsvModern": 1628
+ },
+ {
+  "date": "2026-01-02",
+  "time": "13:35:26",
+  "timer0": 3196,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 31,
+  "seedHex": "4C602794B9C01D42",
+  "tid": 0,
+  "sid": 58774,
+  "tsvGen5": 7346,
+  "tsvModern": 3673
+ },
+ {
+  "date": "2026-01-02",
+  "time": "16:10:55",
+  "timer0": 3196,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 28,
+  "seedHex": "AFB9DF34432267E5",
+  "tid": 0,
+  "sid": 57110,
+  "tsvGen5": 7138,
+  "tsvModern": 3569
+ },
+ {
+  "date": "2026-01-02",
+  "time": "23:26:06",
+  "timer0": 3196,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 34,
+  "seedHex": "5C9743CB139DFCDF",
+  "tid": 0,
+  "sid": 1578,
+  "tsvGen5": 197,
+  "tsvModern": 98
+ },
+ {
+  "date": "2026-01-02",
+  "time": "09:04:44",
+  "timer0": 3196,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 28,
+  "seedHex": "C7B12D8BDDC7DCBA",
+  "tid": 0,
+  "sid": 53884,
+  "tsvGen5": 6735,
+  "tsvModern": 3367
+ },
+ {
+  "date": "2026-01-02",
+  "time": "03:20:05",
+  "timer0": 3196,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 27,
+  "seedHex": "83507D1790A2BE47",
+  "tid": 0,
+  "sid": 53008,
+  "tsvGen5": 6626,
+  "tsvModern": 3313
+ },
+ {
+  "date": "2026-01-02",
+  "time": "10:43:44",
+  "timer0": 3196,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 26,
+  "seedHex": "73EE0DA36B0D79E0",
+  "tid": 0,
+  "sid": 62906,
+  "tsvGen5": 7863,
+  "tsvModern": 3931
+ },
+ {
+  "date": "2026-01-02",
+  "time": "14:31:49",
+  "timer0": 3196,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 33,
+  "seedHex": "7E93F1AE2F094FDD",
+  "tid": 0,
+  "sid": 7690,
+  "tsvGen5": 961,
+  "tsvModern": 480
+ },
+ {
+  "date": "2026-01-03",
+  "time": "01:19:04",
+  "timer0": 3195,
+  "keypressBits": 0,
+  "keypresses": [],
+  "advances": 31,
+  "seedHex": "8B9180E965E45EEE",
+  "tid": 0,
+  "sid": 15589,
+  "tsvGen5": 1948,
+  "tsvModern": 974
+ },
+ {
+  "date": "2026-01-03",
+  "time": "06:25:05",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 32,
+  "seedHex": "F8140CD2D9307FEB",
+  "tid": 0,
+  "sid": 33696,
+  "tsvGen5": 4212,
+  "tsvModern": 2106
+ },
+ {
+  "date": "2026-01-03",
+  "time": "12:47:34",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 29,
+  "seedHex": "B79C535F98D3CCE5",
+  "tid": 0,
+  "sid": 31614,
+  "tsvGen5": 3951,
+  "tsvModern": 1975
+ },
+ {
+  "date": "2026-01-03",
+  "time": "13:22:59",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 29,
+  "seedHex": "BD8E9DA97D7BFB7D",
+  "tid": 0,
+  "sid": 23806,
+  "tsvGen5": 2975,
+  "tsvModern": 1487
+ },
+ {
+  "date": "2026-01-03",
+  "time": "16:45:25",
+  "timer0": 3195,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 29,
+  "seedHex": "FAA3DADFA4BD9D6D",
+  "tid": 0,
+  "sid": 64848,
+  "tsvGen5": 8106,
+  "tsvModern": 4053
+ },
+ {
+  "date": "2026-01-03",
+  "time": "12:16:31",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 35,
+  "seedHex": "A5F661D28307D220",
+  "tid": 0,
+  "sid": 40830,
+  "tsvGen5": 5103,
+  "tsvModern": 2551
+ },
+ {
+  "date": "2026-01-03",
+  "time": "21:33:20",
+  "timer0": 3195,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 29,
+  "seedHex": "C1EAA45BB9E7726B",
+  "tid": 0,
+  "sid": 33813,
+  "tsvGen5": 4226,
+  "tsvModern": 2113
+ },
+ {
+  "date": "2026-01-03",
+  "time": "07:19:13",
+  "timer0": 3195,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 28,
+  "seedHex": "DFE25C7BE1F04D0B",
+  "tid": 0,
+  "sid": 25893,
+  "tsvGen5": 3236,
+  "tsvModern": 1618
+ },
+ {
+  "date": "2026-01-03",
+  "time": "01:01:41",
+  "timer0": 3195,
+  "keypressBits": 8,
+  "keypresses": [
+   "Y"
+  ],
+  "advances": 28,
+  "seedHex": "31D14F3559D57354",
+  "tid": 0,
+  "sid": 25488,
+  "tsvGen5": 3186,
+  "tsvModern": 1593
+ },
+ {
+  "date": "2026-01-03",
+  "time": "13:31:24",
+  "timer0": 3195,
+  "keypressBits": 16,
+  "keypresses": [
+   "A"
+  ],
+  "advances": 26,
+  "seedHex": "29DCF878CA3CC4F9",
+  "tid": 0,
+  "sid": 31018,
+  "tsvGen5": 3877,
+  "tsvModern": 1938
+ },
+ {
+  "date": "2026-01-03",
+  "time": "18:00:10",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 32,
+  "seedHex": "17C671744C2B212D",
+  "tid": 0,
+  "sid": 40714,
+  "tsvGen5": 5089,
+  "tsvModern": 2544
+ },
+ {
+  "date": "2026-01-03",
+  "time": "21:27:25",
+  "timer0": 3195,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 35,
+  "seedHex": "6528CA6B5F6E32D2",
+  "tid": 0,
+  "sid": 61046,
+  "tsvGen5": 7630,
+  "tsvModern": 3815
+ },
+ {
+  "date": "2026-01-03",
+  "time": "08:29:20",
+  "timer0": 3195,
+  "keypressBits": 256,
+  "keypresses": [
+   "Right"
+  ],
+  "advances": 29,
+  "seedHex": "0B9772D207C292BF",
+  "tid": 0,
+  "sid": 5008,
+  "tsvGen5": 626,
+  "tsvModern": 313
+ },
+ {
+  "date": "2026-01-03",
+  "time": "14:59:41",
+  "timer0": 3195,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 33,
+  "seedHex": "B0D73BC763CCCC59",
+  "tid": 0,
+  "sid": 23947,
+  "tsvGen5": 2993,
+  "tsvModern": 1496
+ },
+ {
+  "date": "2026-01-03",
+  "time": "00:36:13",
+  "timer0": 3195,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 29,
+  "seedHex": "20DBD5387A1BCDAF",
+  "tid": 0,
+  "sid": 37890,
+  "tsvGen5": 4736,
+  "tsvModern": 2368
+ },
+ {
+  "date": "2026-01-03",
+  "time": "01:41:59",
+  "timer0": 3195,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 34,
+  "seedHex": "5770D563D08FF561",
+  "tid": 0,
+  "sid": 39980,
+  "tsvGen5": 4997,
+  "tsvModern": 2498
+ },
+ {
+  "date": "2026-01-03",
+  "time": "18:18:20",
+  "timer0": 3196,
+  "keypressBits": 0,
+  "keypresses": [],
+  "advances": 27,
+  "seedHex": "B39B36A4F9379939",
+  "tid": 0,
+  "sid": 3534,
+  "tsvGen5": 441,
+  "tsvModern": 220
+ },
+ {
+  "date": "2026-01-03",
+  "time": "06:31:43",
+  "timer0": 3196,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 30,
+  "seedHex": "E86E6CDD0E6044FC",
+  "tid": 0,
+  "sid": 9505,
+  "tsvGen5": 1188,
+  "tsvModern": 594
+ },
+ {
+  "date": "2026-01-03",
+  "time": "13:13:32",
+  "timer0": 3196,
+  "keypressBits": 1,
+  "keypresses": [
+   "R"
+  ],
+  "advances": 31,
+  "seedHex": "7C17D247A4958380",
+  "tid": 0,
+  "sid": 31112,
+  "tsvGen5": 3889,
+  "tsvModern": 1944
+ },
+ {
+  "date": "2026-01-03",
+  "time": "06:54:59",
+  "timer0": 3196,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 30,
+  "seedHex": "165372B50D3B131F",
+  "tid": 0,
+  "sid": 37630,
+  "tsvGen5": 4703,
+  "tsvModern": 2351
+ },
+ {
+  "date": "2026-01-03",
+  "time": "13:58:31",
+  "timer0": 3196,
+  "keypressBits": 2,
+  "keypresses": [
+   "L"
+  ],
+  "advances": 33,
+  "seedHex": "9CBF08C4CF5D3623",
+  "tid": 0,
+  "sid": 30142,
+  "tsvGen5": 3767,
+  "tsvModern": 1883
+ },
+ {
+  "date": "2026-01-03",
+  "time": "01:21:11",
+  "timer0": 3196,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 28,
+  "seedHex": "096AF23639D70FCC",
+  "tid": 0,
+  "sid": 59309,
+  "tsvGen5": 7413,
+  "tsvModern": 3706
+ },
+ {
+  "date": "2026-01-03",
+  "time": "13:28:12",
+  "timer0": 3196,
+  "keypressBits": 4,
+  "keypresses": [
+   "X"
+  ],
+  "advances": 26,
+  "seedHex": "29E1B347B4031CC9",
+  "tid": 0,
+  "sid": 59581,
+  "tsvGen5": 7447,
+  "tsvModern": 3723
+ },
+ {
+  "date": "2026-01-03",
+  "time": "12:05:39",
+  "timer0": 3196,
+  "keypressBits": 32,
+  "keypresses": [
+   "B"
+  ],
+  "advances": 34,
+  "seedHex": "CB39F61AE7C78506",
+  "tid": 0,
+  "sid": 50316,
+  "tsvGen5": 6289,
+  "tsvModern": 3144
+ },
+ {
+  "date": "2026-01-03",
+  "time": "17:12:49",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 27,
+  "seedHex": "A981521D6DF771A9",
+  "tid": 0,
+  "sid": 16336,
+  "tsvGen5": 2042,
+  "tsvModern": 1021
+ },
+ {
+  "date": "2026-01-03",
+  "time": "19:50:16",
+  "timer0": 3196,
+  "keypressBits": 64,
+  "keypresses": [
+   "Select"
+  ],
+  "advances": 26,
+  "seedHex": "4766A762D7273C1C",
+  "tid": 0,
+  "sid": 54486,
+  "tsvGen5": 6810,
+  "tsvModern": 3405
+ },
+ {
+  "date": "2026-01-03",
+  "time": "14:26:43",
+  "timer0": 3196,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 29,
+  "seedHex": "1DC35A699FAA1902",
+  "tid": 0,
+  "sid": 52696,
+  "tsvGen5": 6587,
+  "tsvModern": 3293
+ },
+ {
+  "date": "2026-01-03",
+  "time": "21:52:07",
+  "timer0": 3196,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 25,
+  "seedHex": "2E897DB0F750F4D2",
+  "tid": 0,
+  "sid": 33273,
+  "tsvGen5": 4159,
+  "tsvModern": 2079
+ },
+ {
+  "date": "2026-01-03",
+  "time": "22:22:44",
+  "timer0": 3196,
+  "keypressBits": 512,
+  "keypresses": [
+   "Left"
+  ],
+  "advances": 34,
+  "seedHex": "4290796DC1B12B00",
+  "tid": 0,
+  "sid": 33058,
+  "tsvGen5": 4132,
+  "tsvModern": 2066
+ },
+ {
+  "date": "2026-01-03",
+  "time": "08:42:42",
+  "timer0": 3196,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 27,
+  "seedHex": "B56CC5CD508C9645",
+  "tid": 0,
+  "sid": 12437,
+  "tsvGen5": 1554,
+  "tsvModern": 777
+ },
+ {
+  "date": "2026-01-03",
+  "time": "12:09:07",
+  "timer0": 3196,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 32,
+  "seedHex": "2D70FB85C6C5BBAC",
+  "tid": 0,
+  "sid": 25077,
+  "tsvGen5": 3134,
+  "tsvModern": 1567
+ },
+ {
+  "date": "2026-01-03",
+  "time": "23:21:38",
+  "timer0": 3196,
+  "keypressBits": 1024,
+  "keypresses": [
+   "Up"
+  ],
+  "advances": 29,
+  "seedHex": "140CCCA353F5AB4A",
+  "tid": 0,
+  "sid": 46399,
+  "tsvGen5": 5799,
+  "tsvModern": 2899
+ },
+ {
+  "date": "2026-01-03",
+  "time": "01:46:32",
+  "timer0": 3196,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 30,
+  "seedHex": "B97FAEEF72978D79",
+  "tid": 0,
+  "sid": 39358,
+  "tsvGen5": 4919,
+  "tsvModern": 2459
+ },
+ {
+  "date": "2026-01-03",
+  "time": "02:11:01",
+  "timer0": 3196,
+  "keypressBits": 2048,
+  "keypresses": [
+   "Down"
+  ],
+  "advances": 26,
+  "seedHex": "51ACEFD9F1371380",
+  "tid": 0,
+  "sid": 28768,
+  "tsvGen5": 3596,
+  "tsvModern": 1798
+ }
+]

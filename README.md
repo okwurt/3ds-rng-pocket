@@ -1,10 +1,10 @@
 <div align="center">
-  <img src="public/icons/icon-192.png" alt="3DS RNG Pocket" width="96" height="96" />
-  <h1>3DS RNG Pocket</h1>
-  <p><a href="https://dnaseed.github.io/3ds-rng-pocket/"><strong>Open 3DS RNG Pocket</strong></a></p>
+  <img src="public/icons/icon-192.png" alt="PocketFinder" width="96" height="96" />
+  <h1>PocketFinder</h1>
+  <p><a href="https://okwurt.github.io/3ds-rng-pocket/"><strong>Open PocketFinder</strong></a></p>
 </div>
 
-3DS RNG Pocket is a browser-based port of **3DSRNGTool v1.0.6** for Pokémon X/Y, OR/AS, S/M and US/UM.
+PocketFinder is a browser-based RNG tool for Pokémon Black/White (Gen 5), X/Y, OR/AS, S/M and US/UM. It began as a fork of **3DS RNG Pocket**, a port of **3DSRNGTool v1.0.6** for the 3DS generations, and adds a Gen 5 section (the DS door: Gen 5 first, Gen 4 planned) whose engine is a clean implementation verified against PokeFinder's published test vectors.
 
 I made it to do RNG manipulation directly from my phone while playing on a 3DS, without having to keep a PC nearby.
 
