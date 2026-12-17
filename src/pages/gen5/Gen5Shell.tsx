@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Crosshair, Fingerprint, Users } from 'lucide-react';
 import {
   loadProfileStore4, loadSession4, saveProfileStore4, saveSession4,
-  type ProfileStore4,
+  type ProfileStore4, type Session4,
 } from '../../services/gen4Storage';
 import { isCalibrated4 } from '../../engine/gen4/profile4';
 import { isCalibrated5 } from '../../engine/gen5/profile5';
@@ -79,9 +79,8 @@ export default function Gen5Shell() {
   const updateSession = (next: Partial<Session5>) => setSession(current => ({ ...current, ...next }));
   const updateStore = (next: ProfileStore5) => setStore(next);
   const updateStore4 = (next: ProfileStore4) => setStore4(next);
-  // No Gen 4 tool consumes session state yet; the record is persisted so
-  // the Stationary phase extends it instead of replacing it.
-  void setSession4;
+  const updateSession4 = (next: Partial<Session4>) =>
+    setSession4(current => ({ ...current, ...next }));
   const profileScope = JSON.stringify([
     profile.game, profile.language, profile.console, profile.mac,
     profile.timer0Min, profile.timer0Max, profile.vcount, profile.vframe, profile.gxstat,
@@ -208,7 +207,14 @@ export default function Gen5Shell() {
         />
       )}
       {dsGen === 'gen5' && tab === 'profiles' && <Profiles5Page store={store} updateStore={updateStore} />}
-      {dsGen === 'gen4' && tab4 === 'stationary' && <Stationary4Page />}
+      {dsGen === 'gen4' && tab4 === 'stationary' && (
+        <Stationary4Page
+          profile={profile4}
+          session={session4}
+          updateSession={updateSession4}
+          onOpenProfiles={() => selectSectionDs4('profiles')}
+        />
+      )}
       {dsGen === 'gen4' && tab4 === 'profiles' && <Profiles4Page store={store4} updateStore={updateStore4} />}
     </main>
     <nav aria-label={t('nav.navigation')} className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-[var(--bg-base)] border-t border-[var(--border-subtle)] safe-pb">

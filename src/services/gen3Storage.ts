@@ -5,6 +5,7 @@ import {
   type Gen3Profile,
   type Gen3Sound,
 } from '../engine/gen3/profile3';
+import type { Gen3Method } from '../engine/gen3/generate3';
 
 const PROFILES_KEY = 'gen3_rng_profiles_v1';
 const SESSION_KEY = 'gen3_rng_session_v1';
@@ -21,13 +22,37 @@ export interface ProfileStore3 {
   profiles: TrainerProfile3[];
 }
 
-/**
- * No Gen 3 tool keeps session state yet (the Searcher, Initial Seed and
- * Seed Assistant pages are later phases). The record reserves the key
- * and its version so those phases extend it instead of replacing it.
- */
+/** The Searcher page's form state (Phase 2). */
+export interface SearcherSession3 {
+  method: Gen3Method;
+  ivMin: number[];
+  ivMax: number[];
+  /** Nature filter: -1 = any nature, else a nature index 0-24. */
+  natureFilter: number;
+  /** Hidden Power type filter: -1 = any type, else an index 0-15. */
+  hiddenPowerType: number;
+  shinyOnly: boolean;
+  /** Inclusive seed range as hex text; defaults sweep all 2^32 states. */
+  seedMin: string;
+  seedMax: string;
+}
+
 export interface Session3 {
   version: 1;
+  searcher: SearcherSession3;
+}
+
+export function defaultSearcherSession3(): SearcherSession3 {
+  return {
+    method: 'Method1',
+    ivMin: [0, 0, 0, 0, 0, 0],
+    ivMax: [31, 31, 31, 31, 31, 31],
+    natureFilter: -1,
+    hiddenPowerType: -1,
+    shinyOnly: false,
+    seedMin: '0',
+    seedMax: 'FFFFFFFF',
+  };
 }
 
 const GAMES: Gen3Game[] = ['ruby', 'sapphire', 'emerald', 'firered', 'leafgreen'];
@@ -133,15 +158,42 @@ export function saveProfileStore3(store: ProfileStore3): void {
   localStorage.setItem(PROFILES_KEY, JSON.stringify(store));
 }
 
+const METHODS3: Gen3Method[] = ['Method1', 'Method2', 'Method4', 'Method1Reverse'];
+
+function sanitizeSearcherSession3(raw: unknown): SearcherSession3 {
+  const d = defaultSearcherSession3();
+  if (!isRecord(raw)) return d;
+  const intIn = (v: unknown, min: number, max: number, fallback: number) =>
+    typeof v === 'number' && Number.isInteger(v) && v >= min && v <= max ? v : fallback;
+  const ivRow = (v: unknown, fallback: number[]) =>
+    Array.isArray(v) && v.length === 6
+      ? v.map((entry, i) => intIn(entry, 0, 31, fallback[i]!))
+      : [...fallback];
+  const hexText = (v: unknown, fallback: string) =>
+    typeof v === 'string' && /^[0-9a-fA-F]{1,8}$/.test(v.trim()) ? v.trim().toUpperCase() : fallback;
+  return {
+    method: METHODS3.includes(raw.method as Gen3Method) ? (raw.method as Gen3Method) : d.method,
+    ivMin: ivRow(raw.ivMin, d.ivMin),
+    ivMax: ivRow(raw.ivMax, d.ivMax),
+    natureFilter: intIn(raw.natureFilter, -1, 24, d.natureFilter),
+    hiddenPowerType: intIn(raw.hiddenPowerType, -1, 15, d.hiddenPowerType),
+    shinyOnly: typeof raw.shinyOnly === 'boolean' ? raw.shinyOnly : d.shinyOnly,
+    seedMin: hexText(raw.seedMin, d.seedMin),
+    seedMax: hexText(raw.seedMax, d.seedMax),
+  };
+}
+
 export function loadSession3(): Session3 {
   try {
     const raw = localStorage.getItem(SESSION_KEY);
     const session: unknown = raw === null ? null : JSON.parse(raw);
-    if (isRecord(session) && session.version === 1) return { version: 1 };
+    if (isRecord(session) && session.version === 1) {
+      return { version: 1, searcher: sanitizeSearcherSession3(session.searcher) };
+    }
   } catch {
-    // An invalid or unavailable session falls back to the empty record.
+    // An invalid or unavailable session falls back to the default record.
   }
-  return { version: 1 };
+  return { version: 1, searcher: defaultSearcherSession3() };
 }
 
 export function saveSession3(session: Session3): void {

@@ -26,7 +26,16 @@ import type { Finder6Request, FinderRow6 } from '../engine/gen6/finder6';
 
 import type { Id5SearchOutput, Id5SearchRequest } from '../engine/gen5/searchId5';
 
+import type {
+  StationarySearchOutput4,
+  StationarySearchRequest4,
+} from '../engine/gen4/stationary4';
+
+import type { SearchOutput3, SearchRequest3 } from '../engine/gen3/search3';
+
 export type WorkerCommand =
+  | { type: 'SEARCH3'; payload: SearchRequest3 }
+  | { type: 'STATIONARY4_SEARCH'; payload: StationarySearchRequest4 }
   | { type: 'ID5_SEARCH'; payload: Id5SearchRequest }
   | { type: 'FINDER6_SEARCH'; payload: Finder6Request }
   | { type: 'POKERUS6_SEARCH'; payload: Pokerus6Request }
@@ -48,6 +57,8 @@ export type WorkerCommand =
 export type WorkerRequest = WorkerCommand & { id: number };
 
 export type WorkerResponse =
+  | { id: number; type: 'SEARCH3_DONE'; payload: SearchOutput3 }
+  | { id: number; type: 'STATIONARY4_DONE'; payload: StationarySearchOutput4 }
   | { id: number; type: 'ID5_DONE'; payload: Id5SearchOutput }
   | { id: number; type: 'FINDER6_DONE'; payload: Search6Output<FinderRow6> }
   | { id: number; type: 'POKERUS6_DONE'; payload: Search6Output<PokerusRow6> }

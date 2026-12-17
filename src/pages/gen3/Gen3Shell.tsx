@@ -11,6 +11,7 @@ import {
 import { useApp, type Gen3Section } from '../../store/AppContext';
 import { cardClass } from '../gen6/fields';
 import { Profiles3Page } from './Profiles3Page';
+import { Searcher3Page } from './Searcher3Page';
 
 /** Honest placeholder for a Gen 3 phase that has not been built yet. */
 function ComingSoon3({ titleKey, phaseKey, bodyKey }: {
@@ -63,7 +64,6 @@ export default function Gen3Shell() {
   }, [session]);
 
   const updateSession = (next: Partial<Session3>) => setSession(current => ({ ...current, ...next }));
-  void updateSession;
   const updateStore = (next: ProfileStore3) => setStore(next);
 
   const navItems: { id: Gen3Section; label: string; icon: typeof Search }[] = [
@@ -123,7 +123,12 @@ export default function Gen3Shell() {
       <p role="alert" className="px-3 py-1 text-xs text-rose-300">{t('gen6.storageError')}</p>}
     <main ref={mainRef} className="flex-1 w-full max-w-xl mx-auto px-3 pt-3 pb-20 lg:pb-6">
       {tab === 'searcher' && (
-        <ComingSoon3 titleKey="gen3.searcherTitle" phaseKey="gen3.searcherPhase" bodyKey="gen3.searcherBody" />
+        <Searcher3Page
+          profile={profile}
+          session={session}
+          updateSession={updateSession}
+          onOpenProfiles={() => selectSection3('profiles')}
+        />
       )}
       {tab === 'initial-seed' && (
         <ComingSoon3 titleKey="gen3.initialSeedTitle" phaseKey="gen3.initialSeedPhase" bodyKey="gen3.initialSeedBody" />

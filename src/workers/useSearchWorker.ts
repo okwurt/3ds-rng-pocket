@@ -11,6 +11,11 @@ import type {
   MainSearchOutput,
 } from '../engine/gen7/searches';
 import type { Id5SearchOutput, Id5SearchRequest } from '../engine/gen5/searchId5';
+import type {
+  StationarySearchOutput4,
+  StationarySearchRequest4,
+} from '../engine/gen4/stationary4';
+import type { SearchOutput3, SearchRequest3 } from '../engine/gen3/search3';
 import type { WorkerCommand, WorkerRequest, WorkerResponse } from './protocol';
 
 type CompletedSearch = Extract<WorkerResponse, { payload: unknown }>;
@@ -194,6 +199,17 @@ export function useSearchWorker(scope?: string) {
     [dispatch],
   );
 
+  const runSearch3 = useCallback(
+    (payload: SearchRequest3) => dispatch<SearchOutput3>({ type: 'SEARCH3', payload }),
+    [dispatch],
+  );
+
+  const runStationary4Search = useCallback(
+    (payload: StationarySearchRequest4) =>
+      dispatch<StationarySearchOutput4>({ type: 'STATIONARY4_SEARCH', payload }),
+    [dispatch],
+  );
+
   const runId5Search = useCallback(
     (payload: Id5SearchRequest) => dispatch<Id5SearchOutput>({ type: 'ID5_SEARCH', payload }),
     [dispatch],
@@ -206,6 +222,8 @@ export function useSearchWorker(scope?: string) {
   );
 
   return {
+    runSearch3,
+    runStationary4Search,
     runId5Search,
     searchTimeline6,
     isRunning,

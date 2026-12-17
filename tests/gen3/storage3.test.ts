@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  createDefaultProfileStore3, exportProfiles3Json, importProfiles3Json,
+  createDefaultProfileStore3, defaultSearcherSession3, exportProfiles3Json, importProfiles3Json,
   loadProfileStore3, loadSession3, saveProfileStore3, saveSession3,
+  type Session3,
 } from '../../src/services/gen3Storage';
 import { exportProfiles5Json, createDefaultProfileStore5 } from '../../src/services/gen5Storage';
 
@@ -27,10 +28,11 @@ describe('Gen 3 storage', () => {
     store.activeProfileId = 'fr-main';
     saveProfileStore3(store);
     saveSession3(loadSession3());
+    const session: Session3 = { version: 1, searcher: defaultSearcherSession3() };
     expect(loadProfileStore3()).toEqual(store);
-    expect(loadSession3()).toEqual({ version: 1 });
+    expect(loadSession3()).toEqual(session);
     expect(values.get('gen3_rng_profiles_v1')).toBe(JSON.stringify(store));
-    expect(values.get('gen3_rng_session_v1')).toBe(JSON.stringify({ version: 1 }));
+    expect(values.get('gen3_rng_session_v1')).toBe(JSON.stringify(session));
     expect(importProfiles3Json(exportProfiles3Json(store))).toEqual(store);
   });
 

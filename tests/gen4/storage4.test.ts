@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
-  createDefaultProfileStore4, exportProfiles4Json, importProfiles4Json,
+  createDefaultProfileStore4, defaultStationarySession4, exportProfiles4Json, importProfiles4Json,
   loadProfileStore4, loadSession4, saveProfileStore4, saveSession4,
+  type Session4,
 } from '../../src/services/gen4Storage';
 import { createDefaultProfileStore5, exportProfiles5Json } from '../../src/services/gen5Storage';
 
@@ -27,10 +28,11 @@ describe('Gen 4 storage', () => {
     store.activeProfileId = 'pearl-main';
     saveProfileStore4(store);
     saveSession4(loadSession4());
+    const session: Session4 = { version: 1, stationary: defaultStationarySession4() };
     expect(loadProfileStore4()).toEqual(store);
-    expect(loadSession4()).toEqual({ version: 1 });
+    expect(loadSession4()).toEqual(session);
     expect(values.get('gen4_rng_profiles_v1')).toBe(JSON.stringify(store));
-    expect(values.get('gen4_rng_session_v1')).toBe(JSON.stringify({ version: 1 }));
+    expect(values.get('gen4_rng_session_v1')).toBe(JSON.stringify(session));
     expect(importProfiles4Json(exportProfiles4Json(store))).toEqual(store);
   });
 
@@ -49,6 +51,6 @@ describe('Gen 4 storage', () => {
     values.set('gen4_rng_profiles_v1', 'not json');
     expect(loadProfileStore4()).toEqual(createDefaultProfileStore4());
     values.set('gen4_rng_session_v1', '{"version":2}');
-    expect(loadSession4()).toEqual({ version: 1 });
+    expect(loadSession4()).toEqual({ version: 1, stationary: defaultStationarySession4() });
   });
 });

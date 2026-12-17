@@ -22,6 +22,16 @@ self.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
 
   try {
     switch (req.type) {
+      case 'SEARCH3': {
+        const { searchSeeds3 } = await import('../engine/gen3/search3');
+        post({ id: req.id, type: 'SEARCH3_DONE', payload: searchSeeds3(req.payload, onProgress) });
+        break;
+      }
+      case 'STATIONARY4_SEARCH': {
+        const { searchStationary4 } = await import('../engine/gen4/stationary4');
+        post({ id: req.id, type: 'STATIONARY4_DONE', payload: searchStationary4(req.payload, onProgress) });
+        break;
+      }
       case 'ID5_SEARCH': {
         const { searchId5 } = await import('../engine/gen5/searchId5');
         post({ id: req.id, type: 'ID5_DONE', payload: searchId5(req.payload, onProgress) });
