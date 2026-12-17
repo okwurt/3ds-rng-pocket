@@ -15,14 +15,14 @@ export function ClockPickerGrid({ clockStyle, onPick }: ClockPickerGridProps) {
   };
 
   return (
-    <div className="grid grid-cols-4 gap-2">
+    <div className="grid grid-cols-4 lg:grid-cols-6 gap-2">
       {Array.from({ length: 17 }, (_, idx) => (
         <button
           key={idx}
           type="button"
           onClick={() => handlePress(idx)}
-          className={`flex flex-col items-center justify-center rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-amber-500/50 active:scale-95 active:bg-amber-500/15 active:border-amber-400 transition py-2 min-h-16 ${
-            idx === 16 ? 'col-span-4 flex-row gap-3 min-h-14' : ''
+          className={`flex flex-col items-center justify-center rounded-md bg-[var(--bg-surface)] border border-transparent hover:border-[var(--accent-border)] active:scale-95 active:bg-amber-500/15 active:border-amber-400 transition py-2 min-h-16 ${
+            idx === 16 ? 'col-span-4 lg:col-span-2 flex-row gap-3 min-h-14' : ''
           }`}
           aria-label={`Clock ${String(idx).padStart(2, '0')}`}
         >

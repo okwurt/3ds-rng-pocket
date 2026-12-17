@@ -24,12 +24,10 @@ function AppShell() {
     return <Suspense fallback={<p className="p-4 text-zinc-300">{i18n.t('gen6.loading')}</p>}><Gen6Shell /></Suspense>;
   }
 
-  const activeSection = activeTab === 'more' ? moreSection : activeTab;
   return (
-    <div className="app-shell min-h-dvh bg-zinc-950 text-zinc-100 flex flex-col">
+    <div data-gen="gen7" className="app-shell min-h-dvh bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col">
       <TopHeader />
 
-      <SectionNavigation active={activeSection} select={selectSection7} />
       <main className="flex-1 max-w-xl w-full mx-auto px-3 pt-3">
         {activeTab === 'seed' && <SeedPage />}
         {activeTab === 'stationary' && <StationaryPage />}

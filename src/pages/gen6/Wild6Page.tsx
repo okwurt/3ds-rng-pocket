@@ -1,3 +1,5 @@
+import { EncounterRow } from '../../components/results/EncounterRow';
+import { getStats } from '../../engine/core/pokemonMath';
 import { aroundTargetRange6, isWildCalibrationCompatible6, wildCalibrationMethod6 } from './searchOptions6';
 import { Clock, Crosshair, Settings2 } from 'lucide-react';
 import { useState } from 'react';
@@ -10,15 +12,15 @@ import type { Session6, TrainerProfile6 } from '../../services/gen6Storage';
 import { computeTsvTrv } from '../../services/profileStorage';
 import { useSearchWorker } from '../../workers/useSearchWorker';
 import { useApp } from '../../store/AppContext';
-import { FrameField, FrameIvValues, FrameShinyBadge, FrameSyncBadge } from '../../components/results/FrameValues';
+import { FrameField, FrameShinyBadge } from '../../components/results/FrameValues';
 import { SearchWorkspace } from '../../components/layout/SearchWorkspace';
 import { SearchActionBar } from '../../components/results/SearchActionBar';
 import { FilterBottomSheet, countActiveFilters } from '../../components/filters/FilterBottomSheet';
 import { NumberField } from './fields';
 import { Check6, Select6 } from './ToolFields6';
-import { CopyResultValue, Details6, MtFrameTiming, PokemonDetailCard6, Results6, rowButtonClass, StatValues6, type Results6Data } from './Results6';
+import { CopyResultValue, Details6, MtFrameTiming, PokemonDetailCard6, Results6, type Results6Data } from './Results6';
 
-const rngCardClass = 'rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5';
+const rngCardClass = 'tool-section space-y-2.5';
 type SearchMode6 = 'normal' | 'timeline' | 'aroundTarget';
 
 export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
@@ -114,11 +116,11 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
   }
 
   return <>
-    <SearchWorkspace collapsible={!!result}
+    <SearchWorkspace title={t('nav.wild')} collapsible={!!result}
       actions={<SearchActionBar activeFilters={countActiveFilters(filter)} onOpenFilters={() => setOpen(true)} isRunning={worker.isRunning} progress={worker.progress} onSearch={() => void search()} onAbort={worker.abort} />}
-      results={<Results6 result={result} error={error || (worker.error ? t(worker.error === 'Invalid MT range' ? 'gen6.invalidRange' : 'misc.searchError') : null)}
+      results={<Results6 layout="wild6" result={result} error={error || (worker.error ? t(worker.error === 'Invalid MT range' ? 'gen6.invalidRange' : 'misc.searchError') : null)}
         headerExtra={<button type="button" aria-pressed={showStats} onClick={() => setShowStats(value => !value)}
-          className={`min-h-10 rounded-xl border px-2.5 text-xs font-semibold transition ${showStats
+          className={`min-h-10 rounded-lg border px-2.5 text-xs font-semibold transition ${showStats
             ? 'border-sky-500/60 bg-sky-500/15 text-sky-300'
             : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'}`}>
           {t('search.showStats')}
@@ -126,38 +128,20 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
         renderRow={r => {
           const member = r.members[r.matches[0]! - 1]!;
           const horde = r.members.length === 5;
-          const abLabel = member.ability === 3 ? 'HA' : member.ability > 0 ? String(member.ability) : '-';
-          const genderLabel = ['-', '♂', '♀'][member.gender] ?? '-';
-          const genderTone = member.gender === 1 ? 'text-sky-400' : member.gender === 2 ? 'text-pink-400' : 'text-zinc-400';
-          return <button type="button" className={rowButtonClass} onClick={() => setRow(r)}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                <b className="font-mono text-amber-300">#{r.frame}</b>
-                {horde && <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[11px] font-bold text-amber-300">{names.Horde} · {r.matches.length}/5</span>}
-                <span className="font-semibold text-zinc-100">{member.species ? i18n.getSpeciesName(member.species) : 'Slot ' + r.slot}</span>
-                {member.level > 0 && <span className="text-xs text-zinc-400">Lv. {member.level}</span>}
-                <span className="text-xs text-zinc-200">{i18n.getNatureName(member.nature)}</span>
-                {member.synchronize && <FrameSyncBadge synced />}
-                {member.shiny && <FrameShinyBadge square={member.squareShiny} />}
-              </span>
-              <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-zinc-300">
-                <span>Ab {abLabel}</span>
-                <span className={`font-bold ${genderTone}`}>{genderLabel}</span>
-              </span>
-            </div>
-            {horde && <span className="block text-xs text-zinc-400">{`${t('gen6.member')} ${r.matches[0]}`}</span>}
-            <div className="flex items-center justify-between gap-2">
-              {showStats && member.species > 0 && member.level > 0
-                ? <StatValues6 ivs={member.ivs} nature={member.nature} level={member.level} species={member.species} forme={member.forme} />
-                : <FrameIvValues ivs={member.ivs} />}
-              <span className="shrink-0 text-[11px] font-medium text-zinc-400">
-                {t('search.hpShort')} {i18n.getHpTypeName(member.hiddenPower)}
-              </span>
-            </div>
-          </button>;
+          const details = [
+            member.level > 0 && 'Lv. ' + member.level,
+            member.species && 'S' + member.slot,
+            member.item !== null && ['50%', '5%', '1%', '—'][member.item],
+            horde && names.Horde + ' ' + r.matches.length + '/5 · ' + t('gen6.member') + ' ' + r.matches[0],
+          ].filter(Boolean);
+          return <EncounterRow gen6 result={member} frame={r.frame} onSelect={() => setRow(r)}
+            status={member.species ? i18n.getSpeciesName(member.species) : 'Slot ' + r.slot}
+            statusDetail={<small>{details.join(' · ')}</small>}
+            stats={showStats && member.species > 0 && member.level > 0
+              ? getStats(member.ivs, member.nature, member.level, getPersonalEntry6(member.species, member.forme).stats)
+              : null} />;
         }} />}>
 
-      {/* Card 1: Wild Encounter Settings (Always open, matching Gen 7) */}
       <section className={rngCardClass}>
         <h1 className="text-base font-bold">{t('nav.wild')} · {game}</h1>
         <div className="grid grid-cols-2 gap-2">
@@ -239,8 +223,8 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
           )}
           {onOpenTimeline && (
             <button type="button" onClick={onOpenTimeline}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-3 text-xs font-semibold text-zinc-200 hover:border-amber-500/60 active:scale-95 transition">
-              <Clock size={14} className={calibration ? 'text-emerald-400' : 'text-amber-400'} aria-hidden="true" />
+              className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-zinc-700 bg-zinc-950 px-3 text-xs font-semibold text-zinc-200 hover:border-[var(--accent-border)] active:scale-95 transition">
+              <Clock size={14} className={calibration ? 'text-emerald-400' : 'text-[var(--accent-text)]'} aria-hidden="true" />
               <span>{t('gen6.tinyTimelineTool')}</span>
               {calibration && <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">✓</span>}
             </button>
@@ -248,20 +232,19 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
         </div>
       </section>
 
-      {/* Card 2: RNG INFO (Always open, matching Gen 7) */}
       <section className={rngCardClass}>
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold uppercase tracking-wide text-zinc-400">{t('search.rngInfo')}</span>
           <button type="button" onClick={() => {
             updateSession({ startFrame: 0, endFrame: 50000, targetFrame: 5000 });
             update({ delay: methods.find(m => m.method === q.method)?.delay ?? 6 });
-          }} className="flex h-8 items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-950 px-2.5 text-[11px] font-medium text-amber-300 active:scale-95 transition">
+          }} className="flex h-8 items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-950 px-2.5 text-[11px] font-medium text-[var(--accent-text)] active:scale-95 transition">
             <Settings2 className="size-3.5" aria-hidden="true" />
             <span>{t('search.resetRng')}</span>
           </button>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-800 bg-zinc-950 p-1">
+        <div className="encounter-modes">
           {([
             { id: 'normal', label: t('search.modeNormal') },
             { id: 'timeline', label: t('search.modeTimeline') },
@@ -278,14 +261,14 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
           <p className="text-xs text-zinc-300">{t('gen6.activeCalibration', { method: calibrationLabel })}</p>
         )}
         {mode === 'timeline' && !calibration && (
-          <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-200">
+          <div className="space-y-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-200">
             <p>{calibrationMessage}</p>
           </div>
         )}
 
         {mode === 'aroundTarget' ? (
           <div className="space-y-1.5">
-            <NumberField label={t('search.targetFrame')} value={session.targetFrame} min={0}
+            <NumberField controls={false} label={t('search.targetFrame')} value={session.targetFrame} min={0}
               onChange={targetFrame => updateSession({ targetFrame })} />
             <p className="text-[11px] font-mono text-zinc-400">
               #{aroundTargetRange6(session.targetFrame).minFrame} – #{aroundTargetRange6(session.targetFrame).maxFrame}
@@ -293,14 +276,14 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-2">
-            <NumberField label={t('search.startFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
-            <NumberField label={t('search.endFrame')} value={session.endFrame} onChange={endFrame => updateSession({ endFrame })} />
+            <NumberField controls={false} label={t('search.startFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
+            <NumberField controls={false} label={t('search.endFrame')} value={session.endFrame} onChange={endFrame => updateSession({ endFrame })} />
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-2">
           {mode !== 'aroundTarget' && (
-            <NumberField label={t('search.targetFrame')} value={session.targetFrame} onChange={targetFrame => updateSession({ targetFrame })} />
+            <NumberField controls={false} label={t('search.targetFrame')} value={session.targetFrame} onChange={targetFrame => updateSession({ targetFrame })} />
           )}
           <NumberField label={t('gen6.delay')} max={4000} value={q.delay} onChange={delay => update({ delay })} />
         </div>
@@ -318,7 +301,7 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
           <FrameField label={t('gen6.mtState')}>{toHex32(row.state)}</FrameField>
         </dl>
         {row.dex && (
-          <p className="rounded-xl border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-200">
+          <p className="rounded-lg border border-zinc-800 bg-zinc-900 px-3 py-2 text-xs text-zinc-200">
             DexNav ({row.dex.x}, {row.dex.y}) · Slot {row.dex.slot + 1} · +{row.dex.levelBoost} Lv
             {' · '}{it ? 'Potenziale' : 'Potential'} {row.dex.potential} · HA {row.dex.ha ? '✓' : '×'}
             {' · '}{it ? 'Mossa uovo' : 'Egg move'} {row.dex.eggMove ? '✓' : '×'}{row.dex.boost ? ' · Boost' : ''}
@@ -326,7 +309,7 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
         )}
         <ol className="space-y-3">
           {row.members.map((p, i) => (
-            <li key={i} className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3">
+            <li key={i} className="space-y-2 rounded-lg border border-zinc-800 bg-zinc-900/60 p-3">
               <div className="flex flex-wrap items-center gap-2 text-sm font-semibold">
                 {row.matches.includes(i + 1) && (
                   <span className="text-emerald-300" title={t('gen6.filterMatch')}>
@@ -351,12 +334,12 @@ export function Wild6Page({ profile, session, updateSession, onOpenTimeline }: {
         </ol>
         <div className="grid grid-cols-2 gap-2 pt-1">
           <button type="button"
-            className="h-10 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 text-xs font-semibold text-sky-200 active:scale-95 transition"
+            className="h-10 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 text-xs font-semibold text-sky-200 active:scale-95 transition"
             onClick={() => { updateSession({ targetFrame: row.frame }); setRow(null); }}>
             {t('search.setAsTarget')}
           </button>
           <button type="button"
-            className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 text-xs font-bold text-zinc-950 active:scale-95 transition"
+            className="flex h-10 items-center justify-center gap-1.5 rounded-lg ui-btn-primary px-3 text-xs font-bold active:scale-95 transition"
             onClick={() => {
               const target = row.frame;
               updateSession({ targetFrame: target });

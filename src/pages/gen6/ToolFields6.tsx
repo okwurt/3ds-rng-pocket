@@ -6,8 +6,8 @@ export function Select6({label,value,options,change}: {label:string;value:string
     {options.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label>;
 }
 export function Check6({label,value,change}:{label:string;value:boolean;change:(v:boolean)=>void}) {
-  return <label className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 py-2 text-xs font-semibold has-checked:border-amber-500 has-checked:text-amber-300">
-    <input type="checkbox" className="size-4 shrink-0 accent-amber-500" checked={value}
+  return <label className="inline-flex w-fit min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-[var(--border-control)] bg-[var(--bg-base)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] has-checked:border-[var(--accent-border)] has-checked:bg-[var(--accent-soft)] has-checked:text-[var(--accent-text)]">
+    <input type="checkbox" className="size-4 shrink-0 accent-[var(--accent)]" checked={value}
       onChange={event => change(event.target.checked)} />
     {label}
   </label>;

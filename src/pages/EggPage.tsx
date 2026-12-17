@@ -87,7 +87,6 @@ export function EggPage() {
   const [instruction, setInstruction] = useState<EggSearchOutput['instruction']>();
   const [checkedSteps, setCheckedSteps] = useState<Set<number>>(() => new Set());
   const [selectedRow, setSelectedRow] = useState<FrameRow | null>(null);
-  const [paramsCollapsed, setParamsCollapsed] = useState(false);
   const [resultInfo, setResultInfo] = useState({ summary: '', filterCount: 0, ignored: false });
   const [searchNonce, setSearchNonce] = useState(0);
 
@@ -242,21 +241,21 @@ export function EggPage() {
     itemVal: number,
     setItem: (v: number) => void,
   ) => (
-    <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 space-y-2">
+    <div className="space-y-1.5 border-t border-[var(--border-subtle)] pt-2">
       <div className="flex items-center justify-between gap-2">
         <span className="text-xs font-bold text-zinc-200">{label}</span>
         <div className="flex gap-1.5">
           <button
             type="button"
             onClick={() => setIvs([31, 31, 31, 31, 31, 31])}
-            className="h-8 px-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-emerald-300 active:scale-95 transition"
+            className="h-11 px-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-emerald-300 active:scale-95 transition"
           >
             6IV
           </button>
           <button
             type="button"
             onClick={() => setIvs([31, 0, 31, 31, 31, 31])}
-            className="h-8 px-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300 active:scale-95 transition"
+            className="h-11 px-2.5 rounded-lg bg-zinc-900 border border-zinc-800 text-[11px] font-mono text-zinc-300 active:scale-95 transition"
           >
             -Atk
           </button>
@@ -276,7 +275,7 @@ export function EggPage() {
               next[idx] = val;
               setIvs(next);
             }}
-            className="h-8 rounded-lg bg-zinc-900 border border-zinc-800 text-center font-mono text-xs tabular-nums text-zinc-100"
+            className="h-11 min-w-0 w-full rounded-md bg-zinc-900 border border-zinc-800 text-center font-mono text-xs tabular-nums text-zinc-100"
           />
         ))}
       </div>
@@ -297,8 +296,7 @@ export function EggPage() {
 
   return (
     <div className="egg-page space-y-3 pb-6">
-      {/* Sub-Tabs */}
-      <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-zinc-900 border border-zinc-800">
+      <div className="section-tabs">
         {(
           [
             { id: 'calc', label: i18n.t('egg.tabCalc') },
@@ -311,7 +309,7 @@ export function EggPage() {
             type="button"
             onClick={() => setSubTab(tab.id)}
             aria-pressed={subTab === tab.id}
-            className="choice-button min-h-10 rounded-xl text-xs font-semibold transition px-1.5"
+            className="choice-button min-h-10 rounded-lg text-xs font-semibold transition px-1.5"
           >
             {tab.label}
           </button>
@@ -321,7 +319,7 @@ export function EggPage() {
       {subTab === 'magikarp' ? (
         <div className="karp-workspace min-h-[calc(100dvh-13.5rem)] flex flex-col justify-between gap-3">
           <div className="space-y-3">
-            <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-4 space-y-3">
+            <div className="tool-section space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="text-sm font-bold text-zinc-100">{i18n.t('egg.magikarpTitle')}</h2>
                 <span
@@ -336,14 +334,13 @@ export function EggPage() {
               </div>
               <p className="text-xs text-zinc-400">{i18n.t('egg.magikarpHint')}</p>
 
-              {/* Bit preview */}
-              <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 font-mono text-xs tracking-wider text-zinc-200 break-all min-h-20">
+              <div className="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5 font-mono text-xs tracking-wider text-zinc-200 break-all min-h-20">
                 {karpBits || '—'}
               </div>
             </div>
 
             {karpResult && (
-              <div className="rounded-2xl bg-zinc-900/95 border border-emerald-500/50 p-3.5 space-y-2.5">
+              <div className="rounded-lg bg-zinc-900/95 border border-emerald-500/50 p-3.5 space-y-2.5">
                 <div className="flex items-center gap-2 text-emerald-300 text-xs font-bold">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span className="font-mono break-all">{karpResult.hex}</span>
@@ -355,7 +352,7 @@ export function EggPage() {
                     setEggSeedText(karpResult.hex);
                     setSubTab('calc');
                   }}
-                  className="w-full h-11 rounded-xl bg-emerald-500 text-zinc-950 text-xs font-bold active:scale-95 transition"
+                  className="w-full h-11 rounded-lg bg-emerald-500 text-zinc-950 text-xs font-bold active:scale-95 transition"
                 >
                   {i18n.t('egg.magikarpApply')}
                 </button>
@@ -363,15 +360,14 @@ export function EggPage() {
             )}
           </div>
 
-          {/* Bottom-anchored Thumb Keypad */}
           <div className="sticky bottom-16 z-20 pt-2 pb-1 bg-gradient-to-t from-zinc-950 via-zinc-950/95 to-transparent">
-            <div className="rounded-2xl bg-zinc-900/95 border border-zinc-800 p-2.5 space-y-2 shadow-xl shadow-black/40">
+            <div className="tool-section space-y-2">
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   disabled={karpBits.length === 0}
                   onClick={() => setKarpBits((s) => s.slice(0, -1))}
-                  className="h-11 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition"
+                  className="h-11 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition"
                 >
                   <Delete className="w-4 h-4" />
                   <span>{i18n.t('seed.undo')}</span>
@@ -380,7 +376,7 @@ export function EggPage() {
                   type="button"
                   disabled={karpBits.length === 0}
                   onClick={() => setKarpBits('')}
-                  className="h-11 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold text-rose-300 flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition"
+                  className="h-11 rounded-lg bg-zinc-950 border border-zinc-800 text-xs font-semibold text-rose-300 flex items-center justify-center gap-1.5 disabled:opacity-40 active:scale-95 transition"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>{i18n.t('seed.clear')}</span>
@@ -395,7 +391,7 @@ export function EggPage() {
                     navigator.vibrate?.(10);
                     setKarpBits((s) => (s.length < 127 ? `${s}0` : s));
                   }}
-                  className="h-20 rounded-2xl bg-zinc-800 border border-zinc-700 font-mono text-2xl font-bold text-sky-300 active:scale-95 active:bg-sky-500/20 disabled:opacity-40 transition"
+                  className="h-20 rounded-lg bg-zinc-800 border border-zinc-700 font-mono text-2xl font-bold text-sky-300 active:scale-95 active:bg-sky-500/20 disabled:opacity-40 transition"
                 >
                   0
                 </button>
@@ -406,7 +402,7 @@ export function EggPage() {
                     navigator.vibrate?.(10);
                     setKarpBits((s) => (s.length < 127 ? `${s}1` : s));
                   }}
-                  className="h-20 rounded-2xl bg-zinc-800 border border-zinc-700 font-mono text-2xl font-bold text-amber-300 active:scale-95 active:bg-amber-500/20 disabled:opacity-40 transition"
+                  className="h-20 rounded-lg bg-zinc-800 border border-zinc-700 font-mono text-2xl font-bold text-amber-300 active:scale-95 active:bg-amber-500/20 disabled:opacity-40 transition"
                 >
                   1
                 </button>
@@ -416,12 +412,11 @@ export function EggPage() {
         </div>
       ) : (
         <>
-          <SearchWorkspace
-        collapsed={paramsCollapsed}
+          <SearchWorkspace title={i18n.t('nav.egg')} collapsible={rows.length > 0}
         results={
           <>
             {instruction && (
-                  <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/40 p-3 flex items-center justify-between text-xs text-emerald-200">
+                  <div className="rounded-lg bg-emerald-500/10 border border-emerald-500/40 p-3 flex items-center justify-between text-xs text-emerald-200">
                     <span>
                       {i18n.t('egg.accept')}: <strong>{instruction.acceptedEggs}</strong> ·{' '}
                       {i18n.t('egg.reject')}: <strong>{instruction.rejectedSteps}</strong>
@@ -435,7 +430,7 @@ export function EggPage() {
                 )}
 
                 {error && (
-                  <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
+                  <div className="rounded-lg bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
                     {error}
                   </div>
                 )}
@@ -461,10 +456,7 @@ export function EggPage() {
                   onSelectRow={setSelectedRow}
                   activeFiltersCount={resultInfo.filterCount}
                   filtersIgnored={resultInfo.ignored}
-                  paramsCollapsed={paramsCollapsed}
-                  onToggleParamsCollapsed={() => setParamsCollapsed((v) => !v)}
-                  scrollNonce={searchNonce}
-                  splitView
+                      scrollNonce={searchNonce}
                   contextSummary={resultInfo.summary}
                 />
           </>
@@ -482,8 +474,7 @@ export function EggPage() {
               />
         }
       >
-          {/* Egg Seed & Parent Card */}
-          <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+          <div className="tool-section space-y-2.5">
             <div className="space-y-1">
               <div className="flex items-center justify-between">
                 <label className="text-xs font-medium text-zinc-400">
@@ -504,7 +495,7 @@ export function EggPage() {
                 value={eggSeedText}
                 onChange={(e) => setEggSeedText(e.target.value.toUpperCase())}
                 placeholder="S3,S2,S1,S0"
-                className={`w-full h-10 rounded-xl bg-zinc-950 border px-3 font-mono text-xs tabular-nums ${
+                className={`w-full h-10 rounded-lg bg-zinc-950 border px-3 font-mono text-xs tabular-nums ${
                   validEggSeed
                     ? 'border-zinc-800 text-emerald-300'
                     : isZeroEggSeed
@@ -540,7 +531,7 @@ export function EggPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div className="space-y-3">
               {renderParentIvRow(
                 i18n.t('egg.maleParent'),
                 maleIvs,
@@ -565,7 +556,7 @@ export function EggPage() {
                 <select
                   value={inheritAbility}
                   onChange={(e) => setInheritAbility(Number(e.target.value))}
-                  className="w-full h-10 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
+                  className="w-full h-10 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
                 >
                   <option value={0}>1</option>
                   <option value={1}>2</option>
@@ -579,7 +570,7 @@ export function EggPage() {
                 <select
                   value={genderRatioIdx}
                   onChange={(e) => handleGenderRatioChange(Number(e.target.value))}
-                  className="w-full h-10 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
+                  className="w-full h-10 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
                 >
                   {GENDER_RATIOS.map((val, idx) => (
                     <option key={val} value={idx}>
@@ -590,7 +581,7 @@ export function EggPage() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 flex-wrap">
+            <div className="grid grid-cols-2 gap-1.5">
               {[
                 {
                   label: i18n.t('egg.masuda'),
@@ -661,9 +652,10 @@ export function EggPage() {
                 <button
                   key={flag.label}
                   type="button"
+                  aria-pressed={flag.checked}
                   disabled={flag.disabled}
                   onClick={flag.onToggle}
-                  className={`h-10 px-3 rounded-xl text-xs font-medium border transition disabled:opacity-40 ${
+                  className={`min-h-11 px-1 rounded-md text-xs font-medium border transition disabled:opacity-40 ${
                     flag.checked
                       ? 'bg-amber-500/20 border-amber-500/50 text-amber-200'
                       : 'bg-zinc-950 border-zinc-800 text-zinc-400'
@@ -676,7 +668,7 @@ export function EggPage() {
           </div>
 
           {subTab === 'calc' ? (
-            <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+            <div className="tool-section space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">
                   {i18n.t('search.rngInfo')}
@@ -686,7 +678,7 @@ export function EggPage() {
                     <button
                       type="button"
                       onClick={() => setFilter(createDefaultRngFilter())}
-                      className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
+                      className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>{i18n.t('search.resetFilters')}</span>
@@ -701,7 +693,7 @@ export function EggPage() {
                       setEggMin(1);
                       setEggMax(500);
                     }}
-                    className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
+                    className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
                     title={i18n.t('search.resetRng')}
                   >
                     <Settings2 className="w-3.5 h-3.5" />
@@ -710,7 +702,7 @@ export function EggPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="encounter-modes">
                 {(
                   [
                     { id: 'frame', label: i18n.t('egg.modeFrame') },
@@ -732,7 +724,7 @@ export function EggPage() {
 
               {eggMode === 'frame' ? (
                 <div className="grid grid-cols-2 gap-2">
-                  <NumberStepper
+                  <NumberStepper controls={false}
                     label={i18n.t('search.startFrame')}
                     value={eggStartFrame}
                     min={0}
@@ -741,7 +733,7 @@ export function EggPage() {
                       if (v > eggEndFrame) setEggEndFrame(v);
                     }}
                   />
-                  <NumberStepper
+                  <NumberStepper controls={false}
                     label={i18n.t('search.endFrame')}
                     value={eggEndFrame}
                     min={eggStartFrame}
@@ -766,7 +758,7 @@ export function EggPage() {
                     onChange={setEggMax}
                   />
                   <div className="col-span-2">
-                    <NumberStepper
+                    <NumberStepper controls={false}
                       label={i18n.t('search.targetFrame')}
                       value={eggTargetFrame}
                       min={0}
@@ -775,7 +767,7 @@ export function EggPage() {
                   </div>
                 </div>
               ) : (
-                <NumberStepper
+                <NumberStepper controls={false}
                   label={i18n.t('search.targetFrame')}
                   value={eggTargetFrame}
                   min={0}
@@ -784,7 +776,7 @@ export function EggPage() {
               )}
 
               {eggMode === 'frame' && (activeProfile.shinyCharm || masuda) && (
-                <label className="flex items-center justify-between px-3 h-9 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+                <label className="flex items-center justify-between px-3 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
                   <span className="flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-400" />
                     {i18n.t('egg.shinyRemind')}
@@ -799,7 +791,7 @@ export function EggPage() {
               )}
             </div>
           ) : (
-            <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+            <div className="tool-section space-y-2.5">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">
                   {i18n.t('search.rngInfo')}
@@ -809,7 +801,7 @@ export function EggPage() {
                     <button
                       type="button"
                       onClick={() => setFilter(createDefaultRngFilter())}
-                      className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
+                      className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
                     >
                       <RotateCcw className="w-3 h-3" />
                       <span>{i18n.t('search.resetFilters')}</span>
@@ -826,7 +818,7 @@ export function EggPage() {
                       setMainDelay(38);
                       setMainConsiderDelay(true);
                     }}
-                    className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
+                    className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
                     title={i18n.t('search.resetRng')}
                   >
                     <Settings2 className="w-3.5 h-3.5" />
@@ -835,7 +827,7 @@ export function EggPage() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="encounter-modes">
                 {(
                   [
                     { id: 'normal', label: i18n.t('search.modeNormal') },
@@ -855,7 +847,7 @@ export function EggPage() {
                 ))}
               </div>
               <div className="grid grid-cols-2 gap-2">
-                <NumberStepper
+                <NumberStepper controls={false}
                   label={
                     mainMode === 'timeline'
                       ? i18n.t('search.startingFrame')
@@ -869,7 +861,7 @@ export function EggPage() {
                   }}
                 />
                 {mainMode === 'normal' ? (
-                  <NumberStepper
+                  <NumberStepper controls={false}
                     label={i18n.t('search.endFrame')}
                     value={mainEndFrame}
                     min={startFrame}
@@ -883,7 +875,7 @@ export function EggPage() {
                     onChange={setMainTimeSpan}
                   />
                 ) : (
-                  <NumberStepper
+                  <NumberStepper controls={false}
                     label={i18n.t('search.targetFrame')}
                     value={targetFrame}
                     min={100}
@@ -892,7 +884,7 @@ export function EggPage() {
                 )}
               </div>
               {(mainMode === 'normal' || mainMode === 'timeline') && (
-                <NumberStepper
+                <NumberStepper controls={false}
                   label={i18n.t('search.targetFrame')}
                   value={targetFrame}
                   min={0}
@@ -918,7 +910,7 @@ export function EggPage() {
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 <label
-                  className={`flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
+                  className={`flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
                     mainMode === 'timeline' ? 'opacity-60' : ''
                   }`}
                 >
@@ -933,7 +925,7 @@ export function EggPage() {
                 </label>
                 {mainMode === 'normal' && (
                   <label
-                    className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+                    className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
                       (mainNpc === 0 ? filter.blinkOnly : filter.safeOnly)
                         ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium'
                         : 'bg-zinc-950 border-zinc-800 text-zinc-200'

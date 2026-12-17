@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { ScanText } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { SearchWorkspace } from '../../components/layout/SearchWorkspace';
 import { SearchActionBar } from '../../components/results/SearchActionBar';
 import type { IdResult6 } from '../../engine/core/types';
@@ -10,15 +11,21 @@ import { useApp } from '../../store/AppContext';
 import { useSearchWorker } from '../../workers/useSearchWorker';
 import { cardClass, fieldClass, labelClass, NumberField } from './fields';
 import { Check6 } from './ToolFields6';
-import { CopyResultValue, Details6, Results6, rowButtonClass, type Results6Data } from './Results6';
+import { CopyResultValue, Details6, Results6, type Results6Data } from './Results6';
 
-export function Id6Page({ scope, session, updateSession }: {
+export function Id6Page({ scope, session, updateSession, onOpenScan }: {
   scope: string;
   session: Session6;
   updateSession: (next: Partial<Session6>) => void;
+  onOpenScan?: () => void;
 }) {
-  const { i18n: { t } } = useApp();
+  const { lang, i18n: { t } } = useApp();
+  const it = lang === 'it';
   const [words, setWords] = useState(() => session.idState ? formatEggSeedStr(session.idState).split(',') : ['', '', '', '']);
+  const idStateStr = session.idState ? formatEggSeedStr(session.idState) : '';
+  useEffect(() => {
+    if (idStateStr) setWords(idStateStr.split(','));
+  }, [idStateStr]);
   const [idType, setIdType] = useState<0 | 1 | 2>(0);
   const [idText, setIdText] = useState('');
   const [tsvText, setTsvText] = useState('');
@@ -62,20 +69,37 @@ export function Id6Page({ scope, session, updateSession }: {
   }
 
   return <>
-    <SearchWorkspace collapsible={!!result}
+    <SearchWorkspace title="ID RNG" collapsible={!!result}
       actions={<SearchActionBar activeFilters={activeFilters} onOpenFilters={() => setFiltersOpen(true)} isRunning={worker.isRunning} progress={worker.progress}
         onSearch={() => void search()} onAbort={worker.abort} />}
-      results={<Results6 result={result} error={validationError ? t(validationError) : worker.error ? t('misc.searchError') : null}
-        renderRow={row => <button type="button" className={rowButtonClass} onClick={() => setSelected(row)}>
-          <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sm">
-            <span className="font-bold text-amber-300">#{row.frame}</span>
-            <span>TID {String(row.tid).padStart(5, '0')}</span>
-            <span>SID {String(row.sid).padStart(5, '0')}</span>
-          </span>
-          <span className="block font-mono text-xs text-zinc-400">TSV {String(row.tsv).padStart(4, '0')} · TRV {row.trv.toString(16).toUpperCase()}</span>
-        </button>} />}>
+      results={<Results6 layout="id6" result={result} error={validationError ? t(validationError) : worker.error ? t('misc.searchError') : null}
+        renderRow={row => (
+          <button type="button" className="id-row id-grid" onClick={() => setSelected(row)}>
+            <b>#{row.frame}</b>
+            <span><span className="lg:sr-only">TID </span>{String(row.tid).padStart(5, '0')}</span>
+            <span><span className="lg:sr-only">SID </span>{String(row.sid).padStart(5, '0')}</span>
+            <span><span className="lg:sr-only">TSV </span>{String(row.tsv).padStart(4, '0')}</span>
+            <span><span className="lg:sr-only">TRV </span>{row.trv.toString(16).toUpperCase()}</span>
+          </button>
+        )} />}>
       <section className={cardClass}>
-        <h1 className="text-base font-bold">ID RNG</h1>
+        <div className="flex items-center justify-between gap-2">
+          <h1 className="text-base font-bold">ID RNG</h1>
+          {onOpenScan && (
+            <button
+              type="button"
+              onClick={onOpenScan}
+              aria-label={it ? 'Scansiona overlay' : 'Scan overlay'}
+              className="min-h-11 px-2.5 -my-1.5 shrink-0 inline-flex items-center gap-1.5 rounded-lg border border-[var(--accent-border)] bg-[var(--accent-soft)] text-xs font-semibold text-[var(--accent)] active:scale-95 transition"
+            >
+              <ScanText className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span className="hidden min-[400px]:inline">
+                {it ? 'Scansiona overlay' : 'Scan overlay'}
+              </span>
+              <span className="min-[400px]:hidden">Overlay</span>
+            </button>
+          )}
+        </div>
         <fieldset className="space-y-2">
           <legend className="text-sm font-semibold">{t('gen6.tinyState')}</legend>
           <p className="text-xs text-zinc-400">{t('gen6.tinyHelp')}</p>
@@ -94,9 +118,9 @@ export function Id6Page({ scope, session, updateSession }: {
           </div>
         </fieldset>
         <div className="grid grid-cols-2 gap-2">
-          <NumberField label={t('search.startFrame')} value={session.idStartFrame}
+          <NumberField controls={false} label={t('search.startFrame')} value={session.idStartFrame}
             onChange={idStartFrame => updateSession({ idStartFrame })} />
-          <NumberField label={t('search.endFrame')} value={session.idEndFrame}
+          <NumberField controls={false} label={t('search.endFrame')} value={session.idEndFrame}
             onChange={idEndFrame => updateSession({ idEndFrame })} />
         </div>
       </section>
@@ -124,7 +148,7 @@ export function Id6Page({ scope, session, updateSession }: {
           <dt>{t('misc.randomNumber')}</dt><dd>{toHex32(selected.rand)}</dd>
         </dl>
         <p className="text-xs text-zinc-400">{t('gen6.tinyState')}</p>
-        <p className="break-words font-mono text-sm text-amber-300">{formatEggSeedStr(selected.state).replaceAll(',', ', ')}</p>
+        <p className="break-words font-mono text-sm text-[var(--accent-text)]">{formatEggSeedStr(selected.state).replaceAll(',', ', ')}</p>
         <CopyResultValue value={formatEggSeedStr(selected.state)} label={t('gen6.copyState')} />
       </>}
     </Details6>

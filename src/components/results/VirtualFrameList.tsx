@@ -1,5 +1,6 @@
+import { EncounterHeading, useResultLayout } from './EncounterRow';
 import { useVirtualizer } from '@tanstack/react-virtual';
-import { ChevronDown, ChevronUp, HelpCircle } from 'lucide-react';
+import { HelpCircle } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { FrameRow } from '../../engine/core/types';
 import { useApp } from '../../store/AppContext';
@@ -18,10 +19,7 @@ interface VirtualFrameListProps {
   onToggleCheck?: (idx: number) => void;
   activeFiltersCount?: number;
   filtersIgnored?: boolean;
-  paramsCollapsed?: boolean;
-  onToggleParamsCollapsed?: () => void;
   scrollNonce?: number;
-  splitView?: boolean;
   contextSummary?: string;
 }
 
@@ -37,10 +35,7 @@ export function VirtualFrameList({
   onToggleCheck,
   activeFiltersCount = 0,
   filtersIgnored = false,
-  paramsCollapsed = false,
-  onToggleParamsCollapsed,
   scrollNonce = 0,
-  splitView = false,
   contextSummary,
 }: VirtualFrameListProps) {
   const { i18n } = useApp();
@@ -52,35 +47,43 @@ export function VirtualFrameList({
   useEffect(() => {
     if (scrollNonce <= 0) return;
     const raf = requestAnimationFrame(() => {
-      if (splitView && window.matchMedia('(min-width: 64rem)').matches) {
+      if (window.matchMedia('(min-width: 64rem)').matches) {
         parentRef.current?.scrollTo({ top: 0 });
         return;
       }
-      containerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const target = containerRef.current?.closest('.workspace-results');
+      parentRef.current?.scrollTo({ top: 0 });
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     return () => cancelAnimationFrame(raf);
-  }, [scrollNonce, splitView]);
+  }, [scrollNonce]);
 
+  const { headerHeight, viewportClass } = useResultLayout(rows);
   const virtualizer = useVirtualizer({
+    scrollMargin: headerHeight,
+    scrollPaddingStart: headerHeight,
     count: rows.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 104,
+    estimateSize: () => headerHeight ? 44 : 96,
     overscan: 8,
   });
+
+  const kind = rows[0]?.result.kind;
+  const layout = kind === 'wild' || kind === 'egg' || kind === 'mainEgg' ? kind : 'timed';
 
   if (rows.length === 0) {
     return (
       <div ref={containerRef} className="scroll-mt-16">
-        <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 p-5 flex items-center justify-between gap-2 text-xs text-zinc-400">
-          <span className={splitView ? 'lg:hidden' : ''}>{i18n.t('app.noResults')}</span>
-          {splitView && <span className="hidden lg:block">
+        <div className="ui-surface rounded-xl p-4 flex items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+          <span className="lg:hidden">{i18n.t('app.noResults')}</span>
+          <span className="hidden lg:block">
             {scrollNonce ? `${contextSummary} · 0 ${i18n.t('app.results')}` : i18n.t('app.startSearch')}
-          </span>}
+          </span>
           <button
             type="button"
             onClick={() => setLegendOpen(true)}
             aria-label={i18n.t('search.legendTitle')}
-            className="h-9 w-9 shrink-0 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 active:scale-95 transition"
+            className="ui-btn-secondary h-10 w-10 shrink-0 flex items-center justify-center rounded-lg active:scale-95 transition"
           >
             <HelpCircle className="w-4 h-4" />
           </button>
@@ -92,52 +95,42 @@ export function VirtualFrameList({
 
   return (
     <div ref={containerRef} className="space-y-2 scroll-mt-16">
-      <div className="flex items-center justify-between gap-1.5 flex-wrap px-0.5 text-xs text-zinc-400 font-mono tabular-nums">
-        <div className="flex items-center gap-1.5 flex-wrap">
-          <span>
-            {rows.length.toLocaleString()} {i18n.t('app.results')}
-            {truncated ? ' (max)' : ''}
-          </span>
-          {filtersIgnored ? (
-            <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-zinc-300 font-sans text-[11px] font-medium">
-              {i18n.t('search.ignoreFilters')}
+      <div className="result-toolbar ui-surface rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 space-y-0.5">
+          <div className="flex items-center gap-1.5 flex-wrap text-xs text-[var(--text-primary)] font-mono font-semibold tabular-nums whitespace-nowrap">
+            <span>
+              {rows.length.toLocaleString()} {i18n.t('app.results')}
+              {truncated ? ' (max)' : ''}
             </span>
-          ) : activeFiltersCount > 0 ? (
-            <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/40 text-amber-300 font-sans text-[11px] font-semibold">
-              {i18n.t('search.activeFilters').replace('{n}', String(activeFiltersCount))}
-            </span>
-          ) : null}
+            {filtersIgnored ? (
+              <span className="px-2 py-0.5 rounded-md bg-[var(--bg-elevated)] border border-[var(--border-control)] text-[var(--text-secondary)] font-sans text-[11px] font-medium">
+                {i18n.t('search.ignoreFilters')}
+              </span>
+            ) : activeFiltersCount > 0 ? (
+              <span className="px-2 py-0.5 rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent-text)] font-sans text-[11px] font-semibold">
+                {activeFiltersCount === 1
+                  ? i18n.t('search.activeFilterOne')
+                  : i18n.t('search.activeFilters').replace('{n}', String(activeFiltersCount))}
+              </span>
+            ) : null}
+          </div>
+          {contextSummary && (
+            <div className="result-summary text-xs text-[var(--text-secondary)] truncate">
+              {contextSummary}
+            </div>
+          )}
         </div>
 
-        <div className="flex items-center gap-1.5">
-          {onToggleParamsCollapsed && (
-            <button
-              type="button"
-              onClick={onToggleParamsCollapsed}
-              className={`h-9 px-2.5 rounded-xl bg-zinc-900 border border-zinc-800 font-sans text-[11px] font-semibold text-zinc-200 flex items-center gap-1 active:scale-95 transition ${splitView ? 'lg:hidden' : ''}`}
-            >
-              {paramsCollapsed ? (
-                <>
-                  <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{i18n.t('search.editParams')}</span>
-                </>
-              ) : (
-                <>
-                  <ChevronUp className="w-3.5 h-3.5 text-zinc-400" />
-                  <span>{i18n.t('search.collapseParams')}</span>
-                </>
-              )}
-            </button>
-          )}
-
+        <div className="flex items-center gap-1.5 shrink-0">
           {allowShowStats && (
             <button
               type="button"
+              aria-pressed={showStats}
               onClick={() => setShowStats((v) => !v)}
-              className={`h-9 px-2.5 rounded-xl font-sans text-[11px] font-semibold border transition active:scale-95 ${
+              className={`h-10 px-2.5 rounded-lg font-sans text-xs font-semibold border transition active:scale-95 ${
                 showStats
-                  ? 'bg-sky-500/20 border-sky-500/50 text-sky-200'
-                  : 'bg-zinc-900 border-zinc-800 text-zinc-300'
+                  ? 'bg-sky-500/20 border-sky-400/60 text-sky-200'
+                  : 'ui-btn-secondary'
               }`}
             >
               {i18n.t('search.showStats')}
@@ -148,25 +141,19 @@ export function VirtualFrameList({
             type="button"
             onClick={() => setLegendOpen(true)}
             aria-label={i18n.t('search.legendTitle')}
-            className="h-9 w-9 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300 active:scale-95 transition"
+            className="ui-btn-secondary h-10 w-10 flex items-center justify-center rounded-lg active:scale-95 transition"
           >
             <HelpCircle className="w-4 h-4" />
           </button>
         </div>
       </div>
 
-      {(paramsCollapsed || splitView) && contextSummary && (
-        <div className={`px-2.5 py-1.5 rounded-xl bg-zinc-900/80 border border-zinc-800/80 text-[11px] text-zinc-300 font-medium truncate ${paramsCollapsed ? '' : 'hidden lg:block'}`}>
-          {contextSummary}
-        </div>
-      )}
-
       <div
         ref={parentRef}
-        className={`${
-          paramsCollapsed ? 'h-[70dvh]' : 'h-[54dvh]'
-        } min-h-72 overflow-y-auto pr-0.5 rounded-2xl transition-[height] duration-150`}
+        data-layout={layout}
+        className={`${viewportClass} overflow-y-auto`}
       >
+        <EncounterHeading layout={layout} />
         <div
           style={{
             height: `${virtualizer.getTotalSize()}px`,
@@ -186,7 +173,7 @@ export function VirtualFrameList({
                   top: 0,
                   left: 0,
                   width: '100%',
-                  transform: `translateY(${item.start}px)`,
+                  transform: `translateY(${item.start - headerHeight}px)`,
                 }}
                 className="pb-2"
               >

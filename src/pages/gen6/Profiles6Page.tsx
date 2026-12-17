@@ -14,7 +14,7 @@ export function Profiles6Page({ store, updateStore }: {
 }) {
   const { i18n, lang, setLang } = useApp();
   const [editing, setEditing] = useState<TrainerProfile6 | null>(null);
-  const [notice, setNotice] = useState('');
+  const [notice, setNotice] = useState<'' | 'gen6.profileSaved' | 'gen6.profileImported'>('');
   const [importError, setImportError] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const { t } = i18n;
@@ -34,7 +34,7 @@ export function Profiles6Page({ store, updateStore }: {
     try {
       updateStore(importProfiles6Json(await file.text()));
       setEditing(null);
-      setNotice(t('gen6.profileImported'));
+      setNotice('gen6.profileImported');
     } catch {
       setImportError(true);
     }
@@ -59,7 +59,7 @@ export function Profiles6Page({ store, updateStore }: {
       else profiles[index] = { ...editing, name };
       updateStore({ ...store, profiles, activeProfileId: editing.id });
       setEditing(null);
-      setNotice(t('gen6.profileSaved'));
+      setNotice('gen6.profileSaved');
     }}>
       <label className={labelClass}><span>{t('profiles.name')}</span>
         <input className={fieldClass} maxLength={64} required value={editing.name}
@@ -77,7 +77,7 @@ export function Profiles6Page({ store, updateStore }: {
         <NumberField label={t('profiles.sid')} value={editing.sid} max={65535} onChange={sid => setEditing({ ...editing, sid })} />
       </div>
       <Check6 label={t('profiles.shinyCharm')} value={editing.shinyCharm} change={shinyCharm => setEditing({ ...editing, shinyCharm })} />
-      <p className="text-xs text-zinc-400">TSV <output className="ml-1 font-mono text-amber-300">
+      <p className="text-xs text-zinc-400">TSV <output className="ml-1 font-mono text-[var(--accent)]">
         {computeTsvTrv(editing.tid, editing.sid).tsv}</output></p>
       <div className="flex gap-2">
         <button type="submit" className={primaryClass} disabled={!editing.name.trim()}>{t('app.save')}</button>
@@ -85,14 +85,14 @@ export function Profiles6Page({ store, updateStore }: {
       </div>
     </form>}
     <div className="profile-list space-y-3"><ul className="space-y-2">
-      {store.profiles.map(profile => <li key={profile.id} className="flex gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/80 p-2">
+      {store.profiles.map(profile => <li key={profile.id} className="profile-row">
         <button type="button" aria-pressed={profile.id === store.activeProfileId}
           onClick={() => updateStore({ ...store, activeProfileId: profile.id })}
-          className="min-w-0 flex-1 rounded-xl px-2 py-1 text-left hover:bg-zinc-800 aria-pressed:bg-amber-500/10">
+          className="min-w-0 flex-1 rounded-xl px-2 py-1 text-left hover:bg-zinc-800">
           <span className="flex items-center gap-1.5 text-sm font-semibold">
             <span className={`shrink-0 rounded px-1 py-0.5 text-[10px] ${getVersionBadgeClass(profile.gameVersion)}`}>{profile.gameVersion}</span>
             <span className="truncate">{profile.name}</span>
-            {profile.id === store.activeProfileId && <span className="shrink-0 text-[11px] text-amber-300">{t('gen6.currentProfile')}</span>}
+            {profile.id === store.activeProfileId && <span className="shrink-0 text-[11px] text-[var(--accent)]">{t('gen6.currentProfile')}</span>}
           </span>
           <span className="block truncate text-xs text-zinc-400">{t(`gen6.gameNames.${profile.gameVersion}`)} · TSV {String(computeTsvTrv(profile.tid, profile.sid).tsv).padStart(4, '0')} · TRV {computeTsvTrv(profile.tid, profile.sid).trv.toString(16).toUpperCase()}</span>
         </button>
@@ -110,7 +110,7 @@ export function Profiles6Page({ store, updateStore }: {
           if (file) void importFile(file);
         }} />
       </div>
-      {notice && <p role="status" className="text-sm text-emerald-300">{notice}</p>}
+      {notice && <p role="status" className="text-sm text-emerald-300">{t(notice)}</p>}
       {importError && <p role="alert" className="text-sm text-rose-300">{t('gen6.profileImportError')}</p>}
     </div>
     </div>
@@ -122,7 +122,7 @@ export function Profiles6Page({ store, updateStore }: {
           {(['it', 'en'] as const).map(code => (
             <button key={code} type="button" aria-pressed={lang === code} onClick={() => setLang(code)}
               className={`rounded-lg px-3 py-1.5 text-xs font-bold uppercase transition ${lang === code
-                ? 'border border-amber-500/50 bg-amber-500/20 text-amber-300'
+                ? 'border border-[var(--accent-border)] bg-[var(--accent-soft)] text-[var(--accent)]'
                 : 'text-zinc-400 hover:text-zinc-200'}`}>
               {code}
             </button>

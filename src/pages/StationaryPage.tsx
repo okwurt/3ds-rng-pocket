@@ -1,5 +1,5 @@
 import { SearchWorkspace } from '../components/layout/SearchWorkspace';
-import { RotateCcw, Settings2 } from 'lucide-react';
+import { RotateCcw } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import stationarySmData from '../data/generated/stationary_sm.json';
 import stationaryUsumData from '../data/generated/stationary_usum.json';
@@ -83,7 +83,6 @@ export function StationaryPage() {
   const [rows, setRows] = useState<FrameRow[]>([]);
   const [truncated, setTruncated] = useState(false);
   const [selectedRow, setSelectedRow] = useState<FrameRow | null>(null);
-  const [paramsCollapsed, setParamsCollapsed] = useState(false);
   const [resultInfo, setResultInfo] = useState({ summary: '', filterCount: 0, ignored: false, species: 0, forme: 0 });
   const [searchNonce, setSearchNonce] = useState(0);
 
@@ -208,7 +207,7 @@ export function StationaryPage() {
       });
       const modeName = { normal: 'search.modeNormal', timeline: 'search.modeTimeline', aroundTarget: 'search.modeAround', timelineLeap: 'search.modeLeap' } as const;
       setResultInfo({
-        summary: `${formatTemplateName(activeTemplate)} · ${i18n.t(modeName[m])}`,
+        summary: `${formatTemplateName(activeTemplate)} Lv. ${activeTemplate.level || 50} · ${i18n.t(modeName[m])}`,
         filterCount: countActiveFilters(filter), ignored: filter.skip,
         species: activeTemplate.species, forme: activeTemplate.forme,
       });
@@ -266,8 +265,7 @@ export function StationaryPage() {
 
   return (
     <>
-      <SearchWorkspace
-        collapsed={paramsCollapsed}
+      <SearchWorkspace title={i18n.t('nav.stationary')} collapsible={rows.length > 0}
         results={
           <>
             {leapInfo && (
@@ -286,7 +284,6 @@ export function StationaryPage() {
               </div>
             )}
 
-            {/* Results List */}
             <VirtualFrameList
               rows={rows}
               truncated={truncated}
@@ -296,10 +293,7 @@ export function StationaryPage() {
               onSelectRow={setSelectedRow}
               activeFiltersCount={resultInfo.filterCount}
               filtersIgnored={resultInfo.ignored}
-              paramsCollapsed={paramsCollapsed}
-              onToggleParamsCollapsed={() => setParamsCollapsed((v) => !v)}
               scrollNonce={searchNonce}
-              splitView
               contextSummary={resultInfo.summary}
             />
           </>
@@ -315,20 +309,58 @@ export function StationaryPage() {
           />
         }
       >
-      {/* Target Picker Card */}
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
-        <div className="grid grid-cols-2 gap-2">
+      <div className="space-y-2.5">
+        <div className="encounter-title">
+          <h1>{i18n.t('nav.stationary')}</h1>
+          <div className="flex items-center gap-1.5">
+            {(countActiveFilters(filter) > 0 || filter.skip) && (
+              <button
+                type="button"
+                onClick={() => {
+                  const fresh = createDefaultRngFilter();
+                  fresh.baseStats = filter.baseStats;
+                  setFilter(fresh);
+                }}
+                className="ui-btn-secondary h-9 px-2.5 rounded-lg text-[11px] font-medium flex items-center gap-1 active:scale-95 transition"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>{i18n.t('search.resetFilters')}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                setStartFrame(getStartingFrame(isUltra, 0));
+                setEndFrame(50000);
+                setTargetFrame(5000);
+                setTimeSpanSec(3600);
+                setJumpFrame(0);
+                setNpcCount(activeTemplate.npc);
+                setDelayFrames(activeTemplate.delay);
+                setRaining(activeTemplate.raining);
+                setConsiderDelay(true);
+              }}
+              className="ui-btn-secondary h-9 px-2.5 rounded-lg text-[11px] font-medium text-[var(--accent-text)] flex items-center gap-1 active:scale-95 transition"
+              title={i18n.t('search.resetRng')}
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>{i18n.t('search.resetRng')}</span>
+            </button>
+          </div>
+        </div>
+
+        <div className="encounter-fields grid grid-cols-2 gap-2">
           <div className="space-y-1">
-            <label className="block text-xs font-medium text-zinc-400">
+            <label htmlFor="stationary-category" className="block text-xs font-medium text-[var(--text-secondary)]">
               {i18n.t('stationary.category')}
             </label>
-            <select
+            <select id="stationary-category"
               value={catIdx}
               onChange={(e) => {
                 setCatIdx(Number(e.target.value));
                 setTmplIdx(0);
               }}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100 focus:outline-none focus:border-amber-500"
+              className="ui-input w-full h-11 rounded-lg px-2.5 text-xs font-medium"
             >
               {CATEGORIES.map((c, idx) => (
                 <option key={c.text} value={idx}>
@@ -339,13 +371,13 @@ export function StationaryPage() {
           </div>
 
           <div className="space-y-1">
-            <label className="block text-xs font-medium text-zinc-400">
+            <label htmlFor="stationary-template" className="block text-xs font-medium text-[var(--text-secondary)]">
               {i18n.t('stationary.template')}
             </label>
-            <select
+            <select id="stationary-template"
               value={tmplIdx}
               onChange={(e) => setTmplIdx(Number(e.target.value))}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100 focus:outline-none focus:border-amber-500"
+              className="ui-input w-full h-11 rounded-lg px-2.5 text-xs font-medium"
             >
               {filteredTemplates.map((t, idx) => (
                 <option key={`${t.species}-${t.forme}-${t.delayType}-${idx}`} value={idx}>
@@ -356,40 +388,38 @@ export function StationaryPage() {
           </div>
         </div>
 
-        {/* Status Badges */}
-        <div className="flex items-center flex-wrap gap-1.5">
-          <span className="px-2 py-0.5 rounded-md bg-zinc-950 border border-zinc-800 font-mono text-[11px] text-zinc-300">
+        <div className="encounter-info flex items-center flex-wrap gap-1.5">
+          <span className="px-2 py-0.5 rounded-md bg-[var(--bg-base)] border border-[var(--border-subtle)] font-mono text-[11px] text-[var(--text-primary)]">
             Lv.{activeTemplate.level || 50}
           </span>
           {(activeTemplate.alwaysSync || !activeTemplate.syncable) && (
-            <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-300 text-[11px] font-medium">
+            <span className="px-2 py-0.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-medium">
               {activeTemplate.syncable && activeTemplate.nature > 25
                 ? i18n.t('stationary.alwaysSync')
                 : i18n.t('stationary.cannotSync')}
             </span>
           )}
           {customShinyLocked && (
-            <span className="px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-300 text-[11px] font-medium">
+            <span className="px-2 py-0.5 rounded-md bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[11px] font-medium">
               {i18n.t('stationary.shinyLocked')}
             </span>
           )}
           {customFix3v && (
-            <span className="px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 text-[11px] font-medium">
+            <span className="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] font-medium">
               {i18n.t('stationary.fix3v')}
             </span>
           )}
         </div>
 
-        {/* Synchronize Lead */}
         <div className="space-y-1">
-          <label className="block text-xs font-medium text-zinc-400">
-            {i18n.t('stationary.syncNature')}
-          </label>
-          <select
+          <label htmlFor="stationary-syncNature" className="block text-xs font-medium text-[var(--text-secondary)]">
+              {i18n.t('stationary.syncNature')}
+            </label>
+          <select id="stationary-syncNature"
             disabled={!activeTemplate.syncable || activeTemplate.nature < 25}
             value={syncNature}
             onChange={(e) => setSyncNature(Number(e.target.value))}
-            className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100 disabled:opacity-50"
+            className="ui-input w-full h-11 rounded-lg px-3 text-xs font-medium disabled:opacity-50"
           >
             <option value={255}>—</option>
             {Array.from({ length: 25 }, (_, i) => (
@@ -401,7 +431,7 @@ export function StationaryPage() {
         </div>
 
         {activeTemplate.ultraWormhole && (
-          <label className="flex items-center justify-between min-h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800">
+          <label className="flex items-center justify-between min-h-11 px-3 rounded-lg bg-[var(--bg-base)] border border-[var(--border-control)]">
             <span className="text-xs font-medium text-amber-300">
               {i18n.t('stationary.forcedShiny')}
             </span>
@@ -430,10 +460,10 @@ export function StationaryPage() {
               <button
                 type="button"
                 onClick={() => setCustomAlwaysSync((v) => !v)}
-                className={`h-9 rounded-xl text-[11px] font-medium border ${
+                className={`h-10 rounded-lg text-[11px] font-medium border ${
                   customAlwaysSync
                     ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                    : 'bg-zinc-950 border-zinc-800 text-zinc-400'
+                    : 'bg-[var(--bg-elevated)] border-[var(--border-control)] text-[var(--text-secondary)]'
                 }`}
               >
                 Always Sync
@@ -441,10 +471,10 @@ export function StationaryPage() {
               <button
                 type="button"
                 onClick={() => setCustomFix3v((v) => !v)}
-                className={`h-9 rounded-xl text-[11px] font-medium border ${
+                className={`h-10 rounded-lg text-[11px] font-medium border ${
                   customFix3v
                     ? 'bg-amber-500/15 border-amber-500/40 text-amber-300'
-                    : 'bg-zinc-950 border-zinc-800 text-zinc-400'
+                    : 'bg-[var(--bg-elevated)] border-[var(--border-control)] text-[var(--text-secondary)]'
                 }`}
               >
                 3IVs
@@ -452,10 +482,10 @@ export function StationaryPage() {
               <button
                 type="button"
                 onClick={() => setCustomShinyLocked((v) => !v)}
-                className={`h-9 rounded-xl text-[11px] font-medium border ${
+                className={`h-10 rounded-lg text-[11px] font-medium border ${
                   customShinyLocked
                     ? 'bg-rose-500/15 border-rose-500/40 text-rose-300'
-                    : 'bg-zinc-950 border-zinc-800 text-zinc-400'
+                    : 'bg-[var(--bg-elevated)] border-[var(--border-control)] text-[var(--text-secondary)]'
                 }`}
               >
                 Shiny Lock
@@ -466,7 +496,7 @@ export function StationaryPage() {
                 aria-label={i18n.t('filters.ability')}
                 value={customAbility}
                 onChange={(e) => setCustomAbility(Number(e.target.value))}
-                className="w-full h-9 rounded-xl bg-zinc-950 border border-zinc-800 px-2 text-xs text-zinc-100"
+                className="ui-input w-full h-10 rounded-lg px-2 text-xs"
               >
                 <option value={0}>{i18n.t('filters.ability')}: 1/2</option>
                 <option value={1}>{i18n.t('filters.ability')}: 1</option>
@@ -477,7 +507,7 @@ export function StationaryPage() {
                 aria-label={i18n.t('filters.gender')}
                 value={customGender}
                 onChange={(e) => setCustomGender(Number(e.target.value))}
-                className="w-full h-9 rounded-xl bg-zinc-950 border border-zinc-800 px-2 text-xs text-zinc-100"
+                className="ui-input w-full h-10 rounded-lg px-2 text-xs"
               >
                 {[
                   { v: 0xff, l: i18n.getGenderRatioLabel(0) },
@@ -499,54 +529,8 @@ export function StationaryPage() {
         )}
       </div>
 
-      {/* Search Mode & Parameters Card */}
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">
-            {i18n.t('search.rngInfo')}
-          </span>
-          <div className="flex items-center gap-1.5">
-            {(countActiveFilters(filter) > 0 || filter.skip) && (
-              <button
-                type="button"
-                onClick={() => {
-                  const fresh = createDefaultRngFilter();
-                  fresh.baseStats = filter.baseStats;
-                  setFilter(fresh);
-                }}
-                className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>{i18n.t('search.resetFilters')}</span>
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => {
-                setStartFrame(getStartingFrame(isUltra, 0));
-                setEndFrame(50000);
-                setTargetFrame(5000);
-                setTimeSpanSec(3600);
-                setJumpFrame(0);
-                setNpcCount(activeTemplate.npc);
-                setDelayFrames(activeTemplate.delay);
-                setRaining(activeTemplate.raining);
-                setConsiderDelay(true);
-              }}
-              className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
-              title={i18n.t('search.resetRng')}
-            >
-              <Settings2 className="w-3.5 h-3.5" />
-              <span>{i18n.t('search.resetRng')}</span>
-            </button>
-          </div>
-        </div>
-
-        <div
-          className={`grid gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800 ${
-            activeTemplate.isPelago ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'
-          }`}
-        >
+      <div className="space-y-2.5">
+        <div className="encounter-modes">
           {(
             [
               { id: 'normal', label: i18n.t('search.modeNormal') },
@@ -562,15 +546,16 @@ export function StationaryPage() {
               type="button"
               onClick={() => setMode(m.id)}
               aria-pressed={mode === m.id}
-              className="choice-button min-h-10 rounded-lg text-[11px] font-semibold px-1.5 transition"
+              className="choice-button min-h-11 rounded-lg text-[11px] font-semibold px-1.5 transition"
             >
-              {m.label}
+              <span className={m.id === 'aroundTarget' ? 'sr-only' : undefined}>{m.label}</span>
+              {m.id === 'aroundTarget' && <span aria-hidden="true">&plusmn;100F</span>}
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <NumberStepper
+        <div className="frame-range">
+          <NumberStepper controls={false}
             label={
               mode === 'timeline'
                 ? i18n.t('search.startingFrame')
@@ -581,14 +566,14 @@ export function StationaryPage() {
             onChange={setStartFrame}
           />
           {mode === 'normal' ? (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.endFrame')}
               value={endFrame}
               min={startFrame}
               onChange={setEndFrame}
             />
           ) : mode === 'timeline' ? (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.timeSpan')}
               value={timeSpanSec}
               min={1}
@@ -596,10 +581,18 @@ export function StationaryPage() {
               onChange={setTimeSpanSec}
             />
           ) : (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.targetFrame')}
               value={targetFrame}
               min={mode === 'aroundTarget' ? 100 : 0}
+              onChange={setTargetFrame}
+            />
+          )}
+          {(mode === 'normal' || mode === 'timeline') && (
+            <NumberStepper controls={false}
+              label={i18n.t('search.targetFrame')}
+              value={targetFrame}
+              min={0}
               onChange={setTargetFrame}
             />
           )}
@@ -648,15 +641,6 @@ export function StationaryPage() {
           </div>
         )}
 
-        {(mode === 'normal' || mode === 'timeline') && (
-          <NumberStepper
-            label={i18n.t('search.targetFrame')}
-            value={targetFrame}
-            min={0}
-            onChange={setTargetFrame}
-          />
-        )}
-
         <div className="grid grid-cols-2 gap-2">
           <NumberStepper
             label={i18n.t('search.npcCount')}
@@ -676,9 +660,9 @@ export function StationaryPage() {
           />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="encounter-checks">
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
+            className={`flex items-center gap-2 px-3 min-h-11 rounded-lg bg-[var(--bg-base)] border border-[var(--border-control)] text-xs text-[var(--text-primary)] ${
               mode === 'timeline' ? 'opacity-60' : ''
             }`}
           >
@@ -687,12 +671,12 @@ export function StationaryPage() {
               checked={mode === 'timeline' ? true : considerDelay}
               disabled={mode === 'timeline'}
               onChange={(e) => setConsiderDelay(e.target.checked)}
-              className="w-4 h-4 accent-amber-500"
+              className="w-4 h-4 accent-[var(--accent)]"
             />
             <span>{i18n.t('search.considerDelay')}</span>
           </label>
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
+            className={`flex items-center gap-2 px-3 min-h-11 rounded-lg bg-[var(--bg-base)] border border-[var(--border-control)] text-xs text-[var(--text-primary)] ${
               !canRain ? 'opacity-50' : ''
             }`}
           >
@@ -701,16 +685,16 @@ export function StationaryPage() {
               checked={canRain ? raining : false}
               disabled={!canRain}
               onChange={(e) => setRaining(e.target.checked)}
-              className="w-4 h-4 accent-amber-500"
+              className="w-4 h-4 accent-[var(--accent)]"
             />
             <span>{i18n.t('search.raining')}</span>
           </label>
           {mode === 'normal' && (
             <label
-              className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+              className={`flex items-center gap-2 px-3 min-h-11 rounded-lg border text-xs transition ${
                 (npcCount === 0 ? filter.blinkOnly : filter.safeOnly)
                   ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium'
-                  : 'bg-zinc-950 border-zinc-800 text-zinc-200'
+                  : 'bg-[var(--bg-base)] border-[var(--border-control)] text-[var(--text-primary)]'
               }`}
             >
               <input
@@ -731,10 +715,10 @@ export function StationaryPage() {
             </label>
           )}
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+            className={`flex items-center gap-2 px-3 min-h-11 rounded-lg border text-xs transition ${
               filter.shinyOnly
                 ? 'bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium'
-                : 'bg-zinc-950 border-zinc-800 text-zinc-200'
+                : 'bg-[var(--bg-base)] border-[var(--border-control)] text-[var(--text-primary)]'
             }`}
           >
             <input
@@ -752,24 +736,24 @@ export function StationaryPage() {
             <span>{i18n.t('search.shinyOnly')}</span>
           </label>
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+            className={`flex items-center gap-2 px-3 min-h-11 rounded-lg border text-xs transition ${
               filter.skip
-                ? 'bg-zinc-800 border-zinc-600 text-zinc-100 font-medium'
-                : 'bg-zinc-950 border-zinc-800 text-zinc-400'
+                ? 'bg-[var(--bg-elevated)] border-[var(--border-control)] text-[var(--text-primary)] font-medium'
+                : 'bg-[var(--bg-base)] border-[var(--border-control)] text-[var(--text-secondary)]'
             }`}
           >
             <input
               type="checkbox"
               checked={filter.skip}
               onChange={(e) => setFilter((prev) => ({ ...prev, skip: e.target.checked }))}
-              className="w-4 h-4 accent-amber-500"
+              className="w-4 h-4 accent-[var(--accent)]"
             />
             <span>{i18n.t('search.ignoreFilters')}</span>
           </label>
         </div>
 
         {(mode === 'timeline' || mode === 'timelineLeap') && showMenuMethod && (
-          <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-2.5 space-y-2">
+          <div className="rounded-lg bg-[var(--bg-base)] border border-[var(--border-subtle)] p-2.5 space-y-2">
             <div className="flex items-center gap-2 flex-wrap">
               {mode === 'timeline' && (
                 <>
@@ -833,7 +817,6 @@ export function StationaryPage() {
       </div>
       </SearchWorkspace>
 
-      {/* Filter Sheet */}
       <FilterBottomSheet
         open={filterOpen}
         onClose={() => setFilterOpen(false)}
@@ -846,7 +829,6 @@ export function StationaryPage() {
         npcCount={npcCount}
       />
 
-      {/* Detail Sheet */}
       <FrameDetailModal
         row={selectedRow}
         onClose={() => setSelectedRow(null)}

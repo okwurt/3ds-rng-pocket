@@ -1,5 +1,5 @@
 import { useDialogFocus } from '../common/useDialogFocus';
-import { Check, Clock, Copy, Crosshair, Play, Sparkles, Target, X } from 'lucide-react';
+import { Check, Clock, Copy, Crosshair, Play, Target, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { getFormeEntry } from '../../data/personalTable';
 import { convertToTimeStr, getStats } from '../../engine/core/pokemonMath';
@@ -25,7 +25,8 @@ export function FrameDetailModal({
   fallbackForme = 0,
   aroundTab,
 }: FrameDetailModalProps) {
-  const { i18n, setStartFrame, setTargetFrame, triggerAroundTarget, triggerTimelineFrom } = useApp();
+  const { i18n, lang, setStartFrame, setTargetFrame, triggerAroundTarget, triggerTimelineFrom } = useApp();
+  const statLabels = lang === 'it' ? ['PS', 'Atk', 'Def', 'SpA', 'SpD', 'Vel'] : ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
   const [copied, setCopied] = useState(false);
 
   const dialogRef = useDialogFocus(Boolean(row));
@@ -94,7 +95,7 @@ export function FrameDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end justify-center lg:items-center lg:p-6"
+      className="fixed inset-0 z-50 bg-black/75 flex items-end justify-center lg:items-center lg:p-6"
       onClick={onClose}
       ref={dialogRef}
       tabIndex={-1}
@@ -103,28 +104,27 @@ export function FrameDetailModal({
       aria-label={`Frame #${row.frame}`}
     >
       <div
-        className="w-full max-w-xl bg-zinc-950 border-t border-zinc-800 rounded-t-3xl p-4 space-y-3 safe-pb max-h-[85dvh] overflow-y-auto overscroll-contain lg:max-h-full lg:max-w-2xl lg:rounded-3xl lg:border lg:p-5 lg:shadow-2xl"
+        className="w-full max-w-xl bg-[var(--bg-base)] border-t border-[var(--border-subtle)] rounded-t-lg p-4 space-y-3 safe-pb max-h-[85dvh] overflow-y-auto overscroll-contain lg:max-h-full lg:max-w-2xl lg:rounded-lg lg:border lg:p-5 lg:shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="font-mono text-lg font-bold text-amber-300 tabular-nums">
+            <span className="font-mono text-lg font-bold text-[var(--accent-text)] tabular-nums">
               #{row.frame.toLocaleString()}
             </span>
             {sp > 0 && (
-              <span className="text-sm font-semibold text-zinc-200">
+              <span className="text-sm font-semibold text-[var(--text-primary)]">
                 {i18n.getSpeciesName(sp)} · Lv.{r.level}
               </span>
             )}
             {r.shiny && (
               <span
-                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
+                className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold ${
                   r.squareShiny
-                    ? 'bg-cyan-400 text-zinc-950'
-                    : 'bg-amber-400 text-zinc-950'
+                    ? 'bg-cyan-400 text-[#090b0e]'
+                    : 'bg-amber-400 text-[#090b0e]'
                 }`}
               >
-                <Sparkles className="w-2.5 h-2.5" />
                 {r.squareShiny ? '◇ Square' : '★ Shiny'}
               </span>
             )}
@@ -133,17 +133,16 @@ export function FrameDetailModal({
             type="button"
             onClick={onClose}
             aria-label={i18n.t('app.close')}
-            className="h-10 w-10 shrink-0 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300"
+            className="ui-btn-secondary h-10 w-10 shrink-0 flex items-center justify-center rounded-lg"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Summary: Nature, Ability, Gender, Hidden Power */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 px-3 py-2.5 grid grid-cols-4 gap-2 text-center text-xs">
+        <div className="ui-surface rounded-xl px-3 py-2.5 grid grid-cols-4 gap-2 text-center text-xs">
           <div>
-            <span className="block text-[11px] text-zinc-400">{i18n.t('search.nature')}</span>
-            <span className="font-semibold text-zinc-100 inline-flex items-center justify-center gap-1 flex-wrap">
+            <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('search.nature')}</span>
+            <span className="font-semibold text-[var(--text-primary)] inline-flex items-center justify-center gap-1 flex-wrap">
               <span>{natureLabel}</span>
               {r.synchronize && (
                 <span className="text-[11px] font-semibold text-emerald-400">· Sync ✓</span>
@@ -151,102 +150,100 @@ export function FrameDetailModal({
             </span>
           </div>
           <div>
-            <span className="block text-[11px] text-zinc-400">{i18n.t('filters.ability')}</span>
-            <span className="font-mono font-bold text-zinc-100">{abLabel}</span>
+            <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('filters.ability')}</span>
+            <span className="font-mono font-bold text-[var(--text-primary)]">{abLabel}</span>
           </div>
           <div>
-            <span className="block text-[11px] text-zinc-400">{i18n.t('filters.gender')}</span>
+            <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('filters.gender')}</span>
             <span
               className={`font-bold ${
-                r.gender === 1 ? 'text-sky-400' : r.gender === 2 ? 'text-pink-400' : 'text-zinc-300'
+                r.gender === 1 ? 'text-sky-400' : r.gender === 2 ? 'text-pink-400' : 'text-[var(--text-secondary)]'
               }`}
             >
               {genLabel}
             </span>
           </div>
           <div>
-            <span className="block text-[11px] text-zinc-400">{i18n.t('filters.hiddenPower')}</span>
-            <span className="font-semibold text-zinc-100">{hpLabel}</span>
+            <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('filters.hiddenPower')}</span>
+            <span className="font-semibold text-[var(--text-primary)]">{hpLabel}</span>
           </div>
         </div>
 
-        {/* IVs + Stats */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 space-y-2">
+        <div className="ui-surface rounded-xl p-3 space-y-2">
           <div className="grid grid-cols-6 gap-1 text-center font-mono text-xs tabular-nums">
-            {['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'].map((s, idx) => (
+            {statLabels.map((s, idx) => (
               <div key={s} className="space-y-0.5">
-                <div className="text-[11px] text-zinc-400">{s}</div>
+                <div className="text-[11px] text-[var(--text-secondary)]">{s}</div>
                 <div
-                  className={`font-bold py-1 rounded bg-zinc-950 ${
+                  className={`font-bold py-1 rounded border ${
                     r.ivs[idx] === 31
-                      ? 'text-emerald-300'
+                      ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
                       : r.ivs[idx] === 0
-                        ? 'text-amber-300'
-                        : 'text-zinc-200'
+                        ? 'bg-amber-500/15 border-amber-500/35 text-amber-300'
+                        : 'bg-[var(--bg-base)] border-[var(--border-subtle)] text-[var(--text-primary)]'
                   }`}
                 >
                   {r.ivs[idx]}
                 </div>
                 {computedStats && (
-                  <div className="text-[11px] text-zinc-400">{computedStats[idx]}</div>
+                  <div className="text-[11px] text-[var(--text-secondary)]">{computedStats[idx]}</div>
                 )}
               </div>
             ))}
           </div>
         </div>
 
-        {/* Hex & Technical Metadata */}
-        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 grid grid-cols-2 lg:grid-cols-4 gap-y-2 gap-x-3 font-mono text-xs tabular-nums">
+        <div className="ui-surface rounded-xl p-3 grid grid-cols-2 lg:grid-cols-4 gap-y-2 gap-x-3 font-mono text-xs tabular-nums">
           <div>
-            <span className="text-zinc-400 block text-[11px]">PID</span>
-            <span className="text-zinc-100">{hideEggPid ? '—' : pidHex}</span>
+            <span className="text-[var(--text-secondary)] block text-[11px]">PID</span>
+            <span className="text-[var(--text-primary)]">{hideEggPid ? '—' : pidHex}</span>
           </div>
           <div>
-            <span className="text-zinc-400 block text-[11px]">EC</span>
-            <span className="text-zinc-100">{ecHex}</span>
+            <span className="text-[var(--text-secondary)] block text-[11px]">EC</span>
+            <span className="text-[var(--text-primary)]">{ecHex}</span>
           </div>
           <div>
-            <span className="text-zinc-400 block text-[11px]">PSV / PRV</span>
-            <span className="text-zinc-100">
+            <span className="text-[var(--text-secondary)] block text-[11px]">PSV / PRV</span>
+            <span className="text-[var(--text-primary)]">
               {hideEggPid ? '—' : `${String(r.psv).padStart(4, '0')} / ${r.prv}`}
             </span>
           </div>
           <div>
-            <span className="text-zinc-400 block text-[11px]">
-              {r.kind === 'egg' ? 'Frames Used' : i18n.t('search.delayUsed')}
+            <span className="text-[var(--text-secondary)] block text-[11px]">
+              {r.kind === 'egg' ? i18n.t('gen6.framesUsed') : i18n.t('search.delayUsed')}
             </span>
-            <span className="text-zinc-100">
+            <span className="text-[var(--text-primary)]">
               {r.kind === 'egg' ? `+${r.framesUsed}F` : `${r.frameDelayUsed}F`}
             </span>
           </div>
           {eggBall && (
             <div>
-              <span className="text-zinc-400 block text-[11px]">{i18n.t('filters.ball')}</span>
-              <span className="text-zinc-100 font-sans font-semibold">{eggBall}</span>
+              <span className="text-[var(--text-secondary)] block text-[11px]">{i18n.t('filters.ball')}</span>
+              <span className="text-[var(--text-primary)] font-sans font-semibold">{eggBall}</span>
             </div>
           )}
           {wurmpleEvo && (
             <div>
-              <span className="text-zinc-400 block text-[11px]">Wurmple</span>
-              <span className="text-zinc-100 font-sans font-semibold">{wurmpleEvo}</span>
+              <span className="text-[var(--text-secondary)] block text-[11px]">Wurmple</span>
+              <span className="text-[var(--text-primary)] font-sans font-semibold">{wurmpleEvo}</span>
             </div>
           )}
           <div className="col-span-2">
-            <span className="text-zinc-400 block text-[11px]">Rand</span>
+            <span className="text-[var(--text-secondary)] block text-[11px]">Rand</span>
             <span className="text-amber-200 break-all">{randHex}</span>
           </div>
           {tinyHex && (
             <div className="col-span-2">
-              <span className="text-zinc-400 block text-[11px]">TinyMT State</span>
+              <span className="text-[var(--text-secondary)] block text-[11px]">{i18n.t('gen6.tinyState')}</span>
               <span className="text-emerald-300 break-all">{tinyHex}</span>
             </div>
           )}
           {row.realtime >= 0 && (
             <div className="col-span-2">
-              <span className="text-zinc-400 block text-[11px]">
+              <span className="text-[var(--text-secondary)] block text-[11px]">
                 {i18n.t('search.estimatedTime')}
               </span>
-              <span className="text-zinc-200">
+              <span className="text-[var(--text-primary)]">
                 {convertToTimeStr(row.realtime / 60)} ({row.realtime}F / shift{' '}
                 {row.shift >= 0 ? `+${row.shift}` : row.shift}F)
               </span>
@@ -254,7 +251,6 @@ export function FrameDetailModal({
           )}
         </div>
 
-        {/* Actions */}
         <div className="space-y-2 pt-1">
           {aroundTab && (
             <>
@@ -265,7 +261,7 @@ export function FrameDetailModal({
                     setStartFrame(row.frame);
                     onClose();
                   }}
-                  className="h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                  className="h-11 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition"
                 >
                   <Play className="w-3.5 h-3.5" />
                   <span>{i18n.t('search.setAsStart')}</span>
@@ -276,7 +272,7 @@ export function FrameDetailModal({
                     setTargetFrame(row.frame);
                     onClose();
                   }}
-                  className="h-10 rounded-xl bg-sky-500/15 border border-sky-500/40 text-sky-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition"
+                  className="h-11 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-200 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition"
                 >
                   <Target className="w-3.5 h-3.5" />
                   <span>{i18n.t('search.setAsTarget')}</span>
@@ -290,7 +286,7 @@ export function FrameDetailModal({
                     triggerTimelineFrom(aroundTab, row.frame);
                     onClose();
                   }}
-                  className="min-h-11 py-1.5 px-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/50 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 text-center active:scale-95 transition"
+                  className="min-h-11 py-1.5 px-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500/50 text-emerald-200 text-xs font-bold flex items-center justify-center gap-1.5 text-center active:scale-95 transition"
                 >
                   <Clock className="w-3.5 h-3.5 shrink-0" />
                   <span>{i18n.t('search.timelineFrom').replace('{f}', row.frame.toLocaleString())}</span>
@@ -301,7 +297,7 @@ export function FrameDetailModal({
                     triggerAroundTarget(aroundTab, row.frame);
                     onClose();
                   }}
-                  className="min-h-11 py-1.5 px-2.5 rounded-xl bg-amber-500 text-zinc-950 text-xs font-bold flex items-center justify-center gap-1.5 text-center active:scale-95 transition"
+                  className="ui-btn-primary min-h-11 py-1.5 px-2.5 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 text-center active:scale-95 transition"
                 >
                   <Crosshair className="w-3.5 h-3.5 shrink-0" />
                   <span>{i18n.t('search.aroundAction')}</span>
@@ -313,7 +309,7 @@ export function FrameDetailModal({
           <button
             type="button"
             onClick={copySummary}
-            className="w-full h-10 rounded-xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-100 flex items-center justify-center gap-1.5 active:scale-95 transition"
+            className="ui-btn-secondary w-full h-11 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-95 transition"
           >
             {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
             <span>{copied ? i18n.t('app.copied') : i18n.t('app.copy')}</span>

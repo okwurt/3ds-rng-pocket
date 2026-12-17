@@ -12,7 +12,12 @@ export function Pokerus6Page({profile,session,updateSession}:Page6Props) {
   const [delay,setDelay]=useState(0);
   const strain=lang==='it'?'Ceppo':'Strain';
   return <FrameSearch6<PokerusRow6> title="Pokérus" summary={profile.gameVersion} session={session} updateSession={updateSession}
-    worker={worker} run={()=>worker.searchPokerus6({...range6(session),delay})} brief={r=>strain+' '+r.strain}
+    worker={worker} run={()=>worker.searchPokerus6({...range6(session),delay})}
+    renderRow={(row, select) => (
+      <button type="button" className="tool-result" onClick={select}>
+        <b className="font-mono">#{row.frame}</b> {strain} {row.strain}
+      </button>
+    )}
     detail={r => <>
       <p>{strain} {r.strain}</p>
       <p className="font-mono">Rand {toHex32(r.rand)} · MT {toHex32(r.state)}</p>

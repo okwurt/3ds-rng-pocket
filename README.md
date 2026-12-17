@@ -1,85 +1,107 @@
 <div align="center">
   <img src="public/icons/icon-192.png" alt="3DS RNG Pocket" width="96" height="96" />
   <h1>3DS RNG Pocket</h1>
-  <p>An independent mobile-first port of 3DSRNGTool for Pokémon X, Y, Omega Ruby, Alpha Sapphire, Sun, Moon, Ultra Sun &amp; Ultra Moon. Find your target frame on your phone while playing on your Nintendo 3DS.</p>
   <p><a href="https://dnaseed.github.io/3ds-rng-pocket/"><strong>Open 3DS RNG Pocket</strong></a></p>
 </div>
 
-**Frame searches work offline after the first load.** Gen 7 Save/ID clock seed lookup requires an internet connection; if you already know your initial seed, enter it in hex to work offline. Gen 6 tools run 100% offline.
+3DS RNG Pocket is a browser-based port of **3DSRNGTool v1.0.6** for Pokémon X/Y, OR/AS, S/M and US/UM.
 
-## Quick RNG workflow
+I made it to do RNG manipulation directly from my phone while playing on a 3DS, without having to keep a PC nearby.
 
-### Generation 6 (X, Y, Omega Ruby & Alpha Sapphire)
+You can install it on Android or iOS using **Add to Home Screen**. It also works in a desktop browser (screens 1024 px and wider use a side-by-side layout).
 
-1. Tap **Open Gen 6** (tap **EN** on the home screen or inside **Trainer Profiles** to switch to Italian). Go to **More → Trainer Profiles → New Profile** to set your game version, TID/SID, and Shiny Charm.
-2. In **Seed**, enter your 32-bit **MT Seed (hex)** or use **MT Seed Finder** (1 capture with IV ranges + nature, or 2 captures with exact IVs across 1/2/4 workers) to recover it from caught Pokémon. Use **TinyMT Timeline** to calibrate blinks, fidgets, weather, or encounter slots from your `S3–S0` TinyMT state.
-3. Open **Stationary**, **Wild** (Normal, Fishing, Rock Smash, Cave Shadows, Trap, Friend Safari, Hordes, PokéRadar, or DexNav), **Egg**, **More → Event** (`.wc6`/`.wc6full` or manual), **More → ID RNG**, or **More → Tools (Pokérus)**, apply frame filters, and tap **Search**.
+Frame searches, QR frame lookup, and all Gen 6 tools work offline after the first load. PokeReader OCR needs a one-time online download. Gen 7 Save/ID clock lookups require an internet connection when submitting the sequence.
 
-### Generation 7 (Sun, Moon, Ultra Sun & Ultra Moon)
+## Supported games and workflow
 
-1. Tap **Open Gen 7** to start on **Seed** with an Ultra Sun profile (switch or add profiles in **More → Trainer Profiles**). Enter your initial seed or use the Save Screen clock lookup.
-2. In **Stationary**, **Wild**, or **More → Event**, choose your encounter and select **Normal**. Set **Min Frame** and **Max Frame**, choose your filters, and tap **Search**. With NPCs present, **Safe Frames Only** helps find a stable starting frame.
-3. Tap a result. **Timeline from #…** opens a populated Timeline starting at that frame to read the wait time. Use **Set Min Frame** or **Set Target** when you only want to save the frame number.
-4. If you miss the encounter, open the intended frame and tap **Around Target (±100F)**. Use **Filters → Calculate IVs from stats** to turn a caught Pokémon’s summary stats (0 EVs) into IV ranges and compare nearby results. The **?** beside the result count explains the frame badges.
+### Gen 7 (S / M / US / UM)
 
-## Features
+1. Tap **Open Gen 7** (profiles and `EN`/`IT` language switcher are under **More → Trainer Profiles**).
+2. In **Seed**, enter your initial hex seed, scan a PokeReader screen with [**Scan overlay**](#pokereader-ocr-cfw-only) (CFW only), or use [**Use camera**](#clock-camera-stock-3ds2ds-gen-7) for stock 3DS/2DS clocks.
+3. Choose **Stationary** (including Timeline / Timeline Leap), **Wild** (Normal, Fishing / Fishy Timeline, SOS), **Egg** (Frame Search, Shortest Path, 127 Magikarp, Main RNG Egg), **More → Event** (`.wc7`/`.wc7full`), **More → ID RNG**, or **More → Tools** (Pokérus, Festival Plaza, Battle Tree, Roto Loto, Berry Piles).
+4. Set **Min Frame**, **Max Frame**, and filters (**Safe Frames Only** helps when NPCs are present), then tap **Search**.
+5. Tap a result to open **Timeline from #…**, set **Min Frame** / **Target**, or check **Around Target (±100F)** if you missed (with **Filters → Calculate IVs from stats** assuming 0 EVs).
 
-### Generation 6 (X · Y · OR · AS)
-- **Seed, MT Seed Finder & TinyMT Timeline.** Enter a known 32-bit `MT19937` seed, estimate frame-to-time wait, find your seed from 1 or 2 captures (with Gen 6 base-stat IV Calculator and 1/2/4 Web Workers), or calibrate `TinyMT` timelines (`S3–S0`) for blinks, flying, weather, IDs, fishing, Rock Smash, hordes, Friend Safari, and PokéRadar.
-- **Stationary & Poké Transporter.** Search legendaries, starters, fossils, in-game gifts/trades, Pokémon Link, and Poké Transporter sequences with delay, Shiny Charm, Synchronize, and optional TinyMT Timeline integration.
-- **Wild, Hordes, PokéRadar & DexNav.** Search Normal Wild, Fishing (all 3 rods), Rock Smash, Cave Shadows, Trap, Friend Safari, **Hordes** (all 5 members in order with HA/held-item/flute details), **PokéRadar (XY)** (9×9 patch map, music, shiny and overlap zones), and **DexNav (ORAS)** (active search and step trigger, Search Level, chain length, egg move, potential, held item, and forced shiny).
-- **Egg RNG.** Preview the current egg from `Key0`/`Key1`, search **Egg RNG** and **Main RNG Egg** frames with full-range filters, parent inheritance, Everstone, Destiny Knot, Power Items, Masuda Method, and Shiny Charm.
-- **Event, ID RNG & Pokérus.** Import `.wc6` / `.wc6full` Wonder Cards or configure event locks manually with full-range filtering, search Trainer ID/SID/TSV/TRV from a TinyMT state, or find Pokérus infection frames and strains.
-- **Gen 6 Profiles & IV Calculator.** Isolated Gen 6 profile/session storage (`generation: 6` JSON export/import) and Gen 6 personal base stats for IV-from-stats calculation.
+### Gen 6 (X / Y / OR / AS)
 
-### Generation 7 (US · UM · S · M)
-- **Seed and timing.** Read clock hands using vector dials or 3DS sprites. With a known seed, enter the hand positions you see in the **3DS QR Scanner** to find your current frame offline. Use the **Time Calculator** to estimate the wait between two frames.
-- **Stationary.** Search legendary, Ultra Beast, gift, trade, and Poké Pelago encounters. Model encounter delays, NPCs, rain, and fidget animations with Timeline and Timeline Leap.
-- **Wild, fishing, and SOS.** Choose the location, time of day, and lead ability. Use Fishy Timeline for fishing or set the caller, chain length, weather, and SOS seed for ally encounters.
-- **Egg.** Search egg frames, follow the **Shortest Path** Accept/Reject checklist, recover an egg seed with **127 Magikarp**, or use **Main RNG Egg** to calculate the PID.
-- **Event and Trainer ID.** Import Mystery Gifts from `.wc7` or `.wc7full` files, configure event locks, or search trainer IDs with a clock-hand preview.
-- **Misc RNG Tool.** Open **Tools** on desktop or **More → Tools** on mobile to search for Pokérus, Festival Plaza facilities, Battle Tree trainers, Roto Loto powers, and berries by location.
-- **Trainer profiles.** Save profiles for each game, import or export them as JSON, and switch between English and Italian.
+1. Tap **Open Gen 6** and set up your game version, TID/SID, and Shiny Charm in **More → Trainer Profiles**.
+2. In **Seed**, enter your 32-bit **MT Seed (hex)**, scan a PokeReader screen with [**Scan overlay**](#pokereader-ocr-cfw-only) (`MT Seed`, `MT Advances`, `TinyMT S3–S0`, or Daycare `Egg Key`), find your seed with **MT Seed Finder** (1 capture with IV ranges + nature, or 2 exact captures across 1/2/4 Web Workers), or calibrate blinks/fidgets/weather/slots in **TinyMT Timeline**.
+3. Search **Stationary** (including Poké Transporter), **Wild** (Normal, Fishing, Rock Smash, Cave Shadows, Trap, Friend Safari, Hordes, PokéRadar 9×9, DexNav), **Egg** (`Key0`/`Key1` preview, Egg RNG, Main RNG Egg), **More → Event** (`.wc6`/`.wc6full`), **More → ID RNG**, or **More → Tools** (Pokérus) and IV-from-stats.
 
-## Desktop parity and scope
+## Finding your seed
 
-- **Gen 7:** frame outputs were compared row by row with **3DSRNGTool v1.0.6** on sampled **Ultra Sun** and **Moon** scenarios covering Stationary, Wild, Egg, Event, Trainer ID, and Misc RNG.
-- **Gen 6:** outputs were verified against **3DSRNGTool v1.0.6** across MT19937, TinyMT Timeline, Stationary/Transporter, Wild/Fishing/Rock Smash/Shadows/Trap/Friend Safari, Hordes, PokéRadar, Egg, Event (`.wc6`/`.wc6full`), ID RNG, Pokérus, and MT Seed Finder. For **DexNav**, patch/trigger calculations match `DexNav.cs` while Pokémon generation matches the `Wild6` generator of `3DSRNGTool v1.0.6` (the v1.0.6 Windows UI does not expose an integrated DexNav flow).
+### Clock camera (stock 3DS/2DS, Gen 7)
 
-Clock readings, TinyMT states, and frame advances are entered manually.
+If you play on a stock console without CFW, **Use camera** helps you read the brief bottom-screen loading clock in **Save**, **New Game ID**, and **QR Scanner** without trying to eyeball it live.
 
-## Use online or install on a phone
+#### Save Screen (`End · Offset 4`) step-by-step
 
-You can use [3DS RNG Pocket](https://dnaseed.github.io/3ds-rng-pocket/) directly in any mobile or desktop browser with no local setup. At widths of 1024 px and above, the top navigation opens all eight sections directly. Search settings and results appear side by side, so you can adjust an encounter while keeping the previous frames in view.
+1. On your phone, open **Seed → Save → End → Offset 4 → Use camera**. On your 3DS/2DS, boot or Soft Reset to the Title screen (**Press A / Start**) and wait there. The online Save lookup expects your sequence to start from the **very first** Continue screen of that boot.
+2. Press **A** on the 3DS/2DS to enter **Continue**. Right after the loading clock finishes, tap **Freeze** on your phone.
+3. Scrub the last **30 frames (60 ms steps, ~1.8 s)** back to the **last clear frame where the clock is still visible**, right before or as the Trainer portrait appears.
+4. Tap **Center reticle** to align the ring with the clock hub (drag anywhere on the square or nudge with `← ↑ ↓ →`). Compare both hands, especially the faster `2×` long yellow hand, against the side-by-side `Clock_XX` sprite, then tap **`+ Add XX`**.
+5. Press **B** to return to the Title screen and repeat steps 2–4 until you have **at least 8 consecutive readings**. Never Soft Reset mid-sequence or your seed will change; if you miss a reading or entered Continue earlier, Soft Reset for a fresh boot.
+6. Tap **Look up seed online** once your sequence is ready (internet is only used when you submit; no requests are sent while collecting).
 
-To install it as an offline PWA on your phone, open the same link in your mobile browser: on Android, choose **Install app** or **Add to Home screen** from the browser menu; on iOS Safari, tap **Share → Add to Home Screen**.
+<p align="center">
+  <img src="docs/images/clock-camera-frozen.jpg" width="280" alt="Clock camera frozen frame showing the 17-tick reticle centered on the 2DS clock, micro-scrub slider at 20/30 (-0.59s), Clock_12 comparison sprite, and + Add 12 button" />
+</p>
+<p align="center"><em>Frozen frame right before tapping <strong>+ Add 12</strong>: centered reticle, micro-scrub slider (<code>20/30 · -0.59s</code>), and the <code>Clock_12</code> reference sprite beside the button.</em></p>
+
+<details>
+<summary><strong>Watch a full 9-reading 2DS walkthrough (~1 min, muted)</strong> (1st reading at 1×, readings 2–8 sped up, 2 candidate seeds -> appending a 9th reading -> unique seed applied)</summary>
+
+https://github.com/user-attachments/assets/83bb6c7b-9735-4101-ae7f-fbd64dc7e4b4
+
+</details>
+
+- **Save End (`Offset 4`) tip:** in physical 2DS testing, when the last clear clock frame sits midway between two close ticks, picking the next configuration (`+1`) usually works unless clearly far away. If 8 readings return multiple seeds, reopen **Use camera** to append a 9th reading instead of starting over.
+- **Partial drafts & other modes:** you can save a partial draft (`< 8`) into the sequence (or choose **Save to sequence** on close) and finish manually, or vice versa. **Use camera** also supports **New Game ID** (`Start`, 9 readings) and **QR Scanner** (`Start`, min 2 readings, offline). It requests `1080p` from the rear camera; **Refocus AF**, zoom (`HW` / `Mix` / `Dig`), and rear **Lens** switching depend on your phone. Frozen frames ignore stray taps, and backgrounding the app pauses the camera while keeping your draft.
+
+### PokeReader OCR (CFW only)
+
+1. Open PokeReader's **RNG** or **Daycare** view on your 3DS/2DS.
+2. In Pocket, tap **Scan overlay** (**Overlay** on narrow screens). Open it once while online until it finishes preparing; later scans work offline.
+3. Take a photo with **Camera** or pick one via **Open photo** (full screen, no manual cropping).
+4. Check each field's badge and zoomed crop before applying:
+   - **`Verified ✓`** means a full mathematical match (`SFMT` in Gen 7; `MT` or full `32/32` `TinyMT` state `S3–S0` in Gen 6).
+   - **`Probable`** or **`Unverified`** (and Daycare views) means you should check the crop and use the quick `8↔B` / `0↔D` digit swaps if needed.
+5. Tap **Apply Seed + Frame**, **Apply Egg Seed**, **Apply Egg Key** (`Egg[0] → Key0`, `Egg[1] → Key1`), or **Apply to Timeline / ID RNG**. Nothing overwrites your active fields until you confirm.
+
+Camera photos stay on your device and are never uploaded. The hosted site uses GoatCounter for cookieless, aggregated page-view stats.
+
+## Parity and tested hardware
+
+- **Gen 7 parity:** frame outputs were compared row by row against **3DSRNGTool v1.0.6** on sampled **Ultra Sun** and **Moon** cases across Stationary, Wild, Egg, Event, Trainer ID, and Misc RNG.
+- **Gen 6 parity:** verified against **3DSRNGTool v1.0.6** across MT19937, TinyMT Timeline, Stationary/Transporter, Wild/Fishing/Rock Smash/Shadows/Trap/Friend Safari, Hordes, PokéRadar, Egg, Event (`.wc6`/`.wc6full`), ID RNG, Pokérus, and MT Seed Finder. For **DexNav**, patch/trigger logic matches `DexNav.cs` and Pokémon generation matches `Wild6` (the v1.0.6 desktop UI does not expose a full DexNav workflow).
+- **OCR & hardware tested:** Gen 7 OCR verified on **Ultra Sun (PokeReader 0.7.4)**; Gen 6 OCR verified offline on **ORAS ITA 1.4** (real **Pokémon X/Y** PokeReader photos still pending). Physical testing covered **Clock camera** and **Scan overlay** on **Android Chrome (Galaxy S23) + Nintendo 2DS**, plus PWA install, camera, and offline use on **iPadOS Safari** (compact **iPhone Safari** layout not yet tested on hardware).
 
 ## Local development
 
-Only needed if you want to run, test, or modify the source code locally (requires a current Node.js 22.x release):
+Requires Node.js 22.x:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-To run checks or preview the installable production build:
+Checks and production build:
 
 ```bash
 npm run typecheck
-npm test           # Run the automated Vitest suite
-npm run build      # Generate dist/
-npm run preview    # Serve dist/ locally
+npm test
+npm run build
+npm run preview
 ```
 
-## Reporting a mismatch
+## Reporting mismatches
 
-Use [GitHub Issues](https://github.com/dnaseed/3ds-rng-pocket/issues) to report a mismatch. Include the **game version**, **seed** (egg seed / TinyMT state where applicable), **RNG mode and frame**, and the **expected and actual values**. For a desktop comparison, include the encounter settings so someone can reproduce the same row.
+If a row differs from desktop `3DSRNGTool v1.0.6`, open an issue on [GitHub Issues](https://github.com/dnaseed/3ds-rng-pocket/issues) with your **game version**, **seed** (and egg seed / TinyMT state if relevant), **RNG mode and frame**, **encounter settings**, and both expected and actual values.
 
 ## Credits and license
 
-The Gen 6 and Gen 7 engines and research come from **wwwwwwzx** and the contributors to [3DSRNGTool](https://github.com/wwwwwwzx/3DSRNGTool). Gen 7 Save/ID clock lookups use **odanado**’s [initial seed API](https://github.com/odanado/rng-api).
+Gen 6 and Gen 7 RNG engines and research come from **wwwwwwzx** and the contributors to [3DSRNGTool](https://github.com/wwwwwwzx/3DSRNGTool). Gen 7 Save/ID clock lookups use **odanado**'s [rng-api](https://github.com/odanado/rng-api).
 
-3DS RNG Pocket is a fan-made project released under the [MIT License](LICENSE). The ported generators also carry the upstream [MT19937](public/licenses/MT.txt), [SFMT](public/licenses/SFMT.txt), [SFMT C#](public/licenses/SFMT_CS.txt), and [TinyMT](public/licenses/TinyMT.txt) notices.
+Released under the [MIT License](LICENSE). The ported RNGs carry the upstream [MT19937](public/licenses/MT.txt), [SFMT](public/licenses/SFMT.txt), [SFMT C#](public/licenses/SFMT_CS.txt), and [TinyMT](public/licenses/TinyMT.txt) notices.
 
 3DS RNG Pocket is unaffiliated with Nintendo, Game Freak, Creatures Inc., and The Pokémon Company.

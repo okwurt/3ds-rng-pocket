@@ -102,13 +102,12 @@ export function ProfilesPage() {
   return (
     <div className="tool-workspace profiles-workspace pb-4">
       <div className="profile-header">
-        {/* Profile List Header */}
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-base font-bold text-zinc-100">{i18n.t('profiles.title')}</h2>
           <button
             type="button"
             onClick={startNew}
-            className="h-10 px-3 rounded-xl bg-amber-500 text-zinc-950 text-xs font-bold flex items-center gap-1.5 active:scale-95 transition"
+            className="h-10 px-3 rounded-lg ui-btn-primary text-xs font-bold flex items-center gap-1.5 active:scale-95 transition"
           >
             <Plus className="w-4 h-4" />
             <span>{i18n.t('profiles.newProfile')}</span>
@@ -116,9 +115,8 @@ export function ProfilesPage() {
         </div>
       </div>
 
-      {/* Edit Modal / Card */}
       {editing && (
-        <div className="profile-editor rounded-2xl bg-zinc-900 border border-amber-500/40 p-4 space-y-3">
+        <div className="profile-editor tool-section space-y-3">
           <div className="space-y-1">
             <label htmlFor="gen7-profile-name" className="block text-xs font-medium text-zinc-400">
               {i18n.t('profiles.name')}
@@ -128,7 +126,7 @@ export function ProfilesPage() {
               id="gen7-profile-name"
               value={editing.name}
               onChange={(e) => setEditing({ ...editing, name: e.target.value })}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-700 px-3 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
+              className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-700 px-3 text-sm text-zinc-100 focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -145,7 +143,7 @@ export function ProfilesPage() {
                 key={ver.id}
                 type="button"
                 onClick={() => setEditing({ ...editing, gameVersion: ver.id })}
-                className={`h-11 rounded-xl text-xs font-bold border transition ${
+                className={`h-11 rounded-lg text-xs font-bold border transition ${
                   editing.gameVersion === ver.id
                     ? 'bg-amber-500/20 border-amber-500 text-amber-300'
                     : 'bg-zinc-950 border-zinc-800 text-zinc-400'
@@ -232,7 +230,7 @@ export function ProfilesPage() {
             />
           </div>
 
-          <label className="flex items-center justify-between min-h-11 px-3 rounded-xl bg-zinc-950 border border-zinc-800">
+          <label className="flex items-center justify-between min-h-11 px-3 rounded-lg bg-zinc-950 border border-zinc-800">
             <span className="text-sm text-zinc-200 flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-amber-400" />
               {i18n.t('profiles.shinyCharm')}
@@ -254,7 +252,7 @@ export function ProfilesPage() {
               value={otherTsvText}
               onChange={(e) => setOtherTsvText(e.target.value)}
               placeholder="1234, 0512"
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-700 px-3 font-mono text-xs text-zinc-100 focus:outline-none focus:border-amber-500"
+              className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-700 px-3 font-mono text-xs text-zinc-100 focus:outline-none focus:border-amber-500"
             />
           </div>
 
@@ -262,14 +260,14 @@ export function ProfilesPage() {
             <button
               type="button"
               onClick={() => setEditing(null)}
-              className="flex-1 h-11 rounded-xl bg-zinc-800 text-xs font-semibold text-zinc-200"
+              className="flex-1 h-11 rounded-lg bg-zinc-800 text-xs font-semibold text-zinc-200"
             >
               {i18n.t('app.cancel')}
             </button>
             <button
               type="button"
               onClick={saveEditing}
-              className="flex-1 h-11 rounded-xl bg-amber-500 text-xs font-bold text-zinc-950"
+              className="flex-1 h-11 rounded-lg ui-btn-primary text-xs font-bold"
             >
               {i18n.t('app.save')}
             </button>
@@ -278,21 +276,17 @@ export function ProfilesPage() {
       )}
 
       <div className="profile-list space-y-4">
-        {/* Existing Profiles */}
         <div className="space-y-2">
           {profileStore.profiles.map((p) => {
             const isActive = p.id === activeProfile.id;
             return (
               <div
                 key={p.id}
-                className={`rounded-2xl border p-3 flex items-center justify-between gap-2 transition ${
-                  isActive
-                    ? 'bg-zinc-900 border-amber-500/60'
-                    : 'bg-zinc-900/60 border-zinc-800'
-                }`}
+                className="profile-row"
               >
                 <button
                   type="button"
+                  aria-pressed={isActive}
                   onClick={() => selectProfile(p.id)}
                   className="flex-1 text-left min-w-0"
                 >
@@ -324,7 +318,7 @@ export function ProfilesPage() {
                   <button
                     type="button"
                     onClick={() => startEdit(p)}
-                    className="h-9 px-3 rounded-xl bg-zinc-800 text-xs font-medium text-zinc-200"
+                    className="h-11 px-3 rounded-lg bg-zinc-800 text-xs font-medium text-zinc-200"
                   >
                     {i18n.t('app.edit')}
                   </button>
@@ -335,7 +329,7 @@ export function ProfilesPage() {
                         if (editing?.id === p.id) setEditing(null);
                         deleteProfile(p.id);
                       }}
-                      className="h-9 w-9 flex items-center justify-center rounded-xl bg-zinc-800 text-rose-400"
+                      className="h-11 w-11 flex items-center justify-center rounded-lg bg-zinc-800 text-rose-400"
                       aria-label={i18n.t('app.delete')}
                     >
                       <Trash2 className="w-4 h-4" />
@@ -347,12 +341,11 @@ export function ProfilesPage() {
           })}
         </div>
 
-        {/* Export / Import JSON */}
         <div className="grid grid-cols-2 gap-2">
           <button
             type="button"
             onClick={handleExport}
-            className="h-11 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
+            className="h-11 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
           >
             <Download className="w-4 h-4" />
             <span>{i18n.t('profiles.exportJson')}</span>
@@ -360,7 +353,7 @@ export function ProfilesPage() {
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="h-11 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
+            className="h-11 rounded-lg bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
           >
             <Upload className="w-4 h-4" />
             <span>{i18n.t('profiles.importJson')}</span>
@@ -380,13 +373,12 @@ export function ProfilesPage() {
         {importSuccess && <p className="text-xs text-emerald-400">{i18n.t('profiles.imported')}</p>}
       </div>
 
-      {/* App Settings */}
-      <div className="profile-settings rounded-2xl bg-zinc-900/80 border border-zinc-800 p-3.5 space-y-3">
+      <div className="profile-settings tool-section space-y-3">
         <h3 className="text-sm font-bold text-zinc-200">{i18n.t('profiles.settings')}</h3>
 
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs text-zinc-400">{i18n.t('profiles.language')}</span>
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
             {(['it', 'en'] as const).map((l) => (
               <button
                 key={l}
@@ -403,7 +395,7 @@ export function ProfilesPage() {
 
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs text-zinc-400">{i18n.t('profiles.clockStyle')}</span>
-          <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+          <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
             {(
               [
                 { id: 'svg', label: i18n.t('seed.useSvg') },
@@ -430,7 +422,7 @@ export function ProfilesPage() {
             value={apiBaseUrl}
             onChange={(e) => setApiBaseUrl(e.target.value)}
             placeholder={DEFAULT_SEED_API_BASE}
-            className="w-full h-10 rounded-xl bg-zinc-950 border border-zinc-800 px-3 font-mono text-xs text-zinc-200 focus:outline-none focus:border-amber-500"
+            className="w-full h-10 rounded-lg bg-zinc-950 border border-zinc-800 px-3 font-mono text-xs text-zinc-200 focus:outline-none focus:border-amber-500"
           />
         </div>
       </div>

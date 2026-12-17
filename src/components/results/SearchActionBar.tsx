@@ -1,4 +1,4 @@
-import { Filter, Play, Square } from 'lucide-react';
+import { SlidersHorizontal, Search, Square } from 'lucide-react';
 import { useApp } from '../../store/AppContext';
 
 interface SearchActionBarProps {
@@ -23,18 +23,18 @@ export function SearchActionBar({
   const { i18n } = useApp();
 
   return (
-    <div className="search-action-bar fixed inset-x-0 z-20 max-w-xl mx-auto px-3 py-2 bg-zinc-950">
+    <div className="search-action-bar fixed inset-x-0 z-20 max-w-xl mx-auto px-3 py-2 bg-[var(--bg-base)] border-t border-[var(--border-subtle)] lg:border-t-0">
       <div className="flex items-center gap-2">
         {onOpenFilters && (
           <button
             type="button"
             onClick={onOpenFilters}
-            className="h-12 px-4 rounded-2xl bg-zinc-900 border border-zinc-700 text-xs font-semibold text-zinc-100 flex items-center gap-2 active:scale-95 transition shrink-0"
+            className="ui-btn-secondary h-12 px-3.5 rounded-xl text-xs font-semibold flex items-center gap-2 active:scale-95 transition shrink-0"
           >
-            <Filter className="w-4 h-4 text-amber-400" />
+            <SlidersHorizontal className="size-4" aria-hidden="true" />
             <span>{i18n.t('search.filters')}</span>
             {activeFilters > 0 && (
-              <span className="px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/50 text-amber-200 font-mono text-[11px] font-bold">
+              <span className="px-1.5 py-0.5 rounded-md bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent-text)] font-mono text-[11px] font-bold">
                 {activeFilters}
               </span>
             )}
@@ -45,9 +45,9 @@ export function SearchActionBar({
           <button
             type="button"
             onClick={onAbort}
-            className="flex-1 h-12 rounded-2xl bg-rose-500 text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition"
+            className="flex-1 h-12 rounded-xl bg-rose-500 text-white text-sm font-bold flex items-center justify-center gap-2 active:scale-95 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-400"
           >
-            <Square className="w-4 h-4 fill-current" />
+            <Square className="w-4 h-4 fill-current" aria-hidden="true" />
             <span>
               {i18n.t('app.stop')} ({progress}%)
             </span>
@@ -56,9 +56,9 @@ export function SearchActionBar({
           <button
             type="button"
             onClick={onSearch}
-            className="flex-1 h-12 rounded-2xl bg-amber-500 text-zinc-950 text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.99] transition shadow-lg shadow-amber-500/15"
+            className="ui-btn-primary flex-1 h-12 rounded-xl text-sm font-bold flex items-center justify-center gap-2 active:scale-[0.99] transition"
           >
-            <Play className="w-4 h-4 fill-current" />
+            <Search className="size-4" aria-hidden="true" />
             <span>{searchLabel ?? i18n.t('app.search')}</span>
           </button>
         )}

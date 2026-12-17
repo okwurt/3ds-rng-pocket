@@ -135,8 +135,7 @@ export function MiscPage() {
   }
 
   return (
-    <SearchWorkspace
-      collapsed={false}
+    <SearchWorkspace title={i18n.t('misc.tool')}
       actions={
         <SearchActionBar
           activeFilters={0}
@@ -148,7 +147,7 @@ export function MiscPage() {
         />
       }
       results={
-        <section ref={resultsRef} className="flex min-h-0 flex-col gap-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-3 lg:h-full lg:p-4" aria-labelledby="misc-results">
+        <section ref={resultsRef} className="flex min-h-0 flex-col gap-3 tool-section lg:h-full" aria-labelledby="misc-results">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 id="misc-results" className="text-sm font-bold">{i18n.t(kind === 'pokerus' ? 'misc.results' : 'misc.matches')}</h2>
             {results && <span className="text-xs tabular-nums text-amber-200">
@@ -216,7 +215,7 @@ export function MiscPage() {
       }
     >
       <h1 className="text-lg font-bold">{i18n.t('misc.title')}</h1>
-      <section className="space-y-4 rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3 lg:p-4" aria-label={i18n.t('misc.tool')}>
+      <section className="tool-section space-y-4" aria-label={i18n.t('misc.tool')}>
         <div>
           <label className="block text-xs font-semibold text-zinc-300">
             {i18n.t('misc.tool')}
@@ -247,7 +246,7 @@ export function MiscPage() {
         </div>
         <MiscToolFields key={kind} settings={settings}
           onChange={next => setSettingsByKind(previous => ({ ...previous, [next.kind]: next }))} />
-        <details className="rounded-xl border border-zinc-800 px-3">
+        <details className="rounded-lg border border-zinc-800 px-3">
           <summary className="cursor-pointer py-2.5 text-xs font-semibold text-zinc-300">
             {i18n.t('misc.timing')}
           </summary>

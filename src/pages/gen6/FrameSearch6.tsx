@@ -8,7 +8,7 @@ import type { Search6Output } from '../../engine/gen6/searches';
 import { parseHex32 } from '../../engine/math/uint';
 import type { Session6, TrainerProfile6 } from '../../services/gen6Storage';
 import { useApp } from '../../store/AppContext';
-import { Details6, MtFrameTiming, Results6, rowButtonClass, type Results6Data } from './Results6';
+import { Details6, MtFrameTiming, Results6, type Results6Data } from './Results6';
 import { cardClass, NumberField } from './fields';
 import { Pair6 } from './ToolFields6';
 
@@ -32,9 +32,8 @@ interface FrameSearch6Props<Row> extends Pick<Page6Props, 'session' | 'updateSes
   children: ReactNode;
   worker: { isRunning: boolean; progress: number; error: string | null; abort: () => void };
   run: () => Promise<Search6Output<Row>>;
-  brief: (row: Row) => ReactNode;
-  briefRight?: (row: Row) => ReactNode;
-  briefSub?: (row: Row) => ReactNode;
+  layout?: 'egg6' | 'event6';
+  renderRow: (row: Row, select: () => void) => ReactNode;
   detail: (row: Row) => ReactNode;
   showTarget?: boolean;
   headerExtra?: ReactNode;
@@ -42,7 +41,7 @@ interface FrameSearch6Props<Row> extends Pick<Page6Props, 'session' | 'updateSes
 }
 
 export function FrameSearch6<Row extends { frame: number }>({
-  title, summary, children, worker, run, brief, briefRight, briefSub, detail, session, updateSession, filters, showTarget, headerExtra,
+  title, summary, children, worker, run, layout, renderRow, detail, session, updateSession, filters, showTarget, headerExtra,
 }: FrameSearch6Props<Row>) {
   const { i18n: { t } } = useApp();
   const [result, setResult] = useState<(Results6Data<Row> & { startFrame: number; targetFrame: number }) | null>(null);
@@ -70,29 +69,19 @@ export function FrameSearch6<Row extends { frame: number }>({
   }
 
   return <>
-    <SearchWorkspace collapsible={!!result} actions={
+    <SearchWorkspace title={title} collapsible={!!result} actions={
       <SearchActionBar activeFilters={activeFilters} onOpenFilters={filters ? () => setFiltersOpen(true) : undefined}
         isRunning={worker.isRunning} progress={worker.progress} onAbort={worker.abort} onSearch={() => void search()} />
     } results={
-      <Results6 result={result} error={error || worker.error} headerExtra={headerExtra} renderRow={entry =>
-        <button type="button" className={rowButtonClass} onClick={() => setRow(entry)}>
-          <div className="flex items-center justify-between gap-2">
-            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-              <b className="font-mono text-amber-300">#{entry.frame}</b>
-              {brief(entry)}
-            </span>
-            {briefRight?.(entry)}
-          </div>
-          {briefSub?.(entry)}
-        </button>
-      } />
+      <Results6 layout={layout} result={result} error={error || worker.error} headerExtra={headerExtra}
+        renderRow={entry => renderRow(entry, () => setRow(entry))} />
     }>
       <section className={cardClass}>
         <h1 className="font-bold">{title}</h1>
         {children}
         <Pair6>
-          <NumberField label={t('search.startFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
-          <NumberField label={t('search.endFrame')} value={session.endFrame} onChange={endFrame => updateSession({ endFrame })} />
+          <NumberField controls={false} label={t('search.startFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
+          <NumberField controls={false} label={t('search.endFrame')} value={session.endFrame} onChange={endFrame => updateSession({ endFrame })} />
         </Pair6>
       </section>
     </SearchWorkspace>

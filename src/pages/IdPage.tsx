@@ -1,5 +1,6 @@
 import { SearchWorkspace } from '../components/layout/SearchWorkspace';
-import { ChevronDown, ChevronUp, Settings2 } from 'lucide-react';
+import { useResultLayout } from '../components/results/EncounterRow';
+import { Settings2 } from 'lucide-react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import { useEffect, useRef, useState } from 'react';
 import { ClockDialSvg } from '../components/clock/ClockDialSvg';
@@ -33,7 +34,6 @@ export function IdPage() {
 
   const [rows, setRows] = useState<IdResult7[]>([]);
   const [truncated, setTruncated] = useState(false);
-  const [paramsCollapsed, setParamsCollapsed] = useState(false);
   const [summary, setSummary] = useState('');
   const [searchNonce, setSearchNonce] = useState(0);
 
@@ -49,14 +49,18 @@ export function IdPage() {
         parentRef.current?.scrollTo({ top: 0 });
         return;
       }
-      resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      parentRef.current?.scrollTo({ top: 0 });
+      resultsRef.current?.closest('.workspace-results')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     return () => cancelAnimationFrame(raf);
   }, [searchNonce]);
+  const { headerHeight, viewportClass } = useResultLayout(rows);
   const virtualizer = useVirtualizer({
+    scrollMargin: headerHeight,
+    scrollPaddingStart: headerHeight,
     count: rows.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => 82,
+    estimateSize: () => headerHeight ? 46 : 82,
     overscan: 8,
   });
 
@@ -89,54 +93,33 @@ export function IdPage() {
 
   return (
     <>
-      <SearchWorkspace
-        collapsed={paramsCollapsed}
+      <SearchWorkspace title="ID RNG" collapsible={rows.length > 0}
         results={
           <>
             {error && (
-              <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
+              <div className="rounded-lg bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
                 {error}
               </div>
             )}
 
-            {/* Virtualized ID List */}
             <div ref={resultsRef} className="scroll-mt-16">
-            {summary && <p className="hidden lg:block text-xs text-zinc-300">{summary}</p>}
+            {summary && <p className="result-summary text-xs text-zinc-300">{summary}</p>}
               {rows.length === 0 ? (
-              <div className="rounded-2xl bg-zinc-900/60 border border-zinc-800/80 p-6 text-center text-xs text-zinc-400">
+              <div className="ui-surface p-4 flex items-center text-xs text-[var(--text-secondary)]">
                 <span className="lg:hidden">{i18n.t('app.noResults')}</span><span className="hidden lg:inline">{searchNonce ? `0 ${i18n.t('app.results')}` : i18n.t('app.startSearch')}</span>
               </div>
             ) : (
-              <div className="space-y-2">
-                <div className="flex items-center justify-between px-1 text-xs text-zinc-400 font-mono tabular-nums">
+              <div className="id-results">
+                <div className="flex items-center justify-between py-2 px-1 text-xs text-zinc-400 font-mono tabular-nums">
                   <span>
                     {rows.length.toLocaleString()} {i18n.t('app.results')}
                     {truncated ? ' (max)' : ''}
                   </span>
-                  <button
-                    type="button"
-                    onClick={() => setParamsCollapsed((v) => !v)}
-                    className="lg:hidden h-9 px-2.5 rounded-xl bg-zinc-900 border border-zinc-800 font-sans text-[11px] font-semibold text-zinc-200 flex items-center gap-1 active:scale-95 transition"
-                  >
-                    {paramsCollapsed ? (
-                      <>
-                        <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
-                        <span>{i18n.t('search.editParams')}</span>
-                      </>
-                    ) : (
-                      <>
-                        <ChevronUp className="w-3.5 h-3.5 text-zinc-400" />
-                        <span>{i18n.t('search.collapseParams')}</span>
-                      </>
-                    )}
-                  </button>
                 </div>
-                <div
-                  ref={parentRef}
-                  className={`${
-                    paramsCollapsed ? 'h-[70dvh]' : 'h-[52dvh]'
-                  } min-h-64 overflow-y-auto rounded-2xl transition-[height] duration-150`}
-                >
+                <div ref={parentRef} data-layout="id7" className={`${viewportClass} overflow-y-auto min-h-64`}>
+                  <div className="encounter-heading id-grid" aria-hidden="true">
+                    {['Frame', 'G7TID', 'TSV', 'TID', 'SID', 'TRV', 'RNG', 'Clock'].map(label => <span key={label}>{label}</span>)}
+                  </div>
                   <div
                     style={{
                       height: `${virtualizer.getTotalSize()}px`,
@@ -156,36 +139,18 @@ export function IdPage() {
                             top: 0,
                             left: 0,
                             width: '100%',
-                            transform: `translateY(${item.start}px)`,
+                            transform: `translateY(${item.start - headerHeight}px)`,
                           }}
-                          className="pb-2"
+                          className="id-row id-grid"
                         >
-                          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3 flex items-center justify-between gap-3">
-                            <div className="space-y-1 min-w-0 font-mono tabular-nums">
-                              <div className="flex items-center gap-2">
-                                <span className="text-sm font-bold text-zinc-100">
-                                  #{id.frame.toLocaleString()}
-                                </span>
-                                <span className="px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 text-xs font-bold">
-                                  G7 {String(id.g7tid).padStart(6, '0')}
-                                </span>
-                                <span className="text-xs text-emerald-300 font-semibold">
-                                  TSV {String(id.tsv).padStart(4, '0')}
-                                </span>
-                              </div>
-                              <div className="text-[11px] text-zinc-400">
-                                TID {String(id.tid).padStart(5, '0')} · SID{' '}
-                                {String(id.sid).padStart(5, '0')} · TRV {id.trv} ·{' '}
-                                <span className="text-zinc-400">{toHex64(id.randLo, id.randHi)}</span>
-                              </div>
-                            </div>
-                            <div className="flex flex-col items-center shrink-0">
-                              <ClockDialSvg index={id.clock} size={36} />
-                              <span className="font-mono text-[10px] text-zinc-400 tabular-nums">
-                                {String(id.clock).padStart(2, '0')}
-                              </span>
-                            </div>
-                          </div>
+                          <b>#{id.frame.toLocaleString()}</b>
+                          <span className="text-[var(--accent)]"><span className="lg:sr-only">G7 </span>{String(id.g7tid).padStart(6, '0')}</span>
+                          <span className="text-emerald-300"><span className="lg:sr-only">TSV </span>{String(id.tsv).padStart(4, '0')}</span>
+                          <span><span className="lg:sr-only">TID </span>{String(id.tid).padStart(5, '0')}</span>
+                          <span><span className="lg:sr-only">SID </span>{String(id.sid).padStart(5, '0')}</span>
+                          <span><span className="lg:sr-only">TRV </span>{id.trv}</span>
+                          <span className="id-rand">{toHex64(id.randLo, id.randHi)}</span>
+                          <span className="id-dial"><ClockDialSvg index={id.clock} size={34} />{String(id.clock).padStart(2, '0')}</span>
                         </div>
                       );
                     })}
@@ -206,9 +171,9 @@ export function IdPage() {
           />
         }
       >
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+      <div className="tool-section space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-bold text-zinc-100">{i18n.t('id.title')}</h2>
+          <h2 className="text-sm font-bold text-zinc-100">ID RNG</h2>
           <button
             type="button"
             onClick={() => {
@@ -216,7 +181,7 @@ export function IdPage() {
               setEndFrame(50000);
               setClockCorrection(0);
             }}
-            className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
+            className="h-8 whitespace-nowrap px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
             title={i18n.t('search.resetRng')}
           >
             <Settings2 className="w-3.5 h-3.5" />
@@ -225,13 +190,13 @@ export function IdPage() {
         </div>
 
         <div className="grid grid-cols-2 gap-2">
-          <NumberStepper
+          <NumberStepper controls={false}
             label={i18n.t('search.startFrame')}
             value={startFrame}
             min={0}
             onChange={setStartFrame}
           />
-          <NumberStepper
+          <NumberStepper controls={false}
             label={i18n.t('search.endFrame')}
             value={endFrame}
             min={startFrame}
@@ -248,7 +213,7 @@ export function IdPage() {
           </div>
         </div>
 
-        <label className="flex items-center justify-between px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+        <label className="flex items-center justify-between px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
           <span>{i18n.t('filters.disable')}</span>
           <input
             type="checkbox"
@@ -260,7 +225,7 @@ export function IdPage() {
 
         {!skipFilter && (
           <div className="space-y-2 pt-1">
-            <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div className="grid grid-cols-4 gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
               {(
                 [
                   { v: 0, l: 'TID' },
@@ -289,7 +254,7 @@ export function IdPage() {
                   value={idText}
                   onChange={(e) => setIdText(e.target.value)}
                   placeholder="777777"
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 p-2 font-mono text-xs text-zinc-100"
+                  className="w-full rounded-lg bg-zinc-950 border border-zinc-800 p-2 font-mono text-xs text-zinc-100"
                 />
               </div>
               <div className="space-y-1">
@@ -299,7 +264,7 @@ export function IdPage() {
                   value={tsvText}
                   onChange={(e) => setTsvText(e.target.value)}
                   placeholder="1234"
-                  className="w-full rounded-xl bg-zinc-950 border border-zinc-800 p-2 font-mono text-xs text-zinc-100"
+                  className="w-full rounded-lg bg-zinc-950 border border-zinc-800 p-2 font-mono text-xs text-zinc-100"
                 />
               </div>
             </div>
@@ -311,9 +276,9 @@ export function IdPage() {
                 onChange={(e) => setRandText(e.target.value)}
                 placeholder={i18n.t('id.randList')}
                 aria-label={i18n.t('id.randList')}
-                className="flex-1 rounded-xl bg-zinc-950 border border-zinc-800 p-2 font-mono text-xs text-zinc-100"
+                className="flex-1 rounded-lg bg-zinc-950 border border-zinc-800 p-2 font-mono text-xs text-zinc-100"
               />
-              <label className="flex items-center gap-1.5 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 shrink-0">
+              <label className="flex items-center gap-1.5 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 shrink-0">
                 <input
                   type="checkbox"
                   checked={regex}

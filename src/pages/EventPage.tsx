@@ -21,6 +21,7 @@ import { useSearchWorker } from '../workers/useSearchWorker';
 export function EventPage() {
   const {
     i18n,
+    lang,
     activeProfile,
     isUltra,
     initialSeedNum,
@@ -76,7 +77,6 @@ export function EventPage() {
   const [rows, setRows] = useState<FrameRow[]>([]);
   const [truncated, setTruncated] = useState(false);
   const [selectedRow, setSelectedRow] = useState<FrameRow | null>(null);
-  const [paramsCollapsed, setParamsCollapsed] = useState(false);
   const [resultInfo, setResultInfo] = useState({ summary: '', filterCount: 0, ignored: false, species: 0, forme: 0 });
   const [searchNonce, setSearchNonce] = useState(0);
 
@@ -259,12 +259,11 @@ export function EventPage() {
 
   return (
     <>
-      <SearchWorkspace
-        collapsed={paramsCollapsed}
+      <SearchWorkspace title={i18n.t('nav.event')} collapsible={rows.length > 0}
         results={
           <>
             {leapInfo && (
-              <div className="rounded-xl bg-emerald-500/15 border border-emerald-500/40 p-3 text-xs text-emerald-200 font-medium">
+              <div className="rounded-lg bg-emerald-500/15 border border-emerald-500/40 p-3 text-xs text-emerald-200 font-medium">
                 {i18n
                   .t('search.leapHitSummary')
                   .replace('{f0}', leapInfo.frame0.toLocaleString())
@@ -274,7 +273,7 @@ export function EventPage() {
             )}
 
             {error && (
-              <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
+              <div className="rounded-lg bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
                 {error}
               </div>
             )}
@@ -288,10 +287,7 @@ export function EventPage() {
               onSelectRow={setSelectedRow}
               activeFiltersCount={resultInfo.filterCount}
               filtersIgnored={resultInfo.ignored}
-              paramsCollapsed={paramsCollapsed}
-              onToggleParamsCollapsed={() => setParamsCollapsed((v) => !v)}
               scrollNonce={searchNonce}
-              splitView
               contextSummary={resultInfo.summary}
             />
           </>
@@ -307,10 +303,10 @@ export function EventPage() {
           />
         }
       >
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+      <div className="tool-section space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-bold text-zinc-100">{i18n.t('event.title')}</h2>
-          <label className="h-10 px-3 rounded-xl bg-zinc-800 border border-zinc-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
+          <label className="h-10 px-3 rounded-lg bg-zinc-800 border border-zinc-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 cursor-pointer active:scale-95 transition">
             <Upload className="w-3.5 h-3.5" />
             <span>{i18n.t('event.importWc7')}</span>
             <input
@@ -324,7 +320,7 @@ export function EventPage() {
 
         {wc7Status && (
           <div
-            className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-xs border ${
+            className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 text-xs border ${
               wc7Status.ok
                 ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-200'
                 : 'bg-rose-500/15 border-rose-500/40 text-rose-200'
@@ -343,7 +339,7 @@ export function EventPage() {
         )}
 
         {lockedIvs.some((v) => v >= 0) && (
-          <div className="flex items-center justify-between gap-2 rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-[11px] font-mono text-amber-200">
+          <div className="flex items-center justify-between gap-2 rounded-lg bg-zinc-950 border border-zinc-800 px-3 py-1.5 text-[11px] font-mono text-amber-200">
             <span>
               {i18n.t('event.fixedIvs')}:{' '}
               {lockedIvs.map((v) => (v >= 0 ? String(v) : 'x')).join('/')}
@@ -359,33 +355,24 @@ export function EventPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-3 gap-2">
-          <div className="col-span-2 space-y-1">
-            <label className="block text-xs font-medium text-zinc-400">
-              {i18n.t('event.species')}
-            </label>
-            <select
-              value={species}
-              onChange={(e) => {
-                setSpecies(Number(e.target.value));
-                setForme(0);
-              }}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
-            >
-              {textEn.species.slice(0, isUltra ? 808 : 803).map((_, idx) => (
-                <option key={idx} value={idx}>
-                  {idx === 0 ? '-' : `${String(idx).padStart(3, '0')} - ${i18n.getSpeciesName(idx)}`}
-                </option>
-              ))}
-            </select>
-          </div>
-          <NumberStepper
-            label={i18n.t('event.level')}
-            value={level}
-            min={0}
-            max={100}
-            onChange={setLevel}
-          />
+        <div className="space-y-1">
+          <label className="block text-xs font-medium text-zinc-400">
+            {i18n.t('event.species')}
+          </label>
+          <select
+            value={species}
+            onChange={(e) => {
+              setSpecies(Number(e.target.value));
+              setForme(0);
+            }}
+            className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
+          >
+            {textEn.species.slice(0, isUltra ? 808 : 803).map((_, idx) => (
+              <option key={idx} value={idx}>
+                {idx === 0 ? '-' : `${String(idx).padStart(3, '0')} - ${i18n.getSpeciesName(idx)}`}
+              </option>
+            ))}
+          </select>
         </div>
 
         {speciesFormeCount > 1 && (
@@ -396,7 +383,7 @@ export function EventPage() {
             <select
               value={forme}
               onChange={(e) => setForme(Number(e.target.value))}
-              className="w-full h-10 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
+              className="w-full h-10 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
             >
               {Array.from({ length: speciesFormeCount }, (_, idx) => (
                 <option key={idx} value={idx}>
@@ -407,23 +394,31 @@ export function EventPage() {
           </div>
         )}
 
+        <div className="space-y-1">
+          <label className="block text-xs font-medium text-zinc-400">
+            {i18n.t('event.pidType')}
+          </label>
+          <select
+            value={pidType}
+            onChange={(e) => setPidType(Number(e.target.value) as 0 | 1 | 2 | 3)}
+            className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
+          >
+            {[0, 1, 2, 3].map((p) => (
+              <option key={p} value={p}>
+                {i18n.getPidTypeName(p)}
+              </option>
+            ))}
+          </select>
+        </div>
+
         <div className="grid grid-cols-2 gap-2">
-          <div className="space-y-1">
-            <label className="block text-xs font-medium text-zinc-400">
-              {i18n.t('event.pidType')}
-            </label>
-            <select
-              value={pidType}
-              onChange={(e) => setPidType(Number(e.target.value) as 0 | 1 | 2 | 3)}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs text-zinc-100"
-            >
-              {[0, 1, 2, 3].map((p) => (
-                <option key={p} value={p}>
-                  {i18n.getPidTypeName(p)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <NumberStepper
+            label={i18n.t('event.level')}
+            value={level}
+            min={0}
+            max={100}
+            onChange={setLevel}
+          />
           <NumberStepper
             label={i18n.t('event.ivsCount')}
             value={ivsCount}
@@ -457,7 +452,6 @@ export function EventPage() {
           ))}
         </div>
 
-        {/* Locks */}
         <div className="grid grid-cols-3 gap-2">
           <div className="space-y-1">
             <label className="flex items-center gap-1 text-[11px] text-zinc-400">
@@ -503,7 +497,7 @@ export function EventPage() {
                 onChange={(e) => setNatureLocked(e.target.checked)}
                 className="accent-amber-500"
               />
-              Nature
+              {i18n.t('search.nature')}
             </label>
             <select
               disabled={!natureLocked}
@@ -544,8 +538,8 @@ export function EventPage() {
 
         {!yourId && (
           <div className="grid grid-cols-2 gap-2">
-            <NumberStepper label="Event TID" value={tid} min={0} max={65535} onChange={setTid} />
-            <NumberStepper label="Event SID" value={sid} min={0} max={65535} onChange={setSid} />
+            <NumberStepper label={lang === 'it' ? 'TID Evento' : 'Event TID'} value={tid} min={0} max={65535} onChange={setTid} />
+            <NumberStepper label={lang === 'it' ? 'SID Evento' : 'Event SID'} value={sid} min={0} max={65535} onChange={setSid} />
           </div>
         )}
 
@@ -582,7 +576,6 @@ export function EventPage() {
           )}
         </div>
 
-        {/* Individual IV Locks */}
         <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-0.5">
           {(['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'] as const).map((stat, idx) => {
             const val = lockedIvs[idx] ?? -1;
@@ -590,7 +583,7 @@ export function EventPage() {
             return (
               <div
                 key={stat}
-                className={`rounded-xl border p-1.5 space-y-1 ${
+                className={`rounded-lg border p-1.5 space-y-1 ${
                   locked ? 'bg-zinc-950 border-amber-500/40' : 'bg-zinc-950/60 border-zinc-800'
                 }`}
               >
@@ -645,8 +638,7 @@ export function EventPage() {
         </div>
       </div>
 
-      {/* Mode & Frame Range */}
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+      <div className="tool-section space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">
             {i18n.t('search.rngInfo')}
@@ -660,7 +652,7 @@ export function EventPage() {
                   fresh.baseStats = filter.baseStats;
                   setFilter(fresh);
                 }}
-                className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
+                className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>{i18n.t('search.resetFilters')}</span>
@@ -677,7 +669,7 @@ export function EventPage() {
                 setDelayFrames((yourId && !isEgg) || (speciesInAlolaDex && noDex) ? (isUltra ? 42 : 62) : 0);
                 setConsiderDelay(true);
               }}
-              className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
+              className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
               title={i18n.t('search.resetRng')}
             >
               <Settings2 className="w-3.5 h-3.5" />
@@ -686,7 +678,7 @@ export function EventPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+        <div className="encounter-modes">
           {(
             [
               { id: 'normal', label: i18n.t('search.modeNormal') },
@@ -702,13 +694,14 @@ export function EventPage() {
               aria-pressed={mode === m.id}
               className="choice-button min-h-10 rounded-lg text-[11px] font-semibold px-1"
             >
-              {m.label}
+              <span className={m.id === 'aroundTarget' ? 'sr-only' : undefined}>{m.label}</span>
+              {m.id === 'aroundTarget' && <span aria-hidden="true">&plusmn;100F</span>}
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <NumberStepper
+        <div className="frame-range">
+          <NumberStepper controls={false}
             label={
               mode === 'timeline'
                 ? i18n.t('search.startingFrame')
@@ -719,37 +712,36 @@ export function EventPage() {
             onChange={setStartFrame}
           />
           {mode === 'normal' ? (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.endFrame')}
               value={endFrame}
               min={startFrame}
               onChange={setEndFrame}
             />
           ) : mode === 'timeline' ? (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.timeSpan')}
               value={timeSpanSec}
               min={1}
               onChange={setTimeSpanSec}
             />
           ) : (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.targetFrame')}
               value={targetFrame}
               min={mode === 'aroundTarget' ? 100 : 0}
               onChange={setTargetFrame}
             />
           )}
+          {(mode === 'normal' || mode === 'timeline') && (
+            <NumberStepper controls={false}
+              label={i18n.t('search.targetFrame')}
+              value={targetFrame}
+              min={0}
+              onChange={setTargetFrame}
+            />
+          )}
         </div>
-
-        {(mode === 'normal' || mode === 'timeline') && (
-          <NumberStepper
-            label={i18n.t('search.targetFrame')}
-            value={targetFrame}
-            min={0}
-            onChange={setTargetFrame}
-          />
-        )}
 
         {mode === 'timelineLeap' && (
           <div className="space-y-2">
@@ -769,7 +761,7 @@ export function EventPage() {
                 onChange={setLeapDelayMax}
               />
             </div>
-            <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+            <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
               {(
                 [
                   { id: 'timeline', label: i18n.t('search.leapTimeline') },
@@ -812,9 +804,9 @@ export function EventPage() {
           />
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="encounter-checks">
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
+            className={`flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
               mode === 'timeline' ? 'opacity-60' : ''
             }`}
           >
@@ -829,7 +821,7 @@ export function EventPage() {
           </label>
           {mode === 'normal' && (
             <label
-              className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+              className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
                 (npcCount === 0 ? filter.blinkOnly : filter.safeOnly)
                   ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium'
                   : 'bg-zinc-950 border-zinc-800 text-zinc-200'
@@ -853,7 +845,7 @@ export function EventPage() {
             </label>
           )}
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+            className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
               filter.shinyOnly
                 ? 'bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium'
                 : 'bg-zinc-950 border-zinc-800 text-zinc-200'
@@ -874,7 +866,7 @@ export function EventPage() {
             <span>{i18n.t('search.shinyOnly')}</span>
           </label>
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+            className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
               filter.skip
                 ? 'bg-zinc-800 border-zinc-600 text-zinc-100 font-medium'
                 : 'bg-zinc-950 border-zinc-800 text-zinc-400'

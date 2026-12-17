@@ -6,7 +6,7 @@ import { searchWild6, type Wild6Request } from '../../src/engine/gen6/wild6';
 import { formatEggSeedStr, toHex32 } from '../../src/engine/math/uint';
 import { createDefaultRngFilter } from '../../src/engine/core/filters';
 import { timeline6, timelineMethods6, type Timeline6Request } from '../../src/engine/gen6/tinyTimeline';
-import reference from './b5-reference.json';
+import reference from './gen6-reference.json';
 
 const seed = 0x35b19af2;
 const range = { seed, minFrame: 0, maxFrame: 9 };

@@ -1,3 +1,4 @@
+import { type EncounterLayout, EncounterHeading, useResultLayout } from '../../components/results/EncounterRow';
 import { HelpCircle, X } from 'lucide-react';
 import { defaultRangeExtractor, useVirtualizer } from '@tanstack/react-virtual';
 import { RngLegendModal } from '../../components/results/RngLegendModal';
@@ -15,12 +16,13 @@ export interface Results6Data<Row> extends Search6Output<Row> {
   summary: string;
 }
 
-export const rowButtonClass = 'w-full rounded-xl border border-zinc-800 bg-zinc-900/80 px-3 py-2.5 text-left space-y-1.5 hover:border-amber-500/60 focus-visible:outline-2 focus-visible:outline-amber-400';
+export const rowButtonClass = 'tool-result space-y-1.5';
 
-export function Results6<Row extends { frame: number }>({ result, error, renderRow, simple = false, headerExtra }: {
+export function Results6<Row extends { frame: number }>({ result, error, renderRow, layout, simple = false, headerExtra }: {
   result: Results6Data<Row> | null;
   error: string | null;
   renderRow: (row: Row) => ReactNode;
+  layout?: EncounterLayout | 'id6';
   simple?: boolean;
   headerExtra?: ReactNode;
 }) {
@@ -32,10 +34,13 @@ export function Results6<Row extends { frame: number }>({ result, error, renderR
   const list = useRef<HTMLDivElement>(null);
   const rows = result?.rows;
   const virtual = !simple && (rows?.length ?? 0) > 20;
+  const { headerHeight, viewportClass } = useResultLayout(layout ? rows : undefined);
   const virtualizer = useVirtualizer({
+    scrollMargin: headerHeight,
+    scrollPaddingStart: headerHeight,
     count: virtual ? rows!.length : 0,
     getScrollElement: () => list.current,
-    estimateSize: () => 86,
+    estimateSize: () => headerHeight ? 44 : 86,
     overscan: 7,
     rangeExtractor: range => {
       const visible = defaultRangeExtractor(range);
@@ -83,31 +88,36 @@ export function Results6<Row extends { frame: number }>({ result, error, renderR
   }, [result]);
 
   return <div ref={root} className="scroll-mt-16 space-y-2">
-    {error && <p role="alert" className="rounded-xl border border-rose-700 bg-rose-950 p-3 text-sm text-rose-200">{error}</p>}
-    {result && <div className="flex items-start justify-between gap-2 rounded-xl bg-zinc-900 border border-zinc-800 px-3 py-2">
-      <div className="min-w-0 space-y-1">
-        <p role="status" className="text-xs font-semibold">{result.rows.length} {i18n.t('app.results')}</p>
-        <p className="break-words text-xs text-zinc-400">{result.summary}</p>
+    {error && <p role="alert" className="rounded-xl border border-rose-500/40 bg-rose-500/15 p-3 text-sm text-rose-200">{error}</p>}
+    {result && <div className="result-toolbar ui-surface flex items-center justify-between gap-2 rounded-xl px-3 py-2">
+      <div className="min-w-0 space-y-0.5">
+        <p role="status" className="font-mono text-xs font-semibold tabular-nums text-[var(--text-primary)]">{result.rows.length} {i18n.t('app.results')}</p>
+        <p className="result-summary truncate text-xs text-[var(--text-secondary)]">{result.summary}</p>
         {result.truncated && <p className="text-xs text-amber-300">{i18n.t('gen6.resultsLimit', { n: result.rows.length })}</p>}
       </div>
       <div className="flex shrink-0 items-center gap-1.5">
         {headerExtra}
         <button type="button" onClick={() => setLegendOpen(true)} aria-label={i18n.t('search.legendTitle')}
-          className={`${buttonClass} shrink-0`}><HelpCircle size={17} aria-hidden="true" /></button>
+          className="ui-btn-secondary h-10 w-10 shrink-0 flex items-center justify-center rounded-lg active:scale-95 transition"><HelpCircle size={16} aria-hidden="true" /></button>
       </div>
     </div>}
-    {rows?.length ? <div ref={list} tabIndex={virtual ? 0 : undefined} aria-label={virtual ? i18n.t('app.results') : undefined} onKeyDown={moveFocus}
+    {rows?.length ? <div ref={list} data-layout={layout} tabIndex={virtual ? 0 : undefined} aria-label={virtual ? i18n.t('app.results') : undefined} onKeyDown={moveFocus}
       role={virtual ? 'region' : undefined}
-      className={virtual ? 'gen6-virtual-results overflow-y-auto overscroll-contain pr-1' : 'gen6-simple-results lg:overflow-y-auto lg:pr-1'}>
+      className={`${viewportClass} ${virtual ? 'gen6-virtual-results overflow-y-auto overscroll-contain pr-1' : 'gen6-simple-results lg:overflow-y-auto lg:pr-1'}`}>
+      {layout === 'id6' ? (
+        <div className="encounter-heading id-grid" aria-hidden="true">
+          <span>Frame</span><span>TID</span><span>SID</span><span>TSV</span><span>TRV</span>
+        </div>
+      ) : layout && <EncounterHeading layout={layout} />}
       {virtual ? <ul className="relative" style={{ height: virtualizer.getTotalSize() }}>
         {visible.map(item => <li key={item.key} data-index={item.index}
           ref={virtualizer.measureElement} aria-posinset={item.index + 1} aria-setsize={rows.length}
-          className="absolute inset-x-0 top-0 pb-2" style={{ transform: `translateY(${item.start}px)` }}
+          className="absolute inset-x-0 top-0 pb-2" style={{ transform: `translateY(${item.start - headerHeight}px)` }}
           onFocus={event => {
             setFocus({ result: result!, index: item.index });
             const viewport = list.current?.getBoundingClientRect();
             const row = event.currentTarget.getBoundingClientRect();
-            if (viewport && (row.top < viewport.top || row.bottom > viewport.bottom)) {
+            if (viewport && (row.top < viewport.top + headerHeight || row.bottom > viewport.bottom)) {
               virtualizer.scrollToIndex(item.index);
             }
           }}>
@@ -116,7 +126,7 @@ export function Results6<Row extends { frame: number }>({ result, error, renderR
       </ul> : <ul className="space-y-2">
         {rows.map((row, index) => <li key={index}>{renderRow(row)}</li>)}
       </ul>}
-    </div> : <p className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 text-sm text-zinc-400">
+    </div> : <p className="ui-surface rounded-xl p-4 text-xs text-[var(--text-secondary)]">
       {i18n.t(result ? 'app.noResults' : 'app.startSearch')}
     </p>}
     <RngLegendModal open={legendOpen} onClose={() => setLegendOpen(false)} gen6 />
@@ -133,35 +143,17 @@ export function Details6({ title, open, onClose, children }: {
   const id = useId();
   const dialog = useDialogFocus(open);
   if (!open) return null;
-  return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-xs lg:items-center lg:p-6" onClick={onClose}>
+  return <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 lg:items-center lg:p-6" onClick={onClose}>
     <div ref={dialog} role="dialog" aria-modal="true" aria-labelledby={id} tabIndex={-1}
       onClick={event => event.stopPropagation()} onKeyDown={event => { if (event.key === 'Escape') onClose(); }}
-      className="w-full max-w-xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t-3xl border-t border-zinc-800 bg-zinc-950 p-4 space-y-3 safe-pb shadow-2xl lg:max-h-[88dvh] lg:max-w-2xl lg:rounded-3xl lg:border lg:p-5">
+      className="w-full max-w-xl max-h-[85dvh] overflow-y-auto overscroll-contain rounded-t-lg border-t border-[var(--border-subtle)] bg-[var(--bg-base)] p-4 space-y-3 safe-pb shadow-lg lg:max-h-[88dvh] lg:max-w-2xl lg:rounded-lg lg:border lg:p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 id={id} className="flex flex-wrap items-center gap-2 text-base font-bold">{title}</h2>
-        <button type="button" className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-zinc-800 bg-zinc-900 text-zinc-300 hover:border-zinc-600" aria-label={i18n.t('app.close')} onClick={onClose}><X size={16} /></button>
+        <h2 id={id} className="flex flex-wrap items-center gap-2 text-base font-bold text-[var(--text-primary)]">{title}</h2>
+        <button type="button" className="ui-btn-secondary flex size-10 shrink-0 items-center justify-center rounded-lg" aria-label={i18n.t('app.close')} onClick={onClose}><X size={16} /></button>
       </div>
       {children}
     </div>
   </div>;
-}
-
-export function StatValues6({ ivs, nature, level, species, forme = 0 }: {
-  ivs: readonly number[];
-  nature: number;
-  level: number;
-  species: number;
-  forme?: number;
-}) {
-  if (species <= 0 || level <= 0) return null;
-  const stats = getStats(ivs, nature, level, getPersonalEntry6(species, forme).stats);
-  return <span className="flex flex-wrap items-center gap-1 font-mono text-xs tabular-nums">
-    {stats.map((st, idx) => (
-      <span key={idx} className="inline-flex min-w-6 justify-center rounded bg-sky-500/15 px-1 py-0.5 font-semibold text-sky-200">
-        {st}
-      </span>
-    ))}
-  </span>;
 }
 
 export interface DetailMetaField {
@@ -173,7 +165,7 @@ export interface DetailMetaField {
 
 export function PokemonDetailCard6({
   species = 0, forme = 0, level = 0, nature, everstoneLabel, synchronized, ability, gender,
-  hiddenPower, ivs, inherited, pid, ec, psv, prv, extra = [],
+  hiddenPower, ivs, inherited, pid, ec, psv, prv, extra = [], compact = false,
 }: {
   species?: number;
   forme?: number;
@@ -191,6 +183,7 @@ export function PokemonDetailCard6({
   psv?: number;
   prv?: number;
   extra?: DetailMetaField[];
+  compact?: boolean;
 }) {
   const { i18n, lang } = useApp();
   const statLabels = lang === 'it' ? ['PS', 'Atk', 'Def', 'SpA', 'SpD', 'Vel'] : ['HP', 'Atk', 'Def', 'SpA', 'SpD', 'Spe'];
@@ -202,62 +195,62 @@ export function PokemonDetailCard6({
   const genderTone = gender === 1 ? 'text-sky-400' : gender === 2 ? 'text-pink-400' : 'text-zinc-300';
 
   return <div className="space-y-3">
-    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 rounded-2xl border border-zinc-800 bg-zinc-900 px-3 py-2.5 text-center text-xs">
+    <div className={`ui-surface grid grid-cols-2 ${compact ? '' : 'sm:grid-cols-4 '}gap-2 rounded-xl px-3 py-2.5 text-center text-xs`}>
       <div>
-        <span className="block text-[11px] text-zinc-400">{i18n.t('search.nature')}</span>
-        <span className="inline-flex flex-wrap items-center justify-center gap-1 font-semibold text-zinc-100">
+        <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('search.nature')}</span>
+        <span className="inline-flex flex-wrap items-center justify-center gap-1 font-semibold text-[var(--text-primary)]">
           <span>{everstoneLabel ?? i18n.getNatureName(nature)}</span>
           {synchronized && <span className="text-[11px] font-semibold text-emerald-400">· Sync ✓</span>}
         </span>
       </div>
       <div>
-        <span className="block text-[11px] text-zinc-400">{i18n.t('filters.ability')}</span>
-        <span className="font-mono font-bold text-zinc-100">{abLabel}</span>
+        <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('filters.ability')}</span>
+        <span className="font-mono font-bold text-[var(--text-primary)]">{abLabel}</span>
       </div>
       <div>
-        <span className="block text-[11px] text-zinc-400">{i18n.t('filters.gender')}</span>
+        <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('filters.gender')}</span>
         <span className={`font-bold ${genderTone}`}>{genderLabel}</span>
       </div>
       <div>
-        <span className="block text-[11px] text-zinc-400">{i18n.t('filters.hiddenPower')}</span>
-        <span className="font-semibold text-zinc-100">{i18n.getHpTypeName(hiddenPower)}</span>
+        <span className="block text-[11px] text-[var(--text-secondary)]">{i18n.t('filters.hiddenPower')}</span>
+        <span className="font-semibold text-[var(--text-primary)]">{i18n.getHpTypeName(hiddenPower)}</span>
       </div>
     </div>
 
-    <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3">
+    <div className="ui-surface rounded-xl p-3">
       <div className="grid grid-cols-6 gap-1 text-center font-mono text-xs tabular-nums">
         {statLabels.map((label, idx) => {
           const iv = ivs[idx]!;
           const parent = inherited?.[idx];
           return <div key={label} className="space-y-0.5">
-            <div className="text-[11px] text-zinc-400">{label}</div>
-            <div className={`rounded bg-zinc-950 py-1 font-bold ${iv === 31 ? 'text-emerald-300' : iv === 0 ? 'text-amber-300' : 'text-zinc-200'}`}>
+            <div className="text-[11px] text-[var(--text-secondary)]">{label}</div>
+            <div className={`rounded border py-1 font-bold ${iv === 31 ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300' : iv === 0 ? 'bg-amber-500/15 border-amber-500/35 text-amber-300' : 'bg-[var(--bg-base)] border-[var(--border-subtle)] text-[var(--text-primary)]'}`}>
               {iv}
               {parent != null && <span aria-hidden="true">{parent ? '♂' : '♀'}</span>}
             </div>
-            {computedStats && <div className="text-[11px] text-zinc-400">{computedStats[idx]}</div>}
+            {computedStats && <div className="text-[11px] text-[var(--text-secondary)]">{computedStats[idx]}</div>}
           </div>;
         })}
       </div>
     </div>
 
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-2 rounded-2xl border border-zinc-800 bg-zinc-900 p-3 font-mono text-xs tabular-nums">
+    <div className={`ui-surface grid grid-cols-2 ${compact ? '' : 'lg:grid-cols-4 '}gap-x-3 gap-y-2 rounded-xl p-3 font-mono text-xs tabular-nums`}>
       <div>
-        <span className="block text-[11px] text-zinc-400">PID</span>
-        <span className="text-zinc-100">{pid === null ? '—' : toHex32(pid)}</span>
+        <span className="block text-[11px] text-[var(--text-secondary)]">PID</span>
+        <span className="text-[var(--text-primary)]">{pid === null ? '—' : toHex32(pid)}</span>
       </div>
       <div>
-        <span className="block text-[11px] text-zinc-400">EC</span>
-        <span className="text-zinc-100">{toHex32(ec)}</span>
+        <span className="block text-[11px] text-[var(--text-secondary)]">EC</span>
+        <span className="text-[var(--text-primary)]">{toHex32(ec)}</span>
       </div>
       <div>
-        <span className="block text-[11px] text-zinc-400">PSV / PRV</span>
-        <span className="text-zinc-100">{pid === null || psv === undefined || prv === undefined ? '—' : `${String(psv).padStart(4, '0')} / ${prv.toString(16).toUpperCase()}`}</span>
+        <span className="block text-[11px] text-[var(--text-secondary)]">PSV / PRV</span>
+        <span className="text-[var(--text-primary)]">{pid === null || psv === undefined || prv === undefined ? '—' : `${String(psv).padStart(4, '0')} / ${prv.toString(16).toUpperCase()}`}</span>
       </div>
       {extra.map(item => (
-        <div key={item.label} className={item.wide ? 'col-span-2' : undefined}>
-          <span className="block text-[11px] text-zinc-400">{item.label}</span>
-          <span className={`break-all ${item.tone === 'amber' ? 'text-amber-200' : item.tone === 'emerald' ? 'text-emerald-300' : 'text-zinc-100'}`}>
+        <div key={item.label} className={item.wide ? (compact ? 'col-span-2' : 'col-span-2 lg:col-span-4') : undefined}>
+          <span className="block text-[11px] text-[var(--text-secondary)]">{item.label}</span>
+          <span className={`break-words ${item.tone === 'amber' ? 'text-amber-200' : item.tone === 'emerald' ? 'text-emerald-300' : 'text-[var(--text-primary)]'}`}>
             {item.value}
           </span>
         </div>

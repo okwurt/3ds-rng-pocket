@@ -1,18 +1,19 @@
 import { NumberStepper } from '../../components/common/NumberStepper';
 import { MAX_FRAME } from '../../engine/core/pokemonMath';
 
-export const cardClass = 'rounded-2xl border border-zinc-800 bg-zinc-900/80 p-4 space-y-3';
-export const fieldClass = 'w-full min-w-0 min-h-11 rounded-xl border border-zinc-700 bg-zinc-950 px-3 text-sm text-zinc-100 focus-visible:outline-2 focus-visible:outline-amber-400';
-export const labelClass = 'block min-w-0 space-y-1 text-xs font-medium text-zinc-300';
-export const buttonClass = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl border border-zinc-700 bg-zinc-900 px-3 text-xs font-semibold text-zinc-100 hover:border-zinc-500 disabled:opacity-50';
-export const primaryClass = 'inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-amber-400 px-3 text-xs font-bold text-zinc-950 disabled:opacity-50';
+export const cardClass = 'tool-section space-y-3';
+export const fieldClass = 'ui-input w-full min-w-0 h-11 rounded-lg px-2.5 text-xs font-medium';
+export const labelClass = 'block min-w-0 space-y-1 text-xs font-medium text-[var(--text-secondary)]';
+export const buttonClass = 'ui-btn-secondary inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-xs font-semibold disabled:opacity-50';
+export const primaryClass = 'ui-btn-primary inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-xs font-bold disabled:opacity-50';
 
-export function NumberField({ label, value, onChange, min = 0, max = MAX_FRAME }: {
+export function NumberField({ label, value, onChange, controls, min = 0, max = MAX_FRAME }: {
+  controls?: boolean;
   label: string;
   value: number;
   onChange: (value: number) => void;
   min?: number;
   max?: number;
 }) {
-  return <NumberStepper {...{ label, value, onChange, min, max }} />;
+  return <NumberStepper {...{ label, value, onChange, controls, min, max }} />;
 }

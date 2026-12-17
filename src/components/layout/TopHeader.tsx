@@ -1,3 +1,4 @@
+import { SectionNavigation, type NavigationSection } from './BottomNav';
 import { useDialogFocus } from '../common/useDialogFocus';
 import { ArrowLeft, ChevronDown, Clock, Layers, SlidersHorizontal, Sparkles, Target, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -33,6 +34,7 @@ export function getVersionBadgeClass(ver: HeaderVersion): string {
 export function TopHeader() {
   const app = useApp();
   return <GenerationHeader
+    active={app.activeTab === 'more' ? app.moreSection : app.activeTab} select={app.selectSection7}
     activeProfile={app.activeProfile} profiles={app.profileStore.profiles} selectProfile={app.selectProfile}
     initialSeedHex={app.initialSeedHex} setInitialSeedHex={app.setInitialSeedHex}
     targetFrame={app.targetFrame} setTargetFrame={app.setTargetFrame}
@@ -50,6 +52,8 @@ interface HeaderProfile {
 }
 
 interface GenerationHeaderProps {
+  active: NavigationSection;
+  select: (section: NavigationSection) => void;
   activeProfile: HeaderProfile;
   profiles: HeaderProfile[];
   selectProfile: (id: string) => void;
@@ -63,7 +67,7 @@ interface GenerationHeaderProps {
 }
 
 export function GenerationHeader({
-  activeProfile, profiles, selectProfile, initialSeedHex, setInitialSeedHex,
+  active, select, activeProfile, profiles, selectProfile, initialSeedHex, setInitialSeedHex,
   targetFrame, setTargetFrame, openProfiles, openSeed, mt = false,
 }: GenerationHeaderProps) {
   const { lang, setLang, i18n, setActiveGen, isOnline } = useApp();
@@ -91,94 +95,80 @@ export function GenerationHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-30 bg-zinc-950/90 backdrop-blur-md border-b border-zinc-800/80 safe-pt">
-        <div className="max-w-xl lg:max-w-[1440px] lg:px-6 mx-auto px-2.5 h-13 flex items-center gap-1.5 sm:gap-2">
+      <header className="safe-pt sticky top-0 z-30 shrink-0 border-b border-[var(--border-subtle)] bg-[var(--bg-base)]">
+        <div className="top-bar">
           <button type="button" onClick={() => setActiveGen('home')}
             aria-label={i18n.t('home.backToMenu')} title={i18n.t('home.backToMenu')}
-            className="grid size-9 shrink-0 place-items-center rounded-full border border-zinc-800 bg-zinc-900 text-zinc-200 hover:border-zinc-600">
-            <ArrowLeft size={16} aria-hidden="true" />
+            className="flex min-w-11 shrink-0 items-center justify-center gap-2">
+            <ArrowLeft size={20} className="lg:hidden" aria-hidden="true" />
+            <img className="hidden size-10 rounded-lg lg:block" src="./icons/icon-192.png" alt="" />
+            <span className="hidden text-base font-bold tracking-tight xl:block">{i18n.t('app.title')}</span>
           </button>
-          {/* Active Profile Pill + Online Dot */}
+          <SectionNavigation active={active} select={select} />
           <button
             type="button"
             onClick={() => {
               setShowSeedPopover(false);
               setShowTargetPopover(false);
-              setShowPicker((v) => !v);
+              setShowPicker(v => !v);
             }}
-            className="flex items-center gap-1.5 min-h-10 px-2 sm:px-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-100 active:scale-95 transition truncate min-w-0 shrink max-w-[43%]"
-            title={i18n.t(isOnline ? 'app.online' : 'app.offline')}
+            className="flex min-w-0 flex-1 items-center gap-1 pr-1 text-xs lg:max-w-56 lg:text-sm"
+            title={activeProfile.name}
             aria-haspopup="dialog" aria-expanded={showPicker}
           >
-            <span
-              className={`hidden min-[400px]:block w-1.5 h-1.5 rounded-full shrink-0 ${
-                isOnline ? 'bg-emerald-400' : 'bg-zinc-500'
-              }`}
-            />
-            <span
-              className={`px-1 py-0.5 rounded text-[11px] font-bold tracking-wide shrink-0 ${getVersionBadgeClass(
-                activeProfile.gameVersion,
-              )}`}
-            >
+            {!isOnline && <span className="size-1.5 shrink-0 rounded-full bg-zinc-500" role="img" aria-label={i18n.t('app.offline')} />}
+            <span className={`shrink-0 rounded px-1 py-0.5 font-mono text-[11px] ${getVersionBadgeClass(activeProfile.gameVersion)}`}>
               {activeProfile.gameVersion}
             </span>
             <span className="truncate">{activeProfile.name}</span>
-            {activeProfile.shinyCharm && <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />}
-            <ChevronDown className="hidden min-[400px]:block w-3.5 h-3.5 text-zinc-400 shrink-0" />
+            {activeProfile.shinyCharm && <Sparkles className="size-3 shrink-0 text-amber-400" aria-hidden="true" />}
+            <ChevronDown className="hidden size-3.5 shrink-0 min-[430px]:block" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowPicker(false);
+              setShowTargetPopover(false);
+              setDraftSeed(initialSeedHex);
+              setShowSeedPopover((v) => !v);
+            }}
+            className="header-value"
+            title={seedLabel} aria-label={`${seedLabel} · ${initialSeedHex}`}
+            aria-haspopup="dialog" aria-expanded={showSeedPopover}
+          >
+            <small>{mt ? 'MT Seed' : 'Seed'}</small>
+            <span>{initialSeedHex}</span>
           </button>
 
-          {/* Right: Seed Pill + Target Frame Pill + Lang */}
-          <div className="ml-auto flex items-center gap-1 shrink-0 sm:gap-1.5">
-            <button
-              type="button"
-              onClick={() => {
-                setShowPicker(false);
-                setShowTargetPopover(false);
-                setDraftSeed(initialSeedHex);
-                setShowSeedPopover((v) => !v);
-              }}
-              className={`flex items-center gap-1 h-10 px-2 sm:px-2.5 rounded-full bg-zinc-900 border font-mono text-[11px] tabular-nums text-amber-300 active:scale-95 transition ${
-                showSeedPopover ? 'border-amber-500' : 'border-zinc-800'
-              }`}
-              title={seedLabel} aria-label={mt ? `${seedLabel} · ${initialSeedHex}` : undefined}
-              aria-haspopup="dialog" aria-expanded={showSeedPopover}
-            >
-              {mt && <span className="text-zinc-400">MT</span>}<span>{initialSeedHex}</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowPicker(false);
+              setShowSeedPopover(false);
+              setShowTargetPopover((v) => !v);
+            }}
+            className="header-value"
+            title={i18n.t('search.targetFrame')} aria-label={`${i18n.t('search.targetFrame')} · ${targetFrame}`}
+            aria-haspopup="dialog" aria-expanded={showTargetPopover}
+          >
+            <small>Target</small>
+            <span>{targetFrame.toLocaleString(lang)}</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                setShowPicker(false);
-                setShowSeedPopover(false);
-                setShowTargetPopover((v) => !v);
-              }}
-              className={`flex items-center gap-1 h-10 px-2 sm:px-2.5 rounded-full bg-zinc-900 border font-mono text-[11px] tabular-nums text-sky-300 active:scale-95 transition ${
-                showTargetPopover ? 'border-sky-400' : 'border-zinc-800'
-              }`}
-              title={i18n.t('search.targetFrame')} aria-label={mt ? `${i18n.t('search.targetFrame')} · ${targetFrame}` : undefined}
-              aria-haspopup="dialog" aria-expanded={showTargetPopover}
-            >
-              <Target className="w-3 h-3 text-sky-400 shrink-0" />
-              <span>{targetFrame.toLocaleString(lang)}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setLang(lang === 'it' ? 'en' : 'it')}
-              aria-label={i18n.t('profiles.language')}
-              className="h-10 min-w-9 px-2 sm:min-w-10 sm:px-2.5 rounded-full bg-zinc-900 border border-zinc-800 text-[11px] font-bold uppercase text-zinc-200 active:scale-95 transition"
-            >
-              {lang}
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'it' ? 'en' : 'it')}
+            aria-label={i18n.t('profiles.language')}
+            className="w-11 shrink-0 text-xs uppercase"
+          >
+            {lang}
+          </button>
         </div>
       </header>
 
-      {/* Quick Profile Switcher Dropdown */}
       {showPicker && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-40 bg-black/70"
           onClick={() => setShowPicker(false)}
           ref={dialogRef}
           tabIndex={-1}
@@ -187,10 +177,10 @@ export function GenerationHeader({
           aria-label={i18n.t('profiles.title')}
         >
           <div
-            className="header-popover max-w-xl mx-auto mt-14 px-3"
+            className="header-popover max-w-xl mx-auto px-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-2 shadow-2xl space-y-1">
+            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-2 shadow-2xl space-y-1">
               {profiles.map((p) => {
                 const active = p.id === activeProfile.id;
                 return (
@@ -202,10 +192,10 @@ export function GenerationHeader({
                       selectProfile(p.id);
                       setShowPicker(false);
                     }}
-                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition ${
+                    className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition ${
                       active
-                        ? 'bg-amber-500/15 border border-amber-500/40 text-amber-200'
-                        : 'hover:bg-zinc-800 text-zinc-200'
+                        ? 'bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[var(--accent-text)]'
+                        : 'hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
                     }`}
                   >
                     <div className="flex items-center gap-2 min-w-0">
@@ -218,7 +208,7 @@ export function GenerationHeader({
                       </span>
                       <span className="font-medium truncate">{p.name}</span>
                     </div>
-                    <div className="flex items-center gap-2 font-mono text-xs tabular-nums text-zinc-400">
+                    <div className="flex shrink-0 items-center gap-2 whitespace-nowrap font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                       <span>TSV {String(p.tsv).padStart(4, '0')}</span>
                       {p.shinyCharm && <Sparkles className="w-3.5 h-3.5 text-amber-400" />}
                     </div>
@@ -226,16 +216,16 @@ export function GenerationHeader({
                 );
               })}
 
-              <div className="pt-1 border-t border-zinc-800 space-y-1.5">
+              <div className="pt-1.5 border-t border-[var(--border-subtle)] space-y-1.5">
                 <button
                   type="button"
                   onClick={() => {
                     setShowPicker(false);
                     openProfiles();
                   }}
-                  className="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
+                  className="ui-btn-secondary w-full h-11 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-sky-400" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>{i18n.t('profiles.manage')}</span>
                 </button>
                 <button
@@ -244,9 +234,9 @@ export function GenerationHeader({
                     setShowPicker(false);
                     setActiveGen('home');
                   }}
-                  className="w-full h-10 px-3 rounded-xl bg-zinc-950 border border-zinc-800 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
+                  className="ui-btn-secondary w-full h-11 px-3 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition"
                 >
-                  <Layers className="w-3.5 h-3.5 text-amber-400" />
+                  <Layers className="w-3.5 h-3.5 text-[var(--accent)]" />
                   <span>{i18n.t('home.backToMenu')}</span>
                 </button>
               </div>
@@ -255,10 +245,9 @@ export function GenerationHeader({
         </div>
       )}
 
-      {/* Quick Seed Editor Popover */}
       {showSeedPopover && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-40 bg-black/70"
           onClick={() => setShowSeedPopover(false)}
           ref={dialogRef}
           tabIndex={-1}
@@ -267,19 +256,19 @@ export function GenerationHeader({
           aria-label={seedLabel}
         >
           <div
-            className="header-popover header-popover-end max-w-xl mx-auto mt-14 px-3"
+            className="header-popover max-w-xl mx-auto px-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3.5 shadow-2xl space-y-3">
+            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 shadow-2xl space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-zinc-200">
+                <span className="text-xs font-bold text-[var(--text-primary)]">
                   {seedLabel}
                 </span>
                 <button
                   type="button"
                   onClick={() => setShowSeedPopover(false)}
                   aria-label={i18n.t('app.close')}
-                  className="h-8 w-8 flex items-center justify-center rounded-lg bg-zinc-800 text-zinc-300"
+                  className="ui-btn-secondary h-9 w-9 flex items-center justify-center rounded-lg"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -294,7 +283,7 @@ export function GenerationHeader({
               }}>
                 <HexSeedInput label={seedLabel} value={draftSeed} onDraftChange={setDraftSeed} />
                 <button type="submit" disabled={parseHex32(draftSeed) === null}
-                  className="h-10 w-full rounded-xl bg-amber-500 text-xs font-bold text-zinc-950 disabled:opacity-50">
+                  className="ui-btn-primary h-11 w-full rounded-lg text-xs font-bold disabled:opacity-50">
                   {i18n.t('app.apply')}
                 </button>
               </form> : <HexSeedInput value={initialSeedHex} onChange={setInitialSeedHex} />}
@@ -305,9 +294,9 @@ export function GenerationHeader({
                   setShowSeedPopover(false);
                   openSeed();
                 }}
-                className="w-full h-10 rounded-xl bg-zinc-800 border border-zinc-700 text-xs font-semibold text-zinc-200 flex items-center justify-center gap-2 active:scale-95 transition"
+                className="ui-btn-secondary w-full h-11 rounded-lg text-xs font-semibold flex items-center justify-center gap-2 active:scale-95 transition"
               >
-                <Clock className="w-4 h-4 text-amber-400" />
+                <Clock className="w-4 h-4 text-[var(--accent)]" />
                 <span>
                   {i18n.t('nav.seed')}{!mt && ' / ' + i18n.t('seed.modeQr')}
                 </span>
@@ -317,10 +306,9 @@ export function GenerationHeader({
         </div>
       )}
 
-      {/* Quick Target Frame Editor Popover */}
       {showTargetPopover && (
         <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs"
+          className="fixed inset-0 z-40 bg-black/70"
           onClick={() => setShowTargetPopover(false)}
           ref={dialogRef}
           tabIndex={-1}
@@ -329,12 +317,12 @@ export function GenerationHeader({
           aria-label={i18n.t('search.targetFrame')}
         >
           <div
-            className="header-popover header-popover-end max-w-xl mx-auto mt-14 px-3"
+            className="header-popover max-w-xl mx-auto px-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-3.5 shadow-2xl space-y-3">
+            <div className="rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-3.5 shadow-2xl space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-sky-300 flex items-center gap-1.5">
+                <span className="text-xs font-bold text-[var(--accent-text)] flex items-center gap-1.5">
                   <Target className="w-3.5 h-3.5" />
                   <span>{i18n.t('search.targetFrame')}</span>
                 </span>
@@ -342,7 +330,7 @@ export function GenerationHeader({
                   type="button"
                   onClick={() => setShowTargetPopover(false)}
                   aria-label={i18n.t('app.close')}
-                  className="h-8 w-8 flex items-center justify-center rounded-lg bg-zinc-800 text-zinc-300"
+                  className="ui-btn-secondary h-9 w-9 flex items-center justify-center rounded-lg"
                 >
                   <X className="w-4 h-4" />
                 </button>

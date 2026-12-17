@@ -1,5 +1,5 @@
 import { useDialogFocus } from '../common/useDialogFocus';
-import { RotateCcw, Sparkles, X } from 'lucide-react';
+import { RotateCcw, X } from 'lucide-react';
 import { useEffect } from 'react';
 import { createDefaultRngFilter } from '../../engine/core/filters';
 import type { RngFilterOptions } from '../../engine/core/types';
@@ -129,7 +129,7 @@ export function FilterBottomSheet({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-end justify-center lg:items-center lg:p-6"
+      className="fixed inset-0 z-50 bg-black/75 flex items-end justify-center lg:items-center lg:p-6"
       onClick={onClose}
       ref={dialogRef}
       tabIndex={-1}
@@ -138,25 +138,24 @@ export function FilterBottomSheet({
       aria-label={i18n.t('filters.title')}
     >
       <div
-        className="w-full max-w-xl max-h-[88dvh] bg-zinc-950 border-t border-zinc-800 rounded-t-3xl lg:rounded-3xl lg:border lg:max-h-full flex flex-col shadow-2xl"
+        className="w-full max-w-xl max-h-[88dvh] bg-[var(--bg-base)] border-t border-[var(--border-subtle)] rounded-t-lg lg:rounded-lg lg:border lg:max-h-full flex flex-col shadow-lg"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Header */}
-        <div className="flex items-center justify-between px-4 py-3 border-b border-zinc-800 shrink-0">
-          <h3 className="text-base font-bold text-zinc-100">{i18n.t('filters.title')}</h3>
+        <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--border-subtle)] shrink-0">
+          <h3 className="text-base font-bold text-[var(--text-primary)]">{i18n.t('filters.title')}</h3>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={resetAll}
-              className="h-9 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 flex items-center gap-1.5"
+              className="ui-btn-secondary h-10 px-3 rounded-lg text-xs font-medium flex items-center gap-1.5"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{i18n.t('app.reset')}</span>
             </button>
             <button
               type="button"
               onClick={onClose}
-              className="h-9 w-9 flex items-center justify-center rounded-xl bg-zinc-900 border border-zinc-800 text-zinc-300"
+              className="ui-btn-secondary h-10 w-10 flex items-center justify-center rounded-lg"
               aria-label={i18n.t('app.close')}
             >
               <X className="w-4 h-4" />
@@ -164,28 +163,25 @@ export function FilterBottomSheet({
           </div>
         </div>
 
-        {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-4 py-3 space-y-4">
-          {/* Disable Filters */}
-          <label className="flex items-center justify-between min-h-11 px-3 rounded-xl bg-zinc-900 border border-zinc-800">
-            <span className="text-xs font-medium text-zinc-200">{i18n.t('filters.disable')}</span>
+          <label className="flex items-center justify-between min-h-11 border-b border-[var(--border-subtle)]">
+            <span className="text-xs font-medium text-[var(--text-primary)]">{i18n.t('filters.disable')}</span>
             <input
               type="checkbox"
               checked={filter.skip}
               onChange={(e) => onChange({ ...filter, skip: e.target.checked })}
-              className="w-5 h-5 accent-amber-500"
+              className="w-5 h-5 accent-[var(--accent)]"
             />
           </label>
 
-          {/* Shiny Segmented */}
           <div className="space-y-1.5">
-            <span className="block text-xs font-medium text-zinc-400">Shiny</span>
-            <div className={`grid ${allowSquareShiny ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800`}>
+            <span className="block text-xs font-medium text-[var(--text-secondary)]">Shiny</span>
+            <div className={`grid ${allowSquareShiny ? 'grid-cols-3' : 'grid-cols-2'} gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]`}>
               <button
                 type="button"
                 onClick={() => onChange({ ...filter, shinyOnly: false, squareShinyOnly: false })}
                 aria-pressed={!filter.shinyOnly}
-                className="choice-button h-9 rounded-lg text-xs font-semibold"
+                className="choice-button min-h-11 rounded-lg text-xs font-semibold"
               >
                 {i18n.t('filters.shinyAll')}
               </button>
@@ -193,26 +189,24 @@ export function FilterBottomSheet({
                 type="button"
                 onClick={() => onChange({ ...filter, shinyOnly: true, squareShinyOnly: false })}
                 aria-pressed={filter.shinyOnly && !filter.squareShinyOnly}
-                className="choice-button h-9 rounded-lg text-xs font-semibold flex items-center justify-center gap-1"
+                className="choice-button min-h-11 rounded-lg text-xs font-semibold"
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{i18n.t('filters.shinyStar')}</span>
+                {i18n.t('filters.shinyStar')}
               </button>
               {allowSquareShiny && <button
                 type="button"
                 onClick={() => onChange({ ...filter, shinyOnly: true, squareShinyOnly: true })}
                 aria-pressed={filter.shinyOnly && filter.squareShinyOnly}
-                className="choice-button h-9 rounded-lg text-xs font-semibold"
+                className="choice-button min-h-11 rounded-lg text-xs font-semibold"
               >
                 {i18n.t('filters.shinySquare')}
               </button>}
             </div>
           </div>
 
-          {/* Safe / Blink Only */}
           {showSafeBlink && (
-            <label className="flex items-center justify-between min-h-11 px-3 rounded-xl bg-zinc-900 border border-zinc-800">
-              <span className="text-xs font-medium text-zinc-200">
+            <label className="flex items-center justify-between min-h-11 border-b border-[var(--border-subtle)]">
+              <span className="text-xs font-medium text-[var(--text-primary)]">
                 {npcCount === 0 ? i18n.t('search.blinkOnly') : i18n.t('search.safeOnly')}
               </span>
               <input
@@ -230,12 +224,11 @@ export function FilterBottomSheet({
             </label>
           )}
 
-          {/* Quick IV Presets */}
           <div className="space-y-1.5">
             <IvCalculator encounter={encounter} statNames={statNames} personalData={personalData}
               onApply={ranges => onChange({ ...filter, ...ranges, byStats: false, skip: false })} />
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-zinc-400">
+              <span className="text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.ivPresets')}
               </span>
               {allowExactStats && filter.baseStats && (
@@ -248,10 +241,10 @@ export function FilterBottomSheet({
                       targetStats: filter.targetStats ?? [0, 0, 0, 0, 0, 0],
                     })
                   }
-                  className={`h-7 px-2.5 rounded-lg text-[11px] font-semibold border ${
+                  className={`h-8 px-2.5 rounded-lg text-[11px] font-semibold border transition ${
                     filter.byStats
-                      ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
-                      : 'bg-zinc-900 border-zinc-800 text-zinc-400'
+                      ? 'bg-[var(--accent-soft)] border-[var(--accent-border)] text-[var(--accent-text)]'
+                      : 'bg-[var(--bg-elevated)] border-[var(--border-control)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
                 >
                   {i18n.t('filters.exactStats')}
@@ -268,7 +261,7 @@ export function FilterBottomSheet({
                       type="button"
                       onClick={() => applyPreset([...low], [31, 31, 31, 31, 31, 31])}
                       aria-pressed={low.every((v, i) => v === filter.ivLow[i]) && filter.ivUp.every((v) => v === 31)}
-                      className="choice-button h-8 px-2.5 rounded-lg text-xs"
+                      className="choice-chip min-h-11 px-2.5 rounded-lg text-xs font-medium transition"
                     >
                       {i18n.t(label)}
                     </button>
@@ -283,7 +276,7 @@ export function FilterBottomSheet({
                       applyPreset(low, up);
                     }}
                     aria-pressed={filter.ivLow[5] === 0 && filter.ivUp[5] === 0}
-                    className="choice-button h-8 px-2.5 rounded-lg text-xs"
+                    className="choice-chip min-h-11 px-2.5 rounded-lg text-xs font-medium transition"
                   >
                     {i18n.t('filters.preset0Spe')}
                   </button>
@@ -297,20 +290,19 @@ export function FilterBottomSheet({
                       applyPreset(low, up);
                     }}
                     aria-pressed={filter.ivLow[1] === 0 && filter.ivUp[1] === 0}
-                    className="choice-button h-8 px-2.5 rounded-lg text-xs"
+                    className="choice-chip min-h-11 px-2.5 rounded-lg text-xs font-medium transition"
                   >
                     {i18n.t('filters.preset0Atk')}
                   </button>
                 </div>
 
-                {/* 2x3 IV Min/Max Grid */}
                 <div className="grid grid-cols-3 gap-2 pt-1">
                   {statNames.map((lbl, idx) => (
                     <div
                       key={lbl}
-                      className="rounded-xl bg-zinc-900 border border-zinc-800 p-2 space-y-1"
+                      className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-2 space-y-1"
                     >
-                      <span className="block text-[11px] font-bold text-zinc-400 text-center">
+                      <span className="block text-[11px] font-bold text-[var(--text-secondary)] text-center">
                         {lbl}
                       </span>
                       <div className="flex items-center gap-1">
@@ -320,16 +312,16 @@ export function FilterBottomSheet({
                           max={31}
                           value={filter.ivLow[idx] ?? 0}
                           onChange={(val) => setIvBound('ivLow', idx, val)}
-                          className="w-full h-8 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-xs tabular-nums text-zinc-100"
+                          className="ui-input w-full h-9 rounded-md text-center font-mono text-xs tabular-nums"
                         />
-                        <span className="text-zinc-400 text-xs">–</span>
+                        <span className="text-[var(--text-secondary)] text-xs">–</span>
                         <NumericInput
                           ariaLabel={`${lbl} Max`}
                           min={0}
                           max={31}
                           value={filter.ivUp[idx] ?? 31}
                           onChange={(val) => setIvBound('ivUp', idx, val)}
-                          className="w-full h-8 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-xs tabular-nums text-zinc-100"
+                          className="ui-input w-full h-9 rounded-md text-center font-mono text-xs tabular-nums"
                         />
                       </div>
                     </div>
@@ -349,9 +341,9 @@ export function FilterBottomSheet({
                 {statNames.map((lbl, idx) => (
                   <div
                     key={lbl}
-                    className="rounded-xl bg-zinc-900 border border-zinc-800 p-2 space-y-1"
+                    className="rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] p-2 space-y-1"
                   >
-                    <span className="block text-[11px] font-bold text-zinc-400 text-center">
+                    <span className="block text-[11px] font-bold text-[var(--text-secondary)] text-center">
                       {lbl} (0=*)
                     </span>
                     <NumericInput
@@ -366,7 +358,7 @@ export function FilterBottomSheet({
                         next[idx] = val;
                         onChange({ ...filter, targetStats: next });
                       }}
-                      className="w-full h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-center font-mono text-xs tabular-nums text-amber-300"
+                      className="ui-input w-full h-9 rounded-md text-center font-mono text-xs tabular-nums text-[var(--accent-text)]"
                     />
                   </div>
                 ))}
@@ -374,13 +366,12 @@ export function FilterBottomSheet({
             )}
           </div>
 
-          {/* Ability & Gender */}
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
-              <span className="block text-xs font-medium text-zinc-400">
+              <span className="block text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.ability')}
               </span>
-              <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
+              <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                 {[
                   { v: 0, l: '-' },
                   { v: 1, l: '1' },
@@ -392,7 +383,7 @@ export function FilterBottomSheet({
                     type="button"
                     onClick={() => onChange({ ...filter, ability: opt.v })}
                     aria-pressed={filter.ability === opt.v}
-                    className="choice-button h-8 rounded-lg text-xs font-bold"
+                    className="choice-button min-h-11 rounded-lg text-xs font-bold"
                   >
                     {opt.l}
                   </button>
@@ -401,10 +392,10 @@ export function FilterBottomSheet({
             </div>
 
             <div className="space-y-1">
-              <span className="block text-xs font-medium text-zinc-400">
+              <span className="block text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.gender')}
               </span>
-              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
+              <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                 {[
                   { v: 0, l: '-' },
                   { v: 1, l: '♂' },
@@ -415,7 +406,7 @@ export function FilterBottomSheet({
                     type="button"
                     onClick={() => onChange({ ...filter, gender: opt.v })}
                     aria-pressed={filter.gender === opt.v}
-                    className="choice-button h-8 rounded-lg text-xs font-bold"
+                    className="choice-button min-h-11 rounded-lg text-xs font-bold"
                   >
                     {opt.l}
                   </button>
@@ -424,10 +415,9 @@ export function FilterBottomSheet({
             </div>
           </div>
 
-          {/* Wild-specific Filters */}
           {mode === 'wild' && (
             <div className="space-y-2">
-              <span className="block text-xs font-medium text-zinc-400">
+              <span className="block text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.slot')}
               </span>
               <div className="grid grid-cols-5 gap-1.5">
@@ -439,7 +429,7 @@ export function FilterBottomSheet({
                       type="button"
                       onClick={() => toggleSlot(slotNum)}
                       aria-pressed={active}
-                      className="choice-button h-9 rounded-lg font-mono text-xs font-bold transition"
+                      className="choice-chip min-h-11 rounded-lg font-mono text-xs font-bold transition"
                     >
                       {slotNum}
                     </button>
@@ -455,29 +445,28 @@ export function FilterBottomSheet({
                   max={100}
                   onChange={(level) => onChange({ ...filter, level })}
                 />
-                {showSpecialOnly && <label className="flex items-center justify-between px-3 rounded-xl bg-zinc-900 border border-zinc-800 mt-5 h-11">
-                  <span className="text-[11px] font-medium text-zinc-200">
+                {showSpecialOnly && <label className="flex items-center justify-between px-3 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-control)] mt-5 h-11">
+                  <span className="text-[11px] font-medium text-[var(--text-primary)]">
                     {i18n.t('filters.specialOnly')}
                   </span>
                   <input
                     type="checkbox"
                     checked={filter.specialOnly}
                     onChange={(e) => onChange({ ...filter, specialOnly: e.target.checked })}
-                    className="w-4 h-4 accent-amber-500"
+                    className="w-4 h-4 accent-[var(--accent)]"
                   />
                 </label>}
               </div>
             </div>
           )}
 
-          {/* Egg-specific Filters */}
           {(mode === 'egg' || mode === 'egg6') && (
             <div className={mode === 'egg' ? 'grid grid-cols-2 gap-2' : undefined}>
               {mode === 'egg' && <div className="space-y-1">
-                <span className="block text-xs font-medium text-zinc-400">
+                <span className="block text-xs font-medium text-[var(--text-secondary)]">
                   {i18n.t('filters.ball')}
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                   {[
                     { v: 0, l: '-' },
                     { v: 1, l: '♂' },
@@ -488,7 +477,7 @@ export function FilterBottomSheet({
                       type="button"
                       onClick={() => onChange({ ...filter, ball: opt.v })}
                       aria-pressed={filter.ball === opt.v}
-                      className="choice-button h-8 rounded-lg text-xs font-bold"
+                      className="choice-button min-h-11 rounded-lg text-xs font-bold"
                     >
                       {opt.l}
                     </button>
@@ -497,10 +486,10 @@ export function FilterBottomSheet({
               </div>}
 
               <div className="space-y-1">
-                <span className="block text-xs font-medium text-zinc-400">
+                <span className="block text-xs font-medium text-[var(--text-secondary)]">
                   {i18n.t('filters.natureInherit')}
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-900 border border-zinc-800">
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
                   {[
                     { v: 0, l: '-' },
                     { v: 1, l: '♂' },
@@ -511,7 +500,7 @@ export function FilterBottomSheet({
                       type="button"
                       onClick={() => onChange({ ...filter, natureInheritance: opt.v })}
                       aria-pressed={filter.natureInheritance === opt.v}
-                      className="choice-button h-8 rounded-lg text-xs font-bold"
+                      className="choice-button min-h-11 rounded-lg text-xs font-bold"
                     >
                       {opt.l}
                     </button>
@@ -521,10 +510,9 @@ export function FilterBottomSheet({
             </div>
           )}
 
-          {/* Natures Multi-select */}
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-medium text-zinc-400">
+              <span className="text-xs font-medium text-[var(--text-secondary)]">
                 {i18n.t('filters.natures')}
               </span>
               {syncNature < 25 && (
@@ -535,13 +523,13 @@ export function FilterBottomSheet({
                     next[syncNature] = true;
                     onChange({ ...filter, natures: next });
                   }}
-                  className="h-7 px-2.5 rounded-lg bg-amber-500/15 border border-amber-500/40 text-[11px] font-semibold text-amber-300"
+                  className="h-8 px-2.5 rounded-lg bg-[var(--accent-soft)] border border-[var(--accent-border)] text-[11px] font-semibold text-[var(--accent-text)]"
                 >
                   {i18n.t('filters.matchSync')} ({i18n.getNatureName(syncNature)})
                 </button>
               )}
             </div>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-4 min-[390px]:grid-cols-5 gap-1">
               {Array.from({ length: 25 }, (_, idx) => {
                 const active = Boolean(filter.natures[idx]);
                 return (
@@ -550,7 +538,7 @@ export function FilterBottomSheet({
                     type="button"
                     onClick={() => toggleNature(idx)}
                     aria-pressed={active}
-                    className="choice-button h-8 px-2.5 rounded-lg text-xs font-medium transition"
+                    className="choice-chip min-h-11 rounded-md text-xs font-medium transition"
                   >
                     {i18n.getNatureName(idx)}
                   </button>
@@ -559,12 +547,11 @@ export function FilterBottomSheet({
             </div>
           </div>
 
-          {/* Hidden Power Multi-select */}
           <div className="space-y-1.5 pb-2">
-            <span className="block text-xs font-medium text-zinc-400">
+            <span className="block text-xs font-medium text-[var(--text-secondary)]">
               {i18n.t('filters.hiddenPower')}
             </span>
-            <div className="flex flex-wrap gap-1.5">
+            <div className="grid grid-cols-4 gap-1">
               {Array.from({ length: 16 }, (_, idx) => {
                 const active = Boolean(filter.hpTypes[idx]);
                 return (
@@ -573,7 +560,7 @@ export function FilterBottomSheet({
                     type="button"
                     onClick={() => toggleHp(idx)}
                     aria-pressed={active}
-                    className="choice-button h-8 px-2.5 rounded-lg text-xs font-medium transition"
+                    className="choice-chip min-h-11 rounded-md text-xs font-medium transition"
                   >
                     {i18n.getHpTypeName(idx)}
                   </button>
@@ -583,12 +570,11 @@ export function FilterBottomSheet({
           </div>
         </div>
 
-        {/* Sticky Footer */}
-        <div className="p-3 border-t border-zinc-800 bg-zinc-950 safe-pb shrink-0">
+        <div className="p-3 border-t border-[var(--border-subtle)] bg-[var(--bg-base)] safe-pb shrink-0">
           <button
             type="button"
             onClick={onClose}
-            className="w-full h-12 rounded-2xl bg-amber-500 text-zinc-950 font-bold text-sm active:scale-[0.99] transition"
+            className="ui-btn-primary w-full h-12 rounded-xl font-bold text-sm active:scale-[0.99] transition"
           >
             {i18n.t('filters.apply')}
           </button>

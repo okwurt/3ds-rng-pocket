@@ -179,7 +179,6 @@ export function WildPage() {
   const [rows, setRows] = useState<FrameRow[]>([]);
   const [truncated, setTruncated] = useState(false);
   const [selectedRow, setSelectedRow] = useState<FrameRow | null>(null);
-  const [paramsCollapsed, setParamsCollapsed] = useState(false);
   const [resultInfo, setResultInfo] = useState({ summary: '', filterCount: 0, ignored: false });
   const [searchNonce, setSearchNonce] = useState(0);
 
@@ -617,8 +616,7 @@ export function WildPage() {
 
   return (
     <>
-      <SearchWorkspace
-        collapsed={paramsCollapsed}
+      <SearchWorkspace title={i18n.t('nav.wild')} collapsible={rows.length > 0}
         results={
           <VirtualFrameList
             rows={rows}
@@ -628,11 +626,8 @@ export function WildPage() {
             onSelectRow={setSelectedRow}
             activeFiltersCount={resultInfo.filterCount}
             filtersIgnored={resultInfo.ignored}
-            paramsCollapsed={paramsCollapsed}
-            onToggleParamsCollapsed={() => setParamsCollapsed((v) => !v)}
             scrollNonce={searchNonce}
             contextSummary={resultInfo.summary}
-            splitView
           />
         }
         actions={
@@ -646,8 +641,8 @@ export function WildPage() {
           />
         }
       >
-      {/* Category & Location Card */}
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+      <div className="wild-params tool-section space-y-2.5">
+        <h1>{i18n.t('nav.wild')}</h1>
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
             <label className="block text-xs font-medium text-zinc-400">
@@ -659,7 +654,7 @@ export function WildPage() {
                 setCatIdx(Number(e.target.value));
                 setTmplIdx(0);
               }}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100"
+              className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100"
             >
               {WILD_CATS.map((c, idx) => (
                 <option key={c.text} value={idx}>
@@ -677,7 +672,7 @@ export function WildPage() {
               disabled={templates.length <= 1}
               value={tmplIdx}
               onChange={(e) => setTmplIdx(Number(e.target.value))}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100 disabled:opacity-50"
+              className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100 disabled:opacity-50"
             >
               {templates.map((t, idx) => (
                 <option key={`${t.species}-${idx}`} value={idx}>
@@ -688,7 +683,6 @@ export function WildPage() {
           </div>
         </div>
 
-        {/* Location Picker */}
         <div className="space-y-1">
           <label className="block text-xs font-medium text-zinc-400">
             {i18n.t('wild.location')}
@@ -696,7 +690,7 @@ export function WildPage() {
           <select
             value={locIdx}
             onChange={(e) => setLocIdx(Number(e.target.value))}
-            className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100"
+            className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100"
           >
             {locationEntries.map((entry, idx) => (
               <option key={`${entry.area.locationIdx}-${idx}`} value={idx}>
@@ -706,7 +700,6 @@ export function WildPage() {
           </select>
         </div>
 
-        {/* Species Slot / Caller Shortcut */}
         <div className="space-y-1">
           <label className="block text-xs font-medium text-zinc-400">
             {isSos ? i18n.t('wild.caller') : i18n.t('wild.species')}
@@ -714,7 +707,7 @@ export function WildPage() {
           <select
             value={targetSpeciesIdx}
             onChange={(e) => setTargetSpeciesIdx(Number(e.target.value))}
-            className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100"
+            className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-3 text-xs font-medium text-zinc-100"
           >
             <option value={0}>
               {isSos && distinctSpecies[0]
@@ -729,7 +722,6 @@ export function WildPage() {
           </select>
         </div>
 
-        {/* Lead Ability & Sync Nature */}
         <div className="grid grid-cols-2 gap-2">
           <div className="space-y-1">
             <label className="block text-xs font-medium text-zinc-400">
@@ -744,7 +736,7 @@ export function WildPage() {
                   setSyncNature(255);
                 }
               }}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100"
+              className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100"
             >
               {Array.from({ length: 11 }, (_, idx) => (
                 <option key={idx} value={idx}>
@@ -769,7 +761,7 @@ export function WildPage() {
                   setLeadAbility(0);
                 }
               }}
-              className="w-full h-11 rounded-xl bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100"
+              className="w-full h-11 rounded-lg bg-zinc-950 border border-zinc-800 px-2.5 text-xs font-medium text-zinc-100"
             >
               <option value={255}>—</option>
               {Array.from({ length: 25 }, (_, i) => (
@@ -781,9 +773,8 @@ export function WildPage() {
           </div>
         </div>
 
-        {/* Contextual Toggles (Night / SOS / Bubbling / Special Rate / Ambush Method) */}
         <div className="flex items-center gap-2 flex-wrap">
-          <label className="flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+          <label className="flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
             <input
               type="checkbox"
               checked={isNight}
@@ -795,7 +786,7 @@ export function WildPage() {
 
           {sosAvailable && (
             <label
-              className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+              className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
                 isSos
                   ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-semibold'
                   : 'bg-zinc-950 border-zinc-800 text-zinc-200'
@@ -813,7 +804,7 @@ export function WildPage() {
 
           {catIdx === 3 && !isSos && (
             <>
-              <label className="flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+              <label className="flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
                 <input
                   type="checkbox"
                   checked={bubbling}
@@ -822,7 +813,7 @@ export function WildPage() {
                 />
                 <span>{i18n.t('wild.bubbling')}</span>
               </label>
-              <label className="flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+              <label className="flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
                 <input
                   type="checkbox"
                   checked={fishyTimeline}
@@ -836,7 +827,7 @@ export function WildPage() {
         </div>
 
         {isSos && (
-          <div className="rounded-xl bg-zinc-950 border border-emerald-500/30 p-2.5 space-y-2.5">
+          <div className="rounded-lg bg-zinc-950 border border-emerald-500/30 p-2.5 space-y-2.5">
             <div className="grid grid-cols-2 gap-2">
               <div className="space-y-1">
                 <label className="block text-[11px] font-medium text-zinc-400">
@@ -845,7 +836,7 @@ export function WildPage() {
                 <select
                   value={sosAllyIdx}
                   onChange={(e) => setSosAllyIdx(Number(e.target.value))}
-                  className="w-full h-10 rounded-xl bg-zinc-900 border border-zinc-800 px-2 text-xs font-medium text-zinc-100"
+                  className="w-full h-10 rounded-lg bg-zinc-900 border border-zinc-800 px-2 text-xs font-medium text-zinc-100"
                 >
                   <option value={0}>
                     {distinctSosAllies.length === 0 ? '—' : `— (${i18n.t('filters.presetAny')})`}
@@ -865,7 +856,7 @@ export function WildPage() {
                 <select
                   value={sosWeather}
                   onChange={(e) => setSosWeather(Number(e.target.value) as SosWeather)}
-                  className="w-full h-10 rounded-xl bg-zinc-900 border border-zinc-800 px-2 text-xs font-medium text-zinc-100"
+                  className="w-full h-10 rounded-lg bg-zinc-900 border border-zinc-800 px-2 text-xs font-medium text-zinc-100"
                 >
                   <option value={0}>{i18n.t('wild.weatherNone')}</option>
                   <option value={1}>{i18n.t('wild.weatherRain')}</option>
@@ -883,7 +874,7 @@ export function WildPage() {
                 max={255}
                 onChange={setSosChainLength}
               />
-              <NumberStepper
+              <NumberStepper controls={false}
                 label={i18n.t('wild.sosFrame')}
                 value={sosFrame}
                 min={0}
@@ -922,7 +913,7 @@ export function WildPage() {
         )}
 
         {!isSos && catIdx === 4 && activeLocEntry.kind === 'misc' && activeLocEntry.area.delayType1 === 1 && (
-          <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+          <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-zinc-950 border border-zinc-800">
             {[
               { v: 0, l: i18n.t('wild.methodSimple') },
               { v: 1, l: i18n.t('wild.methodStep') },
@@ -942,7 +933,7 @@ export function WildPage() {
         )}
 
         {!isSos && catIdx === 3 && (mode === 'normal' || (fishyTimeline && mode === 'timeline')) && (
-          <label className="flex items-center justify-between px-3 h-9 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+          <label className="flex items-center justify-between px-3 h-9 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
             <span>{i18n.t('wild.overview')}</span>
             <input
               type="checkbox"
@@ -954,8 +945,7 @@ export function WildPage() {
         )}
       </div>
 
-      {/* Search Mode & Parameters */}
-      <div className="rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5">
+      <div className="tool-section space-y-2.5">
         <div className="flex items-center justify-between gap-2">
           <span className="text-xs font-bold text-zinc-400 uppercase tracking-wide">
             {i18n.t('search.rngInfo')}
@@ -969,7 +959,7 @@ export function WildPage() {
                   fresh.baseStats = filter.baseStats;
                   setFilter(fresh);
                 }}
-                className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
+                className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-zinc-300 flex items-center gap-1 active:scale-95 transition"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>{i18n.t('search.resetFilters')}</span>
@@ -1004,7 +994,7 @@ export function WildPage() {
                   setDelayFrames(activeTemplate.delay);
                 }
               }}
-              className="h-8 px-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
+              className="h-8 px-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-[11px] font-medium text-amber-300 flex items-center gap-1 active:scale-95 transition"
               title={i18n.t('search.resetRng')}
             >
               <Settings2 className="w-3.5 h-3.5" />
@@ -1013,7 +1003,7 @@ export function WildPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-950 border border-zinc-800">
+        <div className="encounter-modes">
           {(
             [
               { id: 'normal', label: i18n.t('search.modeNormal') },
@@ -1033,8 +1023,8 @@ export function WildPage() {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 gap-2">
-          <NumberStepper
+        <div className="frame-range">
+          <NumberStepper controls={false}
             label={
               mode === 'timeline'
                 ? i18n.t('search.startingFrame')
@@ -1048,14 +1038,14 @@ export function WildPage() {
             }}
           />
           {mode === 'normal' ? (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.endFrame')}
               value={endFrame}
               min={startFrame}
               onChange={setEndFrame}
             />
           ) : mode === 'timeline' ? (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.timeSpan')}
               value={timeSpanSec}
               min={1}
@@ -1063,23 +1053,22 @@ export function WildPage() {
               onChange={setTimeSpanSec}
             />
           ) : (
-            <NumberStepper
+            <NumberStepper controls={false}
               label={i18n.t('search.targetFrame')}
               value={targetFrame}
               min={100}
               onChange={setTargetFrame}
             />
           )}
+          {(mode === 'normal' || mode === 'timeline') && (
+            <NumberStepper controls={false}
+              label={i18n.t('search.targetFrame')}
+              value={targetFrame}
+              min={0}
+              onChange={setTargetFrame}
+            />
+          )}
         </div>
-
-        {(mode === 'normal' || mode === 'timeline') && (
-          <NumberStepper
-            label={i18n.t('search.targetFrame')}
-            value={targetFrame}
-            min={0}
-            onChange={setTargetFrame}
-          />
-        )}
 
         <div className="grid grid-cols-2 gap-2">
           <NumberStepper
@@ -1119,9 +1108,9 @@ export function WildPage() {
           )}
         </div>
 
-        <div className="flex items-center gap-2 flex-wrap">
+        <div className="encounter-checks">
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
+            className={`flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 ${
               mode === 'timeline' ? 'opacity-60' : ''
             }`}
           >
@@ -1135,7 +1124,7 @@ export function WildPage() {
             <span>{i18n.t('search.considerDelay')}</span>
           </label>
           {!isSos && (
-            <label className="flex items-center gap-2 px-3 h-10 rounded-xl bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
+            <label className="flex items-center gap-2 px-3 h-10 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200">
               <input
                 type="checkbox"
                 checked={raining}
@@ -1147,7 +1136,7 @@ export function WildPage() {
           )}
           {mode === 'normal' && (
             <label
-              className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+              className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
                 (npcCount === 0 ? filter.blinkOnly : filter.safeOnly)
                   ? 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-medium'
                   : 'bg-zinc-950 border-zinc-800 text-zinc-200'
@@ -1171,7 +1160,7 @@ export function WildPage() {
             </label>
           )}
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+            className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
               filter.shinyOnly
                 ? 'bg-amber-500/15 border-amber-500/50 text-amber-200 font-medium'
                 : 'bg-zinc-950 border-zinc-800 text-zinc-200'
@@ -1192,7 +1181,7 @@ export function WildPage() {
             <span>{i18n.t('search.shinyOnly')}</span>
           </label>
           <label
-            className={`flex items-center gap-2 px-3 h-10 rounded-xl border text-xs transition ${
+            className={`flex items-center gap-2 px-3 h-10 rounded-lg border text-xs transition ${
               filter.skip
                 ? 'bg-zinc-800 border-zinc-600 text-zinc-100 font-medium'
                 : 'bg-zinc-950 border-zinc-800 text-zinc-400'
@@ -1211,7 +1200,7 @@ export function WildPage() {
 
 
       {error && (
-        <div className="rounded-xl bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
+        <div className="rounded-lg bg-rose-500/15 border border-rose-500/40 p-3 text-xs text-rose-200">
           {error}
         </div>
       )}

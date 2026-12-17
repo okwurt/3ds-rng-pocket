@@ -1,9 +1,10 @@
 import { aroundTargetRange6 } from './searchOptions6';
-import { Clock, Crosshair, Settings2 } from 'lucide-react';
+import { Clock, Crosshair, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { countActiveFilters, FilterBottomSheet } from '../../components/filters/FilterBottomSheet';
-import { FrameIvValues, FrameShinyBadge, FrameSyncBadge } from '../../components/results/FrameValues';
-import { convertToTimeStr } from '../../engine/core/pokemonMath';
+import { FrameShinyBadge } from '../../components/results/FrameValues';
+import { EncounterRow } from '../../components/results/EncounterRow';
+import { convertToTimeStr, getStats } from '../../engine/core/pokemonMath';
 import { SearchWorkspace } from '../../components/layout/SearchWorkspace';
 import { SearchActionBar } from '../../components/results/SearchActionBar';
 import { getPersonalEntry6 } from '../../data/personalTable6';
@@ -19,7 +20,7 @@ import { useApp } from '../../store/AppContext';
 import { useSearchWorker } from '../../workers/useSearchWorker';
 import { fieldClass, labelClass, NumberField } from './fields';
 import { Check6 } from './ToolFields6';
-import { CopyResultValue, Details6, PokemonDetailCard6, Results6, rowButtonClass, StatValues6, type Results6Data } from './Results6';
+import { CopyResultValue, Details6, PokemonDetailCard6, Results6, type Results6Data } from './Results6';
 
 const personalData6 = { speciesCount: 721, getEntry: getPersonalEntry6 };
 const genderRatios = [
@@ -28,7 +29,7 @@ const genderRatios = [
   { value: 225, text: '♂ 1 : 7 ♀' }, { value: 0, text: '♂' }, { value: 254, text: '♀' },
   { value: 255, text: '—' },
 ];
-const rngCardClass = 'rounded-2xl bg-zinc-900/90 border border-zinc-800 p-3 space-y-2.5';
+
 
 type SearchMode6 = 'normal' | 'timeline' | 'aroundTarget';
 
@@ -162,53 +163,37 @@ function StationaryWorkspace({ profile, session, updateSession, game, setTranspo
   }
 
   return <>
-    <SearchWorkspace collapsible={!!result}
+    <SearchWorkspace title={t('nav.stationary')} collapsible={!!result}
       actions={<SearchActionBar activeFilters={activeFilters} onOpenFilters={() => setFiltersOpen(true)}
         isRunning={worker.isRunning} progress={worker.progress} onSearch={() => void search()} onAbort={worker.abort} />}
-      results={<Results6 result={result} error={validationError ? t(validationError) : worker.error ? t('misc.searchError') : null}
+      results={<Results6 layout="stationary6" result={result} error={validationError ? t(validationError) : worker.error ? t('misc.searchError') : null}
         headerExtra={preset.species > 0 && (
           <button type="button" aria-pressed={showStats} onClick={() => setShowStats(value => !value)}
-            className={`min-h-10 rounded-xl border px-2.5 text-xs font-semibold transition ${showStats
-              ? 'border-sky-500/60 bg-sky-500/15 text-sky-300'
-              : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-zinc-500'}`}>
+            className={`h-10 rounded-lg border px-2.5 text-xs font-semibold transition ${showStats
+              ? 'border-sky-400/60 bg-sky-500/20 text-sky-200'
+              : 'ui-btn-secondary'}`}>
             {t('search.showStats')}
           </button>
         )}
-        renderRow={row => {
-          const abLabel = row.ability === 3 ? 'HA' : row.ability > 0 ? String(row.ability) : '-';
-          const genderLabel = ['-', '♂', '♀'][row.gender] ?? '-';
-          const genderTone = row.gender === 1 ? 'text-sky-400' : row.gender === 2 ? 'text-pink-400' : 'text-zinc-400';
-          return <button type="button" className={rowButtonClass} onClick={() => setSelected(row)}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-sm">
-                <span className="font-mono font-bold text-amber-300">#{row.frame}</span>
-                {row.species > 0 && <span className="font-semibold text-zinc-100">{i18n.getSpeciesName(row.species)}</span>}
-                <span className="text-xs text-zinc-200">{i18n.getNatureName(row.nature)}</span>
-                {row.synchronize && <FrameSyncBadge synced />}
-                {row.shiny && <FrameShinyBadge square={row.squareShiny} />}
-              </span>
-              <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-zinc-300">
-                <span>Ab {abLabel}</span>
-                <span className={`font-bold ${genderTone}`}>{genderLabel}</span>
-              </span>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              {showStats && row.species > 0 && row.level > 0
-                ? <StatValues6 ivs={row.ivs} nature={row.nature} level={row.level} species={row.species} forme={row.forme} />
-                : <FrameIvValues ivs={row.ivs} />}
-              <span className="shrink-0 text-[11px] font-medium text-zinc-400">
-                {t('search.hpShort')} {i18n.getHpTypeName(row.hiddenPower)}
-              </span>
-            </div>
-            <div className="flex items-center justify-between text-[11px] font-mono text-zinc-400 tabular-nums">
-              <span>{convertToTimeStr(row.elapsedFrames / 60)} ({row.shift >= 0 ? '+' : ''}{row.shift}F)</span>
-              <span>Delay +{row.delay}F</span>
-            </div>
-          </button>;
-        }} />}>
-      {/* Card 1: Encounter Settings */}
-      <section className={rngCardClass}>
-        <h1 className="text-base font-bold">{t('nav.stationary')}</h1>
+        renderRow={row => (
+          <EncounterRow gen6 result={row} frame={row.frame} elapsed={row.elapsedFrames} shift={row.shift}
+            delay={row.delay} onSelect={() => setSelected(row)}
+            stats={showStats && row.species > 0 && row.level > 0
+              ? getStats(row.ivs, row.nature, row.level, getPersonalEntry6(row.species, row.forme).stats)
+              : null} />
+        )} />}>
+      <section className="space-y-2.5">
+        <div className="encounter-title">
+          <h1>{t('nav.stationary')}</h1>
+          <button type="button" onClick={() => {
+            updateSession({ startFrame: 0, endFrame: 50000, targetFrame: 5000 });
+            setConsiderDelay(true);
+            setOptions(current => ({ ...current, delay: preset.delay }));
+          }} className="ui-btn-secondary flex h-9 items-center gap-1 rounded-lg px-2.5 text-[11px] font-medium text-[var(--accent-text)] active:scale-95 transition">
+            <RotateCcw className="size-3.5" aria-hidden="true" />
+            <span>{t('search.resetRng')}</span>
+          </button>
+        </div>
         <label className={labelClass}><span>{t('profiles.version')}</span>
           <select aria-label={t('profiles.version')} className={fieldClass} value={game} onChange={event => setTransporter(event.target.value === 'VC')}>
             <option value={profile.gameVersion}>{t(`gen6.gameNames.${profile.gameVersion}`)}</option>
@@ -275,8 +260,8 @@ function StationaryWorkspace({ profile, session, updateSession, game, setTranspo
             change={forceShiny => setOptions({ ...options, forceShiny })} />}
           {timelineAvailable && onOpenTimeline && (
             <button type="button" onClick={onOpenTimeline}
-              className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-zinc-700 bg-zinc-950 px-3 text-xs font-semibold text-zinc-200 hover:border-amber-500/60 active:scale-95 transition">
-              <Clock size={14} className={compatible ? 'text-emerald-400' : 'text-amber-400'} aria-hidden="true" />
+              className="ui-btn-secondary inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-xs font-semibold active:scale-95 transition">
+              <Clock size={14} className={compatible ? 'text-emerald-400' : 'text-[var(--accent)]'} aria-hidden="true" />
               <span>{t('gen6.tinyTimelineTool')}</span>
               {compatible && <span className="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300">✓</span>}
             </button>
@@ -284,7 +269,7 @@ function StationaryWorkspace({ profile, session, updateSession, game, setTranspo
         </div>
 
         {preset.conceptual && (
-          <div className="space-y-2 border-t border-zinc-800 pt-2">
+          <div className="space-y-2 border-t border-[var(--border-subtle)] pt-2">
             <div className="grid grid-cols-2 gap-2">
               <label className={labelClass}><span>{t('gen6.genderRatio')}</span>
                 <select aria-label={t('gen6.genderRatio')} className={fieldClass} value={options.genderRatio}
@@ -310,21 +295,8 @@ function StationaryWorkspace({ profile, session, updateSession, game, setTranspo
         )}
       </section>
 
-      {/* Card 2: RNG INFO (Always open, matching Gen 7) */}
-      <section className={rngCardClass}>
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-xs font-bold uppercase tracking-wide text-zinc-400">{t('search.rngInfo')}</span>
-          <button type="button" onClick={() => {
-            updateSession({ startFrame: 0, endFrame: 50000, targetFrame: 5000 });
-            setConsiderDelay(true);
-            setOptions(current => ({ ...current, delay: preset.delay }));
-          }} className="flex h-8 items-center gap-1 rounded-xl border border-zinc-800 bg-zinc-950 px-2.5 text-[11px] font-medium text-amber-300 active:scale-95 transition">
-            <Settings2 className="size-3.5" aria-hidden="true" />
-            <span>{t('search.resetRng')}</span>
-          </button>
-        </div>
-
-        <div className="grid grid-cols-3 gap-1 rounded-xl border border-zinc-800 bg-zinc-950 p-1">
+      <section className="space-y-2.5">
+        <div className="encounter-modes">
           {([
             { id: 'normal', label: t('search.modeNormal'), disabled: false },
             { id: 'timeline', label: t('search.modeTimeline'), disabled: !timelineAvailable },
@@ -332,44 +304,41 @@ function StationaryWorkspace({ profile, session, updateSession, game, setTranspo
           ] as const).map(item => (
             <button key={item.id} type="button" disabled={item.disabled} aria-pressed={effectiveMode === item.id}
               onClick={() => setMode(item.id)}
-              className="choice-button min-h-10 rounded-lg px-1.5 text-[11px] font-semibold transition disabled:opacity-40">
+              className="choice-button min-h-11 rounded-lg px-1.5 text-[11px] font-semibold transition disabled:opacity-40">
               {item.label}
             </button>
           ))}
         </div>
 
         {effectiveMode === 'timeline' && !compatible && (
-          <div className="space-y-2 rounded-xl border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-200">
+          <div className="space-y-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-200">
             <p>{t('gen6.timelineNeedsSetup')}</p>
           </div>
         )}
 
         {effectiveMode === 'aroundTarget' ? (
           <div className="space-y-1.5">
-            <NumberField label={t('search.targetFrame')} value={session.targetFrame} min={0}
+            <NumberField controls={false} label={t('search.targetFrame')} value={session.targetFrame} min={0}
               onChange={targetFrame => updateSession({ targetFrame })} />
             <p className="text-[11px] font-mono text-zinc-400">
               #{aroundTargetRange6(session.targetFrame).minFrame} – #{aroundTargetRange6(session.targetFrame).maxFrame}
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 gap-2">
-            <NumberField label={t('search.startFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
-            <NumberField label={t('search.endFrame')} value={session.endFrame} onChange={endFrame => updateSession({ endFrame })} />
+          <div className="frame-range">
+            <NumberField controls={false} label={t('search.startFrame')} value={session.startFrame} onChange={startFrame => updateSession({ startFrame })} />
+            <NumberField controls={false} label={t('search.endFrame')} value={session.endFrame} onChange={endFrame => updateSession({ endFrame })} />
+            <NumberField controls={false} label={t('search.targetFrame')} value={session.targetFrame} onChange={targetFrame => updateSession({ targetFrame })} />
           </div>
         )}
 
         <div className="grid grid-cols-2 gap-2 items-end">
-          {effectiveMode !== 'aroundTarget' && (
-            <NumberField label={t('search.targetFrame')} value={session.targetFrame} onChange={targetFrame => updateSession({ targetFrame })} />
-          )}
           {considerDelay && (
             <NumberField label={t('gen6.delay')} value={options.delay} max={4000}
               onChange={delay => setOptions({ ...options, delay })} />
           )}
+          <Check6 label={t('search.considerDelay')} value={considerDelay} change={setConsiderDelay} />
         </div>
-
-        <Check6 label={t('search.considerDelay')} value={considerDelay} change={setConsiderDelay} />
       </section>
     </SearchWorkspace>
 
@@ -401,12 +370,12 @@ function StationaryWorkspace({ profile, session, updateSession, game, setTranspo
         />
         <div className="grid grid-cols-2 gap-2 pt-1">
           <button type="button"
-            className="h-10 rounded-xl border border-sky-500/40 bg-sky-500/15 px-3 text-xs font-semibold text-sky-200 active:scale-95 transition"
+            className="h-11 rounded-lg border border-sky-500/40 bg-sky-500/15 px-3 text-xs font-semibold text-sky-200 active:scale-95 transition"
             onClick={() => { updateSession({ targetFrame: selected.frame }); setSelected(null); }}>
             {t('search.setAsTarget')}
           </button>
           <button type="button"
-            className="flex h-10 items-center justify-center gap-1.5 rounded-xl bg-amber-500 px-3 text-xs font-bold text-zinc-950 active:scale-95 transition"
+            className="ui-btn-primary flex h-11 items-center justify-center gap-1.5 rounded-lg px-3 text-xs font-bold active:scale-95 transition"
             onClick={() => {
               const target = selected.frame;
               updateSession({ targetFrame: target });

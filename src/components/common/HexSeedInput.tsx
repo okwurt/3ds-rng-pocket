@@ -7,13 +7,24 @@ interface HexSeedInputProps {
   value: string;
   onChange?: (hex: string) => void;
   label?: string;
+  inputId?: string;
+  ariaLabel?: string;
   onDraftChange?: (hex: string) => void;
   clipboard?: boolean;
 }
 
-export function HexSeedInput({ value, onChange, label, onDraftChange, clipboard = true }: HexSeedInputProps) {
+export function HexSeedInput({
+  value,
+  onChange,
+  label,
+  inputId,
+  ariaLabel,
+  onDraftChange,
+  clipboard = true,
+}: HexSeedInputProps) {
   const { i18n } = useApp();
-  const id = useId();
+  const generatedId = useId();
+  const id = inputId ?? generatedId;
   const [draft, setDraft] = useState(value);
   const [focused, setFocused] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -74,7 +85,7 @@ export function HexSeedInput({ value, onChange, label, onDraftChange, clipboard 
           spellCheck={false}
           autoCapitalize="characters"
           autoComplete="off"
-          aria-label={label ?? 'Hex Seed'}
+          aria-label={ariaLabel ?? label ?? 'Hex Seed'}
           onFocus={() => setFocused(true)}
           onBlur={() => {
             setFocused(false);
@@ -103,7 +114,7 @@ export function HexSeedInput({ value, onChange, label, onDraftChange, clipboard 
           placeholder="00000000"
           className={`flex-1 min-w-0 min-h-11 rounded-xl bg-zinc-900 border px-3.5 font-mono text-base tracking-widest tabular-nums focus:outline-none focus:ring-2 ${
             valid
-              ? 'border-zinc-700 text-amber-300 focus:ring-amber-500/40 focus:border-amber-500'
+              ? 'border-zinc-700 text-[var(--accent-text)] focus:ring-[var(--accent-soft)] focus:border-[var(--accent)]'
               : 'border-rose-500/70 text-rose-300 focus:ring-rose-500/40'
           }`}
         />

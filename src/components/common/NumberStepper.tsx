@@ -9,6 +9,7 @@ interface NumberStepperProps {
   min?: number;
   max?: number;
   step?: number;
+  controls?: boolean;
   disabled?: boolean;
 }
 
@@ -19,6 +20,7 @@ export function NumberStepper({
   min = 0,
   max = 1_000_000_000,
   step = 1,
+  controls = true,
   disabled = false,
 }: NumberStepperProps) {
   const { i18n } = useApp();
@@ -52,9 +54,9 @@ export function NumberStepper({
 
   return (
     <div className="space-y-1 min-w-0">
-      {label && <label htmlFor={inputId} className="block text-xs font-medium text-zinc-400 truncate">{label}</label>}
-      <div className="flex items-center rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden h-[46px]">
-        <button
+      {label && <label htmlFor={inputId} className="block text-xs font-medium text-[var(--text-secondary)] truncate">{label}</label>}
+      <div className="number-control flex items-center rounded-lg bg-[var(--bg-base)] border border-[var(--border-control)] divide-x divide-[var(--border-subtle)] focus-within:border-[var(--accent)] overflow-hidden h-11">
+        {controls && <button
           type="button"
           disabled={disabled || value <= min}
           onClick={() => {
@@ -62,13 +64,14 @@ export function NumberStepper({
             onChange(next);
             setDraft(String(next));
           }}
-          className="w-11 h-full flex items-center justify-center text-zinc-300 hover:bg-zinc-800 disabled:opacity-35 active:bg-zinc-700 transition shrink-0"
+          className="w-11 h-full flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] disabled:opacity-35 active:bg-[var(--bg-surface)] transition shrink-0"
           aria-label={i18n.t('app.decrease')}
         >
           <Minus className="w-4 h-4" />
-        </button>
+        </button>}
         <input
           id={inputId}
+          data-long={!controls && draft.length >= 9 ? true : undefined}
           type="text"
           inputMode={min < 0 ? 'text' : 'numeric'}
           pattern={min < 0 ? '-?[0-9]*' : '[0-9]*'}
@@ -97,9 +100,9 @@ export function NumberStepper({
               }
             }
           }}
-          className="w-full h-full min-w-0 bg-transparent px-1 text-center font-mono text-sm font-semibold tabular-nums text-zinc-100 focus:outline-none disabled:opacity-50"
+          className="w-full h-full min-w-0 bg-transparent px-1 text-center font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)] focus:outline-none disabled:opacity-50"
         />
-        <button
+        {controls && <button
           type="button"
           disabled={disabled || value >= max}
           onClick={() => {
@@ -107,11 +110,11 @@ export function NumberStepper({
             onChange(next);
             setDraft(String(next));
           }}
-          className="w-11 h-full flex items-center justify-center text-zinc-300 hover:bg-zinc-800 disabled:opacity-35 active:bg-zinc-700 transition shrink-0"
+          className="w-11 h-full flex items-center justify-center text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] disabled:opacity-35 active:bg-[var(--bg-surface)] transition shrink-0"
           aria-label={i18n.t('app.increase')}
         >
           <Plus className="w-4 h-4" />
-        </button>
+        </button>}
       </div>
     </div>
   );

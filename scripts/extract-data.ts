@@ -1,3 +1,5 @@
+// Optional dev script to regenerate static data tables from a local copy of
+// 3DSRNGTool placed in `_reference/`. Not used during normal app builds.
 import fs from 'node:fs';
 import path from 'node:path';
 
