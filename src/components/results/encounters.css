@@ -107,7 +107,7 @@
     min-height: 0;
     overflow-y: auto;
   }
-  .encounter-workspace .encounter-row { padding: 8px 12px; }
+  .encounter-workspace .encounter-row { padding: var(--pad-cell-y) var(--pad-cell-x); }
   .encounter-values[data-stats] { width: 70%; gap: 4px; font-size: 13px; text-align: center; }
   .encounter-identity > :last-child { font-size: 15px; line-height: 1; }
   .encounter-timing { font-size: 12px; }
@@ -190,14 +190,14 @@
   .mobile-results-title { display: none; }
   .app-shell > main:has(.encounter-workspace:not(.gen6-inactive *)) { padding: 0; }
   .search-workspace.encounter-workspace {
-    grid-template-columns: clamp(290px, 25.5vw, 350px) minmax(0, 1fr);
+    grid-template-columns: var(--col-params) minmax(0, 1fr);
     gap: 0;
   }
 
   .encounter-workspace :is(.workspace-params, .workspace-actions) {
     background: var(--bg-rail);
     border-right: 1px solid var(--border-control);
-    padding: 6px 12px;
+    padding: var(--pad-panel);
   }
 
   .encounter-workspace .workspace-actions { padding-block: 0; border-top: 1px solid var(--border-subtle); }
@@ -241,7 +241,7 @@
     text-align: center;
     min-height: 44px;
     gap: 2px;
-    padding: 4px 8px;
+    padding: var(--pad-cell-y) var(--pad-cell-x);
     font-size: clamp(11px, 1.55cqw, 14px);
     overflow-wrap: anywhere;
   }
@@ -333,8 +333,8 @@ button.id-row:hover, .tool-result:hover { background: var(--bg-elevated); }
   .id-grid b { text-align: left; }
   .id-dial { justify-content: center; }
   .encounter-workspace .workspace-results > .scroll-mt-16:has(.id-results) { padding: 8px; }
-  .encounter-workspace .workspace-results > .tool-section { padding: 16px; }
-  .encounter-workspace:has(.tool-section) { grid-template-columns: clamp(320px, 29vw, 390px) minmax(0, 1fr); }
-  .encounter-workspace:has(.tool-section) .workspace-params { padding: 14px; }
-  .encounter-workspace:has(.wild-params) { grid-template-columns: clamp(290px, 26vw, 360px) minmax(0, 1fr); }
+  .encounter-workspace .workspace-results > .tool-section { padding: var(--pad-panel); }
+  .encounter-workspace:has(.tool-section) { grid-template-columns: var(--col-params) minmax(0, 1fr); }
+  .encounter-workspace:has(.tool-section) .workspace-params { padding: var(--pad-panel); }
+  .encounter-workspace:has(.wild-params) { grid-template-columns: var(--col-params) minmax(0, 1fr); }
 }

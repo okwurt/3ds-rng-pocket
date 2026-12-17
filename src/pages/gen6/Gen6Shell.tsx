@@ -103,7 +103,7 @@ export default function Gen6Shell() {
       openProfiles={() => selectSection('profiles')} openSeed={() => { selectSection6('seed', 'mt'); }} />
     {(profileSaveFailed || sessionSaveFailed) &&
       <p role="alert" className="px-3 py-1 text-xs text-rose-300">{i18n.t('gen6.storageError')}</p>}
-    <main ref={mainRef} className="flex-1 w-full max-w-xl mx-auto px-3 pt-3">
+    <main ref={mainRef} className="flex-1 w-full max-w-xl mx-auto px-3 pt-3 pb-20 lg:pb-6">
       {secondary && <div className="mb-3 lg:hidden"><SectionNavigation active={tab} select={selectSection} secondary /></div>}
       {tab === 'seed' && <div className="gen6-seed-view"><div className="section-tabs mb-2">{(['mt','timeline','finder','seedrun'] as const).map(mode => <button key={mode} className="choice-button min-h-10 rounded-xl px-1 text-xs font-semibold" aria-pressed={mode === seedMode} onClick={() => selectSection6('seed', mode)}>{mode === 'mt' ? 'Seed MT' : mode === 'finder' ? 'MT Seed Finder' : mode === 'seedrun' ? 'Seed Run' : 'TinyMT Timeline'}</button>)}</div>
         {seedMode === 'mt' ? <Seed6Page session={session} updateSession={updateSession} onStationary={() => selectSection6('stationary')} onOpenScan={() => setScan6(true)} /> : seedMode === 'finder' ? <Finder6Page seed={session.initialSeedHex} apply={initialSeedHex=>{updateSession({initialSeedHex});selectSection6('seed', 'mt');}}/> : seedMode === 'seedrun' ? <SeedRun6Page session={session} updateSession={updateSession} /> : <Timeline6Page key={profileScope} game={profile.gameVersion} saved={session.timeline} onSave={timeline=>updateSession({timeline})} onOpenScan={() => setScan6(true)}/>}</div>}

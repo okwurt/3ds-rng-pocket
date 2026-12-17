@@ -44,10 +44,10 @@ export function HomeMenuPage() {
           </div>
         </div>
         <div className="door-grid">
-          <GenerationDoor generation="gen7" doorClass="door-gen7" versions={['US', 'UM', 'S', 'M']} descKey="home.gen7Desc" />
-          <GenerationDoor generation="gen6" doorClass="door-gen6" versions={['X', 'Y', 'OR', 'AS']} descKey="home.gen6Desc" />
           <Gen3Door />
           <DsDoor />
+          <GenerationDoor generation="gen6" doorClass="door-gen6" versions={['X', 'Y', 'OR', 'AS']} descKey="home.gen6Desc" />
+          <GenerationDoor generation="gen7" doorClass="door-gen7" versions={['US', 'UM', 'S', 'M']} descKey="home.gen7Desc" />
         </div>
       </main>
       <footer className="pb-6 text-xs text-[var(--text-secondary)]">{i18n.t('home.credits')}</footer>
@@ -115,6 +115,7 @@ function Gen3Door() {
       doorClass="door-gen3"
       title={title}
       games={i18n.t('home.gen3Games')}
+      desc={i18n.t('home.gen3Desc')}
       label={`${title} — ${i18n.t('home.openGen')}`}
       onOpen={() => setActiveGen('gen3')}
       pills={GEN3_GAMES.map(game => (
@@ -134,6 +135,7 @@ function DsDoor() {
       doorClass="door-ds"
       title={title}
       games={i18n.t('home.dsGames')}
+      desc={i18n.t('home.dsDesc')}
       label={`${title} — ${i18n.t('home.openGen')}`}
       onOpen={() => setActiveGen('ds')}
       pills={<>

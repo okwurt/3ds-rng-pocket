@@ -85,9 +85,11 @@
   "home": {
     "dsTitle": "Generation 4 / 5",
     "dsGames": "Diamond, Pearl, Platinum, HeartGold, SoulSilver, Black and White",
+    "dsDesc": "Seed to Time, Stationary, Wild, Egg, Roamers, Entralink, and ID RNG.",
     "dsGen4Note": "Gen 4 + Gen 5",
     "gen3Title": "Generation 3",
     "gen3Games": "Ruby, Sapphire, Emerald, FireRed and LeafGreen",
+    "gen3Desc": "LCRNG, Searcher, Initial Seed, Seed Assistant, IVs to PID, Stationary, Wild, Egg, and ID RNG.",
     "tagline": "Find your target frame while playing on your Nintendo 3DS.",
     "chooseGen": "Choose a generation",
     "gen7Title": "Generation 7",

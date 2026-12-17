@@ -85,9 +85,11 @@
   "home": {
     "dsTitle": "Generazione 4 / 5",
     "dsGames": "Diamante, Perla, Platino, HeartGold, SoulSilver, Nero e Bianco",
+    "dsDesc": "Seed to Time, Stationary, Wild, Egg, Roamers, Entralink e ID RNG.",
     "dsGen4Note": "Gen 4 + Gen 5",
     "gen3Title": "Generazione 3",
     "gen3Games": "Rubino, Zaffiro, Smeraldo, Rosso Fuoco e Verde Foglia",
+    "gen3Desc": "LCRNG, Searcher, Initial Seed, Seed Assistant, IVs to PID, Stationary, Wild, Egg e ID RNG.",
     "tagline": "Trova il frame bersaglio mentre giochi sul tuo Nintendo 3DS.",
     "chooseGen": "Scegli la generazione",
     "gen7Title": "Generazione 7",

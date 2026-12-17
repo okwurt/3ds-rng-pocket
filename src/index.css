@@ -201,6 +201,16 @@
   :root {
     color-scheme: dark;
     --header-height: 3.5rem;
+    /* Spacing scale: one set of tokens drives page, panel, gap and cell
+       spacing across every shell and workbench. Dense by design. */
+    --pad-page-x: 1.5rem;
+    --pad-page-y: 1rem;
+    --pad-panel: 0.75rem;
+    --gap-section: 0.75rem;
+    --gap-col: 1.5rem;
+    --pad-cell-y: 0.5rem;
+    --pad-cell-x: 0.75rem;
+    --col-params: clamp(360px, 30vw, 600px);
     /* Bench Instrument graphite system */
     --bg-deep: #0b0f14;
     --bg-base: #0b0f14;
@@ -302,18 +312,24 @@ input[type='number'] {
   }
 
   .app-shell:has(.search-workspace:not(.gen6-inactive *), .seed-workspace) > main {
-    max-width: 1440px;
+    max-width: none;
     min-height: 0;
     overflow: hidden;
-    padding: 1rem 1.5rem;
+    padding: var(--pad-page-y) var(--pad-page-x);
+    /* Flex column so in-main siblings (e.g. the DS Gen 4/5 seg-strip) take
+       their share first and the workspace flexes into what remains, instead
+       of height:100% overflowing main by the sibling's height. */
+    display: flex;
+    flex-direction: column;
   }
 
   .search-workspace {
-    height: 100%;
+    flex: 1 1 auto;
+    min-height: 0;
     display: grid;
-    grid-template-columns: clamp(380px, 32%, 440px) minmax(0, 1fr);
+    grid-template-columns: var(--col-params) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
-    gap: 0.5rem 1.5rem;
+    gap: var(--gap-section) var(--gap-col);
     padding: 0;
   }
 
@@ -331,14 +347,14 @@ input[type='number'] {
 
 @media (min-width: 64rem) {
   .app-shell:has(.tool-workspace, .karp-workspace) > main {
-    max-width: 1440px;
-    padding: 1rem 1.5rem;
+    max-width: none;
+    padding: var(--pad-page-y) var(--pad-page-x);
   }
   .tool-workspace, .karp-workspace {
     display: grid;
-    grid-template-columns: clamp(380px, 32%, 440px) minmax(0, 1fr);
+    grid-template-columns: var(--col-params) minmax(0, 1fr);
     align-items: start;
-    gap: 1.5rem;
+    gap: var(--gap-col);
   }
   .tool-pane { display: flex; flex-direction: column; gap: .75rem; min-width: 0; }
   .seed-workspace {
@@ -390,16 +406,23 @@ input[type='number'] {
 @media (min-width: 64rem) {
   .app-shell { --header-height: 3.875rem; }
 
+  /* Every shell's main spans the full viewport on desktop with the shared
+     page padding; workspace-specific rules above add height/overflow. */
+  .app-shell > main {
+    max-width: none;
+    padding: var(--pad-page-y) var(--pad-page-x);
+  }
+
   .top-bar {
-    max-width: 1440px;
-    padding-inline: 1rem;
+    max-width: none;
+    padding-inline: var(--pad-page-x);
     gap: clamp(.5rem, 1vw, 1rem);
   }
 
   .header-popover {
     width: 24rem;
     padding-inline: 0;
-    margin-inline: auto max(1rem, calc((100vw - 1440px) / 2 + 1rem));
+    margin-inline: auto var(--pad-page-x);
   }
 }
 
@@ -425,7 +448,7 @@ input[type='number'] {
   background: var(--bg-surface);
   border: 1px solid var(--border-control);
   border-radius: 4px;
-  padding: 12px;
+  padding: var(--pad-panel);
 }
 .tool-section + .tool-section {
   border-top: 1px solid var(--border-control);
@@ -475,18 +498,18 @@ input[type='number'] {
 }
 .profile-row:has([aria-pressed=true]) { border-left-color: var(--accent); }
 .profile-row button { min-height: 44px; }
-.profile-editor, .profile-settings { padding-block: 12px; }
+.profile-editor, .profile-settings { padding-block: var(--pad-panel); }
 @media (min-width: 64rem) {
   .app-shell:has(.seed-workspace) > main { padding: 0; }
   .tool-workspace.seed-workspace { gap: 0; }
-  .seed-workspace > .tool-pane { padding: 16px; }
+  .seed-workspace > .tool-pane { padding: var(--pad-panel); }
   .seed-left-pane { background: var(--bg-rail); border-right: 1px solid var(--border-control); }
   .seed-matches:has(> div) { border-bottom: none; }
   .seed-timecalc { border-top: 1px solid var(--border-subtle); padding-top: 6px; }
   .egg-page > .section-tabs, .gen6-seed-view > .section-tabs { max-width: 580px; margin-bottom: 6px; }
   .gen6-seed-view:has(.search-workspace) > .section-tabs { flex-shrink: 0; }
   .profiles-workspace :is(.profile-settings,.profile-editor) {
-    padding: 12px;
+    padding: var(--pad-panel);
   }
 }
 
@@ -732,7 +755,7 @@ input[type='number'] {
   grid-template-columns: 6.4rem 5.4rem minmax(9rem, 1.25fr) 6.2rem minmax(5rem, 1fr) 3.6rem 8rem 3.8rem;
   gap: 10px;
   align-items: center;
-  padding: 7px 11px;
+  padding: var(--pad-cell-y) var(--pad-cell-x);
   font-family: var(--font-mono);
   font-size: 12.5px;
 }

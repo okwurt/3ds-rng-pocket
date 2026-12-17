@@ -36,7 +36,7 @@ function AppShell() {
     <div data-gen="gen7" className="app-shell min-h-dvh bg-[var(--bg-base)] text-[var(--text-primary)] flex flex-col">
       <TopHeader />
 
-      <main className="flex-1 max-w-xl w-full mx-auto px-3 pt-3">
+      <main className="flex-1 max-w-xl w-full mx-auto px-3 pt-3 pb-20 lg:pb-6">
         {activeTab === 'seed' && <SeedPage />}
         {activeTab === 'stationary' && <StationaryPage />}
         {activeTab === 'wild' && <WildPage />}
