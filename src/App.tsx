@@ -14,6 +14,7 @@ import { AppProvider, useApp } from './store/AppContext';
 
 const Gen6Shell = lazy(() => import('./pages/gen6/Gen6Shell'));
 const Gen5Shell = lazy(() => import('./pages/gen5/Gen5Shell'));
+const Gen3Shell = lazy(() => import('./pages/gen3/Gen3Shell'));
 
 function AppShell() {
   const { activeGen, activeTab, moreSection, selectSection7, i18n } = useApp();
@@ -26,6 +27,9 @@ function AppShell() {
   }
   if (activeGen === 'ds') {
     return <Suspense fallback={<p className="p-4 text-zinc-300">{i18n.t('gen6.loading')}</p>}><Gen5Shell /></Suspense>;
+  }
+  if (activeGen === 'gen3') {
+    return <Suspense fallback={<p className="p-4 text-zinc-300">{i18n.t('gen6.loading')}</p>}><Gen3Shell /></Suspense>;
   }
 
   return (

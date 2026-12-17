@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-export type ActiveGen = 'home' | 'gen7' | 'gen6' | 'ds';
+export type ActiveGen = 'home' | 'gen7' | 'gen6' | 'gen3' | 'ds';
 export type AppTab = 'seed' | 'stationary' | 'wild' | 'egg' | 'more';
 export type MoreSection = 'event' | 'id' | 'profiles' | 'tools';
 export type NavigationSection = Exclude<AppTab, 'more'> | MoreSection;
 export type SeedMode6 = 'mt' | 'timeline' | 'finder' | 'seedrun';
 export type DsSection = 'id' | 'profiles';
+export type Gen3Section = 'searcher' | 'initial-seed' | 'seed-assistant' | 'profiles';
+export type DsGen = 'gen4' | 'gen5';
+export type Ds4Section = 'stationary' | 'profiles';
 
 interface Navigation {
   activeGen: ActiveGen;
@@ -15,12 +18,16 @@ interface Navigation {
   more6: MoreSection;
   seedMode6: SeedMode6;
   tabDs: DsSection;
+  tab3: Gen3Section;
+  dsGen: DsGen;
+  tabDs4: Ds4Section;
   depth: number;
 }
 
 const home: Navigation = {
   activeGen: 'home', activeTab: 'seed', moreSection: 'event',
-  tab6: 'seed', more6: 'event', seedMode6: 'mt', tabDs: 'id', depth: 0,
+  tab6: 'seed', more6: 'event', seedMode6: 'mt', tabDs: 'id',
+  tab3: 'searcher', dsGen: 'gen5', tabDs4: 'stationary', depth: 0,
 };
 
 function isSecondary(section: NavigationSection): section is MoreSection {
@@ -62,7 +69,10 @@ export function useNavigation() {
       window.history.go(-entry.depth);
       return;
     }
-    navigate({ activeGen: gen, activeTab: 'seed', tab6: 'seed', seedMode6: 'mt', tabDs: 'id' });
+    navigate({
+      activeGen: gen, activeTab: 'seed', tab6: 'seed', seedMode6: 'mt', tabDs: 'id',
+      tab3: 'searcher', tabDs4: 'stationary',
+    });
   }, [navigate]);
 
   const setActiveTab = useCallback((tab: AppTab) => navigate({ activeTab: tab }), [navigate]);
@@ -81,5 +91,20 @@ export function useNavigation() {
     navigate({ tabDs: section });
   }, [navigate]);
 
-  return { ...navigation, setActiveGen, setActiveTab, selectSection7, selectSection6, selectSectionDs };
+  const selectSection3 = useCallback((section: Gen3Section) => {
+    navigate({ tab3: section });
+  }, [navigate]);
+
+  const setDsGen = useCallback((gen: DsGen) => {
+    navigate({ dsGen: gen });
+  }, [navigate]);
+
+  const selectSectionDs4 = useCallback((section: Ds4Section) => {
+    navigate({ tabDs4: section });
+  }, [navigate]);
+
+  return {
+    ...navigation, setActiveGen, setActiveTab, selectSection7, selectSection6, selectSectionDs,
+    selectSection3, setDsGen, selectSectionDs4,
+  };
 }
